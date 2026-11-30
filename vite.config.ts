@@ -53,6 +53,12 @@ export default defineConfig(({ mode }) => {
               if (id.includes('@phosphor-icons/react')) {
                 return 'vendor-icons'
               }
+              if (id.includes('echarts') || id.includes('zrender')) {
+                return 'vendor-echarts'
+              }
+              if (id.includes('pdfjs-dist')) {
+                return 'vendor-pdf'
+              }
               if (
                 id.includes('zustand') ||
                 id.includes('clsx') ||
