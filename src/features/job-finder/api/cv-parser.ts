@@ -1,0 +1,164 @@
+import { POPULAR_IT_SKILLS } from '../constants.ts'
+import type { DataSourceMode } from '../types/search'
+
+export interface ParsedCvProfile {
+  filename: string
+  skills: string[]
+  role: string | null
+  level: string | null
+  experienceYears: number | null
+  summaryText: string
+  source: DataSourceMode
+}
+
+const SKILL_ALIASES: Record<string, string> = {
+  reactjs: 'react',
+  'react.js': 'react',
+  nextjs: 'next.js',
+  nodejs: 'node.js',
+  vuejs: 'vue.js',
+  postgres: 'postgresql',
+  k8s: 'kubernetes',
+  genai: 'generative ai',
+  golang: 'go',
+  springboot: 'spring boot',
+  restful: 'rest api',
+}
+
+async function extractPdfTextClient(file: File): Promise<string> {
+  const pdfjs = await import('pdfjs-dist')
+  const workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
+  pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
+
+  const data = new Uint8Array(await file.arrayBuffer())
+  const doc = await pdfjs.getDocument({ data }).promise
+  const pages: string[] = []
+  const maxPages = Math.min(doc.numPages, 6)
+  for (let p = 1; p <= maxPages; p++) {
+    const page = await doc.getPage(p)
+    const content = await page.getTextContent()
+    const pageText = content.items.map((item) => ('str' in item ? item.str : '')).join(' ')
+    pages.push(pageText)
+  }
+  return pages.join('\n').replace(/\s+/g, ' ').trim()
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+export function extractSkillsFromText(text: string, knownSkills: string[]): string[] {
+  const lower = ` ${text.toLowerCase()} `
+  const pool = knownSkills.length > 0 ? knownSkills : POPULAR_IT_SKILLS
+  const matched: string[] = []
+  const seen = new Set<string>()
+
+  const hasTerm = (term: string) => {
+    const re = new RegExp(`(?<![a-z0-9+#])${escapeRegExp(term.toLowerCase())}(?![a-z0-9+#])`, 'i')
+    return re.test(lower)
+  }
+
+  for (const [alias, canonical] of Object.entries(SKILL_ALIASES)) {
+    if (!seen.has(canonical) && hasTerm(alias)) {
+      seen.add(canonical)
+      matched.push(canonical)
+    }
+  }
+
+  for (const sk of pool) {
+    const clean = sk.trim()
+    const low = clean.toLowerCase()
+    if (low.length < 2 || seen.has(low)) continue
+    if (hasTerm(low)) {
+      seen.add(low)
+      matched.push(clean)
+    }
+  }
+
+  return matched.slice(0, 12)
+}
+
+function inferRoleClient(text: string, skills: string[]): string | null {
+  const blob = `${text} ${skills.join(' ')}`.toLowerCase()
+  if (
+    /(pytorch|tensorflow|deep learning|machine learning|llm|nlp|generative ai|agentic ai)/.test(
+      blob,
+    )
+  ) {
+    return 'ai'
+  }
+  if (/(data engineer|apache spark|kafka|etl|data warehouse|data analyst|sql)/.test(blob)) {
+    return 'data'
+  }
+  if (/(devops|kubernetes|terraform|ci\/cd|aws|cloud|sre)/.test(blob)) {
+    return 'devops_cloud'
+  }
+  if (/(business analyst|scrum|product owner|project manager)/.test(blob)) {
+    return 'project'
+  }
+  if (
+    /(react|typescript|java|python|fastapi|spring|node\.js|backend|frontend|software)/.test(blob)
+  ) {
+    return 'software'
+  }
+  return null
+}
+
+function inferLevelAndExpClient(text: string): {
+  level: string | null
+  experienceYears: number | null
+} {
+  const lower = text.toLowerCase()
+  let experienceYears: number | null = null
+  const expMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:\+)?\s*(?:years?|yrs?|năm)/g)]
+  const nums = expMatches
+    .map((m) => Number(m[1]))
+    .filter((n) => Number.isFinite(n) && n > 0 && n <= 25)
+  if (nums.length > 0) experienceYears = Math.max(...nums)
+
+  let level: string | null = null
+  if (/\b(principal|staff|tech\s*lead|team\s*lead|architect)\b/.test(lower)) level = 'Lead'
+  else if (/\bsenior\b/.test(lower) || (experienceYears != null && experienceYears >= 4))
+    level = 'Senior'
+  else if (
+    /\bmiddle\b|\bmid-?level\b/.test(lower) ||
+    (experienceYears != null && experienceYears >= 2)
+  )
+    level = 'Middle'
+  else if (/\bjunior\b/.test(lower) || (experienceYears != null && experienceYears >= 1))
+    level = 'Junior'
+  else if (/\bfresher\b|\bgraduate\b/.test(lower)) level = 'Fresher'
+  else if (/\bintern\b|thực tập/.test(lower)) level = 'Intern'
+
+  return { level, experienceYears }
+}
+
+export async function parseCvFile(file: File, knownSkills: string[]): Promise<ParsedCvProfile> {
+  const lowerName = file.name.toLowerCase()
+  let extractedText = ''
+
+  if (lowerName.endsWith('.pdf')) {
+    extractedText = await extractPdfTextClient(file)
+  } else {
+    // TXT, MD or text fallback
+    try {
+      extractedText = await file.text()
+    } catch {
+      extractedText = ''
+    }
+  }
+
+  const skills = extractSkillsFromText(extractedText, knownSkills)
+  const role = inferRoleClient(extractedText, skills)
+  const { level, experienceYears } = inferLevelAndExpClient(extractedText)
+
+  return {
+    filename: file.name,
+    skills,
+    role,
+    level,
+    experienceYears,
+    summaryText: extractedText.slice(0, 300),
+    source: 'offline',
+  }
+}
