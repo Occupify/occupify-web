@@ -5,6 +5,7 @@ import {
   BookmarkIcon,
   BriefcaseMetalIcon,
   CaretDownIcon,
+  GraphIcon,
   HouseIcon,
   SignOutIcon,
   SparkleIcon,
@@ -45,6 +46,7 @@ export function UserNavBar({ unreadNotificationsCount }: UserNavBarProps = {}) {
 
   const navItems = [
     { to: '/home', label: 'Trang chủ', Icon: HouseIcon, end: false },
+    { to: '/job-finder', label: 'Graph', Icon: GraphIcon, end: false },
     { to: '/workspace', label: 'Quản lý dự án', Icon: BriefcaseMetalIcon, end: false },
     { to: '/occupify-ai', label: 'Occupify AI', Icon: SparkleIcon, end: false },
     { to: '/saved', label: 'Mục đã lưu', Icon: BookmarkIcon, end: false },
