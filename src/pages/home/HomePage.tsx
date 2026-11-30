@@ -30,7 +30,6 @@ import {
   ProjectsStatusCard,
   WalletSummaryCard,
   CreateProjectPage,
-  MarketplaceTrustCard,
 } from './components'
 
 export interface HomePageProps {
@@ -444,9 +443,6 @@ export function HomePage({
               pendingProjectsCount={pendingProjectsCount}
               onNavigateProjects={handleNavigateProjects}
             />
-
-            {/* Escrow Trust & Safety Guarantee Card */}
-            <MarketplaceTrustCard />
           </aside>
         </div>
       </div>

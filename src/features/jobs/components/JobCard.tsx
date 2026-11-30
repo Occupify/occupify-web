@@ -3,10 +3,7 @@ import {
   CalendarBlankIcon,
   ClockIcon,
   BookmarkIcon,
-  PaperPlaneTiltIcon,
   UsersIcon,
-  StarIcon,
-  ShieldCheckIcon,
   ArrowRightIcon,
 } from '@phosphor-icons/react'
 import { Avatar } from '@/components/ui'
@@ -47,7 +44,6 @@ export function JobCard({
   }
 
   const isClosed = job.status === 'CLOSED'
-  const isLessCompetitive = job.submitsCount < 5
 
   return (
     <article
@@ -84,23 +80,6 @@ export function JobCard({
           >
             <span>{job.clientName || job.company}</span>
           </button>
-
-          {/* Payment Verified Escrow Pill */}
-          <span
-            className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2 py-0.5 rounded text-[11px] font-bold"
-            title="Khách hàng đã ký quỹ Escrow bảo chứng nguồn ngân sách thanh toán"
-          >
-            <ShieldCheckIcon size={12} weight="fill" className="text-emerald-600" />
-            <span>Escrow Bảo chứng</span>
-          </span>
-
-          {/* Client Rating */}
-          {job.clientRating && (
-            <span className="inline-flex items-center gap-1 text-[11.5px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
-              <StarIcon size={11} weight="fill" className="text-amber-500" />
-              <span>{job.clientRating}</span>
-            </span>
-          )}
         </div>
 
         {/* Right side: Freshness and Bookmark Button */}
@@ -214,19 +193,6 @@ export function JobCard({
       <div className="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
         {/* Marketplace proposal and competition stats */}
         <div className="flex items-center gap-3.5 flex-wrap">
-          {/* Proposals Count */}
-          <div className="flex items-center gap-1.5">
-            <PaperPlaneTiltIcon size={14} className="text-[#0A66C2]" weight="bold" />
-            <span>
-              Đề xuất: <strong className="text-slate-800 font-bold">{job.submitsCount}</strong>
-            </span>
-            {isLessCompetitive && (
-              <span className="bg-emerald-50 text-emerald-800 text-[10.5px] font-bold px-1.5 py-0.5 rounded border border-emerald-200">
-                🔥 Ít cạnh tranh
-              </span>
-            )}
-          </div>
-
           {/* Hiring slots */}
           <div className="flex items-center gap-1.5">
             <UsersIcon size={14} className="text-slate-400" />
