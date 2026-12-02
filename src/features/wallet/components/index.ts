@@ -1,7 +1,6 @@
 export * from './cashflow-line-chart'
 export * from './deposit-modal'
 export * from './withdraw-modal'
-export * from './sepay-checkout-sandbox'
 export * from './wallet-hero-card'
 export * from './wallet-transactions-list'
 export * from './financial-summary-cards'

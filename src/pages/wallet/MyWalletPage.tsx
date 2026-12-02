@@ -1,17 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChartLineIcon } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, ChartLineIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import {
   DepositModal,
-  SepayCheckoutSandbox,
   WalletHeroCard,
   WalletTransactionsList,
   WithdrawModal,
+  getWalletErrorMessage,
   useWallet,
-  type SepayOrder,
+  type WalletDirectionFilter,
+  type WalletStatusFilter,
   type WalletTransaction,
+  type WithdrawPayload,
 } from '@/features/wallet'
 import { toast } from '@/components/feedback'
+import { useAuthStore } from '@/stores'
 import { formatVND } from '@/utils'
 
 export interface MyWalletPageProps {
@@ -23,6 +26,8 @@ export interface MyWalletPageProps {
   onOpenFinancialHistory?: () => void
 }
 
+const WALLET_PAGE_SIZE = 10
+
 export function MyWalletPage({
   balance: propBalance,
   transactions: propTransactions,
@@ -32,17 +37,43 @@ export function MyWalletPage({
   onOpenFinancialHistory,
 }: MyWalletPageProps = {}) {
   const navigate = useNavigate()
-  const walletQuery = useWallet()
+  const authUser = useAuthStore((state) => state.user)
 
-  const currentBalance = propBalance ?? walletQuery.balance
+  const [filterDirection, setFilterDirection] = useState<WalletDirectionFilter>('all')
+  const [statusFilter, setStatusFilter] = useState<WalletStatusFilter>('ALL')
+  const [page, setPage] = useState(0)
+
+  const walletQuery = useWallet({
+    direction: filterDirection,
+    status: statusFilter === 'ALL' ? undefined : statusFilter,
+    page,
+    size: WALLET_PAGE_SIZE,
+  })
+
+  const currentBalance = propBalance ?? walletQuery.availableBalance
   const currentTransactions = propTransactions ?? walletQuery.transactions
 
   const [depositModalOpen, setDepositModalOpen] = useState(false)
   const [withdrawModalOpen, setWithdrawModalOpen] = useState(false)
-  const [sepaySandboxOrder, setSepaySandboxOrder] = useState<SepayOrder | null>(null)
+  const [activeDepositOp, setActiveDepositOp] = useState<WalletTransaction | null>(null)
+  const [depositTimedOut, setDepositTimedOut] = useState(false)
+  const [activeWithdrawOp, setActiveWithdrawOp] = useState<WalletTransaction | null>(null)
+  const [withdrawTimedOut, setWithdrawTimedOut] = useState(false)
+
+  const pollAbortRef = useRef<AbortController | null>(null)
+
+  const abortActivePolling = () => {
+    if (pollAbortRef.current) {
+      pollAbortRef.current.abort()
+      pollAbortRef.current = null
+    }
+  }
 
   useEffect(() => {
     document.title = 'Ví của tôi | Occupify'
+    return () => {
+      abortActivePolling()
+    }
   }, [])
 
   const handleOpenFinancialHistory = () => {
@@ -57,6 +88,9 @@ export function MyWalletPage({
     if (propOnOpenDeposit) {
       propOnOpenDeposit()
     } else {
+      abortActivePolling()
+      setActiveDepositOp(null)
+      setDepositTimedOut(false)
       setDepositModalOpen(true)
     }
   }
@@ -65,62 +99,139 @@ export function MyWalletPage({
     if (propOnOpenWithdraw) {
       propOnOpenWithdraw()
     } else {
+      abortActivePolling()
+      setActiveWithdrawOp(null)
+      setWithdrawTimedOut(false)
       setWithdrawModalOpen(true)
     }
   }
 
-  const handleProceedToSepay = (amount: number) => {
+  const handleCloseDepositModal = () => {
+    abortActivePolling()
     setDepositModalOpen(false)
-    const randomCode = Math.floor(10000 + Math.random() * 90000).toString()
-    const now = new Date()
-    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
-    const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`
-    setSepaySandboxOrder({
-      orderCode: randomCode,
-      amount,
-      date: `${dateStr} ${timeStr}`,
-    })
+    setActiveDepositOp(null)
+    setDepositTimedOut(false)
   }
 
-  const handleCompleteSepayPayment = async (amount: number, orderCode: string) => {
-    try {
-      await walletQuery.deposit({ payload: { amount }, orderCode })
-      setSepaySandboxOrder(null)
-      toast.success(`Nạp tiền thành công! Đã cộng +${formatVND(amount)} vào ví.`)
-    } catch {
-      toast.error('Có lỗi xảy ra khi xử lý nạp tiền')
-    }
+  const handleCloseWithdrawModal = () => {
+    abortActivePolling()
+    setWithdrawModalOpen(false)
+    setActiveWithdrawOp(null)
+    setWithdrawTimedOut(false)
   }
 
-  const handleConfirmWithdraw = async (
-    bank: string,
-    accountNumber: string,
-    amount: number,
-    accountName: string,
-  ) => {
+  const handleSubmitDeposit = async (amount: number) => {
     try {
-      await walletQuery.withdraw({
-        bank,
-        accountNumber,
-        amount,
-        accountName,
-      })
-      setWithdrawModalOpen(false)
-      toast.success(`Đã tạo lệnh rút ${formatVND(amount)} về ${bank} thành công!`)
+      const acceptedOp = await walletQuery.deposit({ amount })
+      setActiveDepositOp(acceptedOp)
+      setDepositTimedOut(false)
+
+      if (acceptedOp.rawStatus === 'SUCCESS') {
+        toast.success(`Nạp tiền thành công! Đã cộng +${formatVND(acceptedOp.amount)} vào ví.`)
+        return
+      }
+      if (acceptedOp.rawStatus === 'FAILED') {
+        toast.error('Giao dịch nạp tiền sandbox thất bại.')
+        return
+      }
+
+      abortActivePolling()
+      const controller = new AbortController()
+      pollAbortRef.current = controller
+
+      try {
+        const result = await walletQuery.trackOperation(acceptedOp.id, {
+          intervalMs: 2_000,
+          maxAttempts: 15,
+          signal: controller.signal,
+          onUpdate: (updatedOp) => {
+            setActiveDepositOp(updatedOp)
+          },
+        })
+
+        setActiveDepositOp(result.operation)
+        setDepositTimedOut(result.timedOut)
+
+        if (result.operation.rawStatus === 'SUCCESS') {
+          toast.success(
+            `Nạp tiền thành công! Đã cộng +${formatVND(result.operation.amount)} vào ví.`,
+          )
+        } else if (result.operation.rawStatus === 'FAILED') {
+          toast.error('Giao dịch nạp tiền sandbox thất bại.')
+        } else if (result.timedOut) {
+          toast.info('Lệnh nạp đang chờ hệ thống đối soát tự động (PENDING).')
+        }
+      } catch (pollErr: unknown) {
+        if (pollErr instanceof DOMException && pollErr.name === 'AbortError') {
+          return
+        }
+        setDepositTimedOut(true)
+        toast.error(getWalletErrorMessage(pollErr))
+      }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Có lỗi xảy ra khi rút tiền'
-      toast.error(message)
+      toast.error(getWalletErrorMessage(err))
     }
   }
 
-  if (sepaySandboxOrder) {
-    return (
-      <SepayCheckoutSandbox
-        order={sepaySandboxOrder}
-        onSuccess={handleCompleteSepayPayment}
-        onCancel={() => setSepaySandboxOrder(null)}
-      />
-    )
+  const handleSubmitWithdraw = async (payload: WithdrawPayload) => {
+    try {
+      const acceptedOp = await walletQuery.withdraw(payload)
+      setActiveWithdrawOp(acceptedOp)
+      setWithdrawTimedOut(false)
+
+      if (acceptedOp.rawStatus === 'SUCCESS') {
+        toast.success(`Đã rút ${formatVND(acceptedOp.amount)} thành công!`)
+        return
+      }
+      if (acceptedOp.rawStatus === 'FAILED') {
+        toast.error('Lệnh rút tiền thất bại. Số tiền tạm giữ đã được hoàn lại.')
+        return
+      }
+
+      abortActivePolling()
+      const controller = new AbortController()
+      pollAbortRef.current = controller
+
+      try {
+        const result = await walletQuery.trackOperation(acceptedOp.id, {
+          intervalMs: 2_000,
+          maxAttempts: 15,
+          signal: controller.signal,
+          onUpdate: (updatedOp) => {
+            setActiveWithdrawOp(updatedOp)
+          },
+        })
+
+        setActiveWithdrawOp(result.operation)
+        setWithdrawTimedOut(result.timedOut)
+
+        if (result.operation.rawStatus === 'SUCCESS') {
+          toast.success(`Đã rút ${formatVND(result.operation.amount)} thành công!`)
+        } else if (result.operation.rawStatus === 'FAILED') {
+          toast.error('Lệnh rút tiền thất bại. Số tiền tạm giữ đã được hoàn lại vào ví.')
+        } else if (result.timedOut) {
+          toast.info('Lệnh rút đang ở trạng thái Đang xử lý (PENDING).')
+        }
+      } catch (pollErr: unknown) {
+        if (pollErr instanceof DOMException && pollErr.name === 'AbortError') {
+          return
+        }
+        setWithdrawTimedOut(true)
+        toast.error(getWalletErrorMessage(pollErr))
+      }
+    } catch (err: unknown) {
+      toast.error(getWalletErrorMessage(err))
+    }
+  }
+
+  const handleChangeDirection = (nextDirection: WalletDirectionFilter) => {
+    setFilterDirection(nextDirection)
+    setPage(0)
+  }
+
+  const handleChangeStatus = (nextStatus: WalletStatusFilter) => {
+    setStatusFilter(nextStatus)
+    setPage(0)
   }
 
   return (
@@ -150,7 +261,7 @@ export function MyWalletPage({
               Ví của tôi
             </h1>
             <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.60)' }}>
-              Quản lý số dư, nạp tiền vào ví và rút tiền về tài khoản ngân hàng
+              Quản lý số dư, nạp tiền vào ví và rút tiền mô phỏng qua SePay Sandbox
             </p>
           </div>
           <button
@@ -170,35 +281,106 @@ export function MyWalletPage({
               cursor: 'pointer',
             }}
           >
-            <ChartLineIcon size={16} color="#0A66C2" weight="bold" /> Xem lịch sử thu chi
+            <ChartLineIcon size={16} color="#0A66C2" weight="bold" /> Xem lịch sử dòng tiền
           </button>
         </div>
+
+        {/* Error Alert (including PAYMENT_404_001 wallet not provisioned) */}
+        {walletQuery.error && (
+          <div
+            style={{
+              marginBottom: 16,
+              padding: '14px 18px',
+              borderRadius: 10,
+              background: walletQuery.walletNotFound ? '#FFFBEB' : '#FEF2F2',
+              border: `1px solid ${walletQuery.walletNotFound ? '#FDE68A' : '#FECACA'}`,
+              color: walletQuery.walletNotFound ? '#92400E' : '#991B1B',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              fontSize: 13.5,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <WarningCircleIcon size={20} weight="fill" style={{ flexShrink: 0 }} />
+              <span>{getWalletErrorMessage(walletQuery.error)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void walletQuery.refetchAll()}
+              style={{
+                padding: '6px 12px',
+                borderRadius: 6,
+                border: '1px solid currentColor',
+                background: '#fff',
+                color: 'inherit',
+                fontSize: 12.5,
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              <ArrowsClockwiseIcon size={14} weight="bold" /> Thử lại
+            </button>
+          </div>
+        )}
 
         {/* Hero Balance Card */}
         <WalletHeroCard
           balance={currentBalance}
+          lockedBalance={walletQuery.lockedBalance}
+          withdrawalReservedBalance={walletQuery.withdrawalReservedBalance}
+          isLoading={walletQuery.isLoadingWallet && propBalance === undefined}
+          disabled={walletQuery.walletNotFound || Boolean(walletQuery.walletError)}
           onOpenDeposit={handleTriggerDepositModal}
           onOpenWithdraw={handleTriggerWithdrawModal}
         />
 
         {/* Transactions Table Section */}
-        <WalletTransactionsList transactions={currentTransactions} />
+        <WalletTransactionsList
+          transactions={currentTransactions}
+          filterDirection={filterDirection}
+          onChangeFilterDirection={handleChangeDirection}
+          statusFilter={statusFilter}
+          onChangeStatusFilter={handleChangeStatus}
+          page={walletQuery.pagination.page}
+          size={walletQuery.pagination.size}
+          totalElements={
+            propTransactions ? propTransactions.length : walletQuery.pagination.totalElements
+          }
+          totalPages={propTransactions ? 1 : walletQuery.pagination.totalPages}
+          onPageChange={setPage}
+          isLoading={walletQuery.isLoadingTransactions && propTransactions === undefined}
+          isFetching={walletQuery.isFetchingTransactions}
+          onRefresh={() => void walletQuery.refetchAll()}
+        />
       </div>
 
       {/* Modals */}
       {depositModalOpen && (
         <DepositModal
           balance={currentBalance}
-          onClose={() => setDepositModalOpen(false)}
-          onProceedToSepay={handleProceedToSepay}
+          isSubmitting={walletQuery.isDepositing}
+          activeOperation={activeDepositOp}
+          pollingTimedOut={depositTimedOut}
+          onClose={handleCloseDepositModal}
+          onSubmitDeposit={handleSubmitDeposit}
         />
       )}
 
       {withdrawModalOpen && (
         <WithdrawModal
           balance={currentBalance}
-          onClose={() => setWithdrawModalOpen(false)}
-          onConfirmWithdraw={handleConfirmWithdraw}
+          defaultAccountName={authUser?.fullName ?? ''}
+          isSubmitting={walletQuery.isWithdrawing}
+          activeOperation={activeWithdrawOp}
+          pollingTimedOut={withdrawTimedOut}
+          onClose={handleCloseWithdrawModal}
+          onSubmitWithdraw={handleSubmitWithdraw}
         />
       )}
     </div>
