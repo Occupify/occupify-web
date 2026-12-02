@@ -1,86 +1,129 @@
-import type { DepositPayload, WalletTransaction, WithdrawPayload } from '../types'
-import { MOCK_INITIAL_BALANCE, MOCK_WALLET_TRANSACTIONS } from './mock-data'
-import { WalletTransactionSchema, WalletTransactionsResponseSchema } from './schemas'
+import { apiClient } from '../../../lib/api-client.ts'
+import {
+  toWalletSummary,
+  toWalletTransaction,
+  type DepositPayload,
+  type WalletSummary,
+  type WalletTransaction,
+  type WalletTransactionsPage,
+  type WalletTransactionsQueryParams,
+  type WithdrawPayload,
+} from '../types/index.ts'
+import {
+  createDepositRequestSchema,
+  createWithdrawalRequestSchema,
+  walletEnvelopeSchema,
+  walletOperationEnvelopeSchema,
+  walletTransactionsPageEnvelopeSchema,
+} from './schemas.ts'
 
-// In-memory dumb data store simulating backend persistence
-let currentBalance = MOCK_INITIAL_BALANCE
-let walletTransactionsStore: WalletTransaction[] = [...MOCK_WALLET_TRANSACTIONS]
-
-export async function getWalletBalance(): Promise<number> {
-  await new Promise((resolve) => setTimeout(resolve, 50))
-  return currentBalance
+export async function getMyWallet(): Promise<WalletSummary> {
+  const raw = await apiClient.get<unknown>('/wallets/me')
+  const parsed = walletEnvelopeSchema.parse(raw)
+  return toWalletSummary(parsed.data)
 }
 
-export async function getWalletTransactions(): Promise<WalletTransaction[]> {
-  await new Promise((resolve) => setTimeout(resolve, 80))
-  return WalletTransactionsResponseSchema.parse(walletTransactionsStore)
+export async function createDeposit(payload: DepositPayload): Promise<WalletTransaction> {
+  const validatedPayload = createDepositRequestSchema.parse(payload)
+  const raw = await apiClient.post<unknown>('/wallets/me/deposits', validatedPayload)
+  const parsed = walletOperationEnvelopeSchema.parse(raw)
+  return toWalletTransaction(parsed.data)
 }
 
-export async function depositToWallet(
-  payload: DepositPayload,
-  orderCode?: string,
-): Promise<{ newBalance: number; transaction: WalletTransaction }> {
-  await new Promise((resolve) => setTimeout(resolve, 100))
-  const code = orderCode ?? Math.floor(10000 + Math.random() * 90000).toString()
-  const now = new Date()
-  const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
-  const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`
+export async function createWithdrawal(payload: WithdrawPayload): Promise<WalletTransaction> {
+  const validatedPayload = createWithdrawalRequestSchema.parse(payload)
+  const raw = await apiClient.post<unknown>('/wallets/me/withdrawals', validatedPayload)
+  const parsed = walletOperationEnvelopeSchema.parse(raw)
+  return toWalletTransaction(parsed.data)
+}
 
-  currentBalance += payload.amount
+export async function getWalletOperation(operationId: string): Promise<WalletTransaction> {
+  const raw = await apiClient.get<unknown>(
+    `/wallets/me/operations/${encodeURIComponent(operationId)}`,
+  )
+  const parsed = walletOperationEnvelopeSchema.parse(raw)
+  return toWalletTransaction(parsed.data)
+}
 
-  const newTx: WalletTransaction = {
-    id: `tx-dep-${Date.now()}`,
-    type: 'deposit',
-    title: 'Nạp tiền vào ví',
-    subtitle: `Chuyển khoản VietQR tự động 24/7 (Đơn hàng OPF-${code})`,
-    amount: payload.amount,
-    date: dateStr,
-    time: timeStr,
-    status: 'success',
-    code: `SEPAY-${code}`,
+export async function getWalletTransactions(
+  params?: WalletTransactionsQueryParams,
+): Promise<WalletTransactionsPage> {
+  const queryParams: Record<string, string | number | undefined> = {
+    direction: params?.direction ?? 'all',
+    status: params?.status || undefined,
+    fromDate: params?.fromDate || undefined,
+    toDate: params?.toDate || undefined,
+    page: params?.page ?? 0,
+    size: params?.size ?? 20,
   }
 
-  const validatedTx = WalletTransactionSchema.parse(newTx)
-  walletTransactionsStore = [validatedTx, ...walletTransactionsStore]
+  const raw = await apiClient.get<unknown>('/wallets/me/transactions', {
+    params: queryParams,
+  })
+  const parsed = walletTransactionsPageEnvelopeSchema.parse(raw)
 
   return {
-    newBalance: currentBalance,
-    transaction: validatedTx,
+    items: parsed.data.items.map(toWalletTransaction),
+    page: parsed.data.page,
+    size: parsed.data.size,
+    totalElements: parsed.data.totalElements,
+    totalPages: parsed.data.totalPages,
+    last: parsed.data.last,
   }
 }
 
-export async function withdrawFromWallet(
-  payload: WithdrawPayload,
-): Promise<{ newBalance: number; transaction: WalletTransaction }> {
-  await new Promise((resolve) => setTimeout(resolve, 120))
-  if (payload.amount > currentBalance) {
-    throw new Error('Số tiền rút vượt quá số dư khả dụng')
+export interface PollWalletOperationOptions {
+  intervalMs?: number
+  maxAttempts?: number
+  signal?: AbortSignal
+  onUpdate?: (operation: WalletTransaction) => void
+}
+
+export interface PollWalletOperationResult {
+  operation: WalletTransaction
+  timedOut: boolean
+}
+
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Polling aborted', 'AbortError'))
+      return
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    const onAbort = () => {
+      clearTimeout(timer)
+      reject(new DOMException('Polling aborted', 'AbortError'))
+    }
+    signal?.addEventListener('abort', onAbort, { once: true })
+  })
+}
+
+export async function pollWalletOperation(
+  operationId: string,
+  options: PollWalletOperationOptions = {},
+): Promise<PollWalletOperationResult> {
+  const intervalMs = options.intervalMs ?? 2_000
+  const maxAttempts = options.maxAttempts ?? 15
+  const { signal, onUpdate } = options
+
+  let latest = await getWalletOperation(operationId)
+  onUpdate?.(latest)
+  if (latest.rawStatus !== 'PENDING') {
+    return { operation: latest, timedOut: false }
   }
 
-  const now = new Date()
-  const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
-  const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`
-
-  currentBalance -= payload.amount
-
-  const newTx: WalletTransaction = {
-    id: `tx-wd-${Date.now()}`,
-    type: 'withdraw',
-    title: `Rút tiền về ${payload.bank}`,
-    subtitle: `STK: ${payload.accountNumber} • ${payload.accountName}`,
-    amount: -payload.amount,
-    date: dateStr,
-    time: timeStr,
-    status: 'success',
-    code: `WD-${Math.floor(100000 + Math.random() * 900000)}`,
-    bankInfo: `${payload.bank} - ${payload.accountNumber}`,
+  for (let attempt = 1; attempt < maxAttempts; attempt++) {
+    await sleep(intervalMs, signal)
+    latest = await getWalletOperation(operationId)
+    onUpdate?.(latest)
+    if (latest.rawStatus !== 'PENDING') {
+      return { operation: latest, timedOut: false }
+    }
   }
 
-  const validatedTx = WalletTransactionSchema.parse(newTx)
-  walletTransactionsStore = [validatedTx, ...walletTransactionsStore]
-
-  return {
-    newBalance: currentBalance,
-    transaction: validatedTx,
-  }
+  return { operation: latest, timedOut: true }
 }
