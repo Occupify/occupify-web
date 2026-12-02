@@ -1,29 +1,31 @@
-import type { CashflowMonthData, FinancialFilterState, FinancialTransaction } from '../types'
-import { MOCK_CASHFLOW_CHART_MONTHS, MOCK_FINANCIAL_TRANSACTIONS } from './mock-data.ts'
-import { CashflowMonthsResponseSchema, FinancialTransactionsResponseSchema } from './schemas.ts'
+import { apiClient } from '../../../lib/api-client.ts'
+import {
+  toFinancialSummary,
+  type FinancialSummary,
+  type FinancialSummaryQueryParams,
+  type WalletTransactionsPage,
+  type WalletTransactionsQueryParams,
+} from '../types/index.ts'
+import { financialSummaryEnvelopeSchema } from './schemas.ts'
+import { getWalletTransactions } from './wallet-api.ts'
 
-export async function getFinancialTransactions(
-  filter?: FinancialFilterState,
-): Promise<FinancialTransaction[]> {
-  await new Promise((resolve) => setTimeout(resolve, 80))
-  let list = [...MOCK_FINANCIAL_TRANSACTIONS]
-
-  if (filter) {
-    if (filter.filterType !== 'all') {
-      list = list.filter((item) => item.type === filter.filterType)
-    }
-    if (filter.startDate) {
-      list = list.filter((item) => item.date >= filter.startDate)
-    }
-    if (filter.endDate) {
-      list = list.filter((item) => item.date <= filter.endDate)
-    }
+export async function getFinancialSummary(
+  params?: FinancialSummaryQueryParams,
+): Promise<FinancialSummary> {
+  const queryParams: Record<string, string | undefined> = {
+    fromDate: params?.fromDate || undefined,
+    toDate: params?.toDate || undefined,
   }
 
-  return FinancialTransactionsResponseSchema.parse(list)
+  const raw = await apiClient.get<unknown>('/wallets/me/financial-summary', {
+    params: queryParams,
+  })
+  const parsed = financialSummaryEnvelopeSchema.parse(raw)
+  return toFinancialSummary(parsed.data)
 }
 
-export async function getCashflowChartMonths(): Promise<CashflowMonthData[]> {
-  await new Promise((resolve) => setTimeout(resolve, 60))
-  return CashflowMonthsResponseSchema.parse(MOCK_CASHFLOW_CHART_MONTHS)
+export async function getFinancialTransactions(
+  params?: WalletTransactionsQueryParams,
+): Promise<WalletTransactionsPage> {
+  return getWalletTransactions(params)
 }

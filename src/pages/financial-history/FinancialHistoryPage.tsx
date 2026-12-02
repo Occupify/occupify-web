@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react'
-import { SparkleIcon, TrendUpIcon, ArrowLeftIcon, ShieldCheckIcon } from '@phosphor-icons/react'
+import {
+  SparkleIcon,
+  TrendDownIcon,
+  TrendUpIcon,
+  ArrowLeftIcon,
+  ArrowsClockwiseIcon,
+  ShieldCheckIcon,
+  WarningCircleIcon,
+} from '@phosphor-icons/react'
 import {
   CashflowLineChart,
   FinancialFilterToolbar,
   FinancialSummaryCards,
   FinancialTransactionsTable,
+  formatSignedVND,
+  getWalletErrorMessage,
   useFinancialHistory,
   type FinancialFilterState,
 } from '@/features/wallet'
@@ -13,14 +23,32 @@ export interface FinancialHistoryPageProps {
   onBack?: () => void
 }
 
-export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {}) {
-  const [appliedFilters, setAppliedFilters] = useState<FinancialFilterState>({
-    filterType: 'all',
-    startDate: '',
-    endDate: '',
-  })
+const DEFAULT_FILTERS: FinancialFilterState = {
+  filterType: 'all',
+  status: 'ALL',
+  startDate: '',
+  endDate: '',
+}
 
-  const { transactions, cashflowMonths, totalIn, totalOut } = useFinancialHistory(appliedFilters)
+const FINANCIAL_PAGE_SIZE = 10
+
+export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {}) {
+  const [appliedFilters, setAppliedFilters] = useState<FinancialFilterState>(DEFAULT_FILTERS)
+  const [page, setPage] = useState(0)
+
+  const {
+    transactions,
+    pagination,
+    cashflowMonths,
+    totalIn,
+    totalOut,
+    walletNotFound,
+    isLoadingSummary,
+    isLoadingTransactions,
+    isFetchingTransactions,
+    error,
+    refetchAll,
+  } = useFinancialHistory(appliedFilters, page, FINANCIAL_PAGE_SIZE)
 
   useEffect(() => {
     document.title = 'Quản lý dòng tiền | Occupify'
@@ -28,15 +56,21 @@ export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {})
 
   const handleApplyFilter = (filters: FinancialFilterState) => {
     setAppliedFilters(filters)
+    setPage(0)
   }
 
   const handleResetFilter = () => {
-    setAppliedFilters({
-      filterType: 'all',
-      startDate: '',
-      endDate: '',
-    })
+    setAppliedFilters(DEFAULT_FILTERS)
+    setPage(0)
   }
+
+  const hasDateFilter = Boolean(appliedFilters.startDate || appliedFilters.endDate)
+  const latestMonth =
+    cashflowMonths.length > 0 ? cashflowMonths[cashflowMonths.length - 1] : undefined
+  const latestNetAmount = latestMonth?.netAmount ?? 0
+  const latestMonthLabel = latestMonth
+    ? `Chênh lệch ròng ${latestMonth.month.toLowerCase()}`
+    : 'Chênh lệch ròng tháng gần nhất'
 
   return (
     <div className="min-h-full bg-slate-50/70 py-6 px-4 sm:px-6 lg:px-8 pb-16">
@@ -55,19 +89,44 @@ export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {})
               </button>
             )}
             <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              Quản lý dòng tiền
+              Quản lý dòng tiền ví
             </h1>
             <p className="text-sm text-slate-600 font-normal mt-1 leading-relaxed">
-              Theo dõi lịch sử thu nhập và chi phí phát sinh từ các dự án, hợp đồng
+              Theo dõi thống kê nạp tiền, rút tiền và lịch sử giao dịch ví qua SePay Bank Hub
+              Sandbox
             </p>
           </div>
           <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-emerald-700 border border-emerald-200/80 shadow-xs self-start sm:self-center">
             <ShieldCheckIcon size={16} weight="fill" className="text-emerald-600" />
-            <span>Escrow Đồng Bộ Thời Gian Thực</span>
+            <span>SePay Sandbox • Dữ liệu đồng bộ</span>
           </div>
         </div>
 
-        {/* Page Banner - Redesigned to match Home Hero Banner language */}
+        {/* Error Alert */}
+        {error && (
+          <div
+            className={`mb-6 rounded-xl px-4 py-3.5 border flex flex-wrap items-center justify-between gap-3 text-sm ${
+              walletNotFound
+                ? 'bg-amber-50 border-amber-200 text-amber-900'
+                : 'bg-rose-50 border-rose-200 text-rose-900'
+            }`}
+          >
+            <div className="flex items-center gap-2.5 font-medium">
+              <WarningCircleIcon size={20} weight="fill" className="shrink-0" />
+              <span>{getWalletErrorMessage(error)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void refetchAll()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-current bg-white text-xs font-bold cursor-pointer hover:opacity-90"
+            >
+              <ArrowsClockwiseIcon size={14} weight="bold" />
+              <span>Thử lại</span>
+            </button>
+          </div>
+        )}
+
+        {/* Page Banner */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#EAF2FA] via-[#F0F6FC] to-[#DDECF9] border border-[#BFDBFE] shadow-sm mb-6 p-6 sm:p-8 lg:p-9 transition-all">
           {/* Subtle geometric pattern */}
           <div
@@ -91,36 +150,66 @@ export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {})
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 <SparkleIcon size={14} weight="fill" className="text-amber-500" />
-                <span className="tracking-wide">Occupify Cashflow Management</span>
+                <span className="tracking-wide">Occupify Wallet Cashflow</span>
               </div>
 
               {/* Headline */}
               <h2 className="font-heading text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight text-slate-900 mb-2.5 leading-tight">
-                Nắm bắt dòng tiền thông minh — Tối ưu hóa thu nhập từ hợp đồng freelance
+                Theo dõi dòng tiền nạp & rút ví minh bạch theo thời gian thực
               </h2>
 
               {/* Subtitle */}
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                Mọi khoản tiền vào và tiền ra đều được ghi nhận minh bạch theo thời gian thực. Giúp
-                bạn kiểm soát chi phí dự án và xây dựng kế hoạch tài chính vững vàng.
+                Tổng hợp toàn bộ giao dịch nạp tiền và rút tiền qua SePay Sandbox, giúp bạn kiểm
+                soát biến động ví trong 6 tháng gần nhất và tra cứu chi tiết từng lệnh.
               </p>
             </div>
 
             {/* Elevated Metric Island */}
             <div className="flex sm:justify-start lg:justify-end shrink-0">
-              <div className="bg-white/95 backdrop-blur-md rounded-2xl p-5 sm:px-6 border border-sky-200/80 shadow-md flex flex-col justify-center min-w-[220px]">
+              <div className="bg-white/95 backdrop-blur-md rounded-2xl p-5 sm:px-6 border border-sky-200/80 shadow-md flex flex-col justify-center min-w-[230px]">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                    Thặng dư ròng tháng 9
+                    {latestMonthLabel}
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      latestNetAmount < 0 ? 'bg-rose-500' : 'bg-emerald-500'
+                    }`}
+                  />
                 </div>
-                <div className="font-heading text-2xl sm:text-[28px] font-extrabold text-emerald-600 tracking-tight">
-                  +26.700.000 ₫
+                <div
+                  className={`font-heading text-2xl sm:text-[28px] font-extrabold tracking-tight ${
+                    latestNetAmount > 0
+                      ? 'text-emerald-600'
+                      : latestNetAmount < 0
+                        ? 'text-rose-600'
+                        : 'text-slate-700'
+                  }`}
+                >
+                  {isLoadingSummary ? '...' : formatSignedVND(latestNetAmount)}
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60 mt-2 self-start">
-                  <TrendUpIcon size={14} weight="bold" />
-                  <span>Dòng tiền tăng trưởng dương</span>
+                <div
+                  className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md border mt-2 self-start ${
+                    latestNetAmount > 0
+                      ? 'text-emerald-700 bg-emerald-50 border-emerald-200/60'
+                      : latestNetAmount < 0
+                        ? 'text-rose-700 bg-rose-50 border-rose-200/60'
+                        : 'text-slate-600 bg-slate-50 border-slate-200/80'
+                  }`}
+                >
+                  {latestNetAmount < 0 ? (
+                    <TrendDownIcon size={14} weight="bold" />
+                  ) : (
+                    <TrendUpIcon size={14} weight="bold" />
+                  )}
+                  <span>
+                    {latestNetAmount > 0
+                      ? 'Dòng tiền nạp ròng dương'
+                      : latestNetAmount < 0
+                        ? 'Tiền rút cao hơn tiền nạp'
+                        : 'Chưa có biến động ròng'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -128,10 +217,16 @@ export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {})
         </div>
 
         {/* 2. Summary Metric Cards */}
-        <FinancialSummaryCards totalIn={totalIn} totalOut={totalOut} />
+        <FinancialSummaryCards
+          totalIn={totalIn}
+          totalOut={totalOut}
+          cashflowMonths={cashflowMonths}
+          hasDateFilter={hasDateFilter}
+          isLoading={isLoadingSummary}
+        />
 
         {/* 3. Interactive Line Chart Section */}
-        <CashflowLineChart data={cashflowMonths} />
+        <CashflowLineChart data={cashflowMonths} isLoading={isLoadingSummary} />
 
         {/* 4. Filter & Search Toolbar */}
         <FinancialFilterToolbar
@@ -141,7 +236,16 @@ export function FinancialHistoryPage({ onBack }: FinancialHistoryPageProps = {})
         />
 
         {/* 5. Transactions Data Table */}
-        <FinancialTransactionsTable transactions={transactions} />
+        <FinancialTransactionsTable
+          transactions={transactions}
+          page={pagination.page}
+          size={pagination.size}
+          totalElements={pagination.totalElements}
+          totalPages={pagination.totalPages}
+          onPageChange={setPage}
+          isLoading={isLoadingTransactions}
+          isFetching={isFetchingTransactions}
+        />
       </div>
     </div>
   )

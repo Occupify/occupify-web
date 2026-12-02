@@ -1,15 +1,35 @@
 import { useState } from 'react'
-import { ArrowUpRightIcon, EyeIcon, EyeSlashIcon, PlusIcon } from '@phosphor-icons/react'
+import {
+  ArrowUpRightIcon,
+  ClockCountdownIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  LockSimpleIcon,
+  PlusIcon,
+} from '@phosphor-icons/react'
 import { formatVND } from '@/utils'
 
 export interface WalletHeroCardProps {
   balance: number
+  lockedBalance?: number
+  withdrawalReservedBalance?: number
+  isLoading?: boolean
+  disabled?: boolean
   onOpenDeposit: () => void
   onOpenWithdraw: () => void
 }
 
-export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: WalletHeroCardProps) {
+export function WalletHeroCard({
+  balance,
+  lockedBalance = 0,
+  withdrawalReservedBalance = 0,
+  isLoading = false,
+  disabled = false,
+  onOpenDeposit,
+  onOpenWithdraw,
+}: WalletHeroCardProps) {
   const [showBalance, setShowBalance] = useState(true)
+  const actionsDisabled = disabled || isLoading
 
   return (
     <div
@@ -32,6 +52,7 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
             alignItems: 'center',
             gap: 8,
             marginBottom: 8,
+            flexWrap: 'wrap',
           }}
         >
           <span
@@ -44,6 +65,19 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
             }}
           >
             Số dư khả dụng
+          </span>
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              padding: '2px 8px',
+              borderRadius: 9999,
+              background: 'rgba(251, 191, 36, 0.20)',
+              color: '#FDE68A',
+              border: '1px solid rgba(251, 191, 36, 0.35)',
+            }}
+          >
+            SePay Sandbox
           </span>
           <button
             type="button"
@@ -77,10 +111,58 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
             fontWeight: 800,
             letterSpacing: '-0.02em',
             color: '#fff',
+            marginBottom: 16,
+          }}
+        >
+          {isLoading ? 'Đang tải...' : showBalance ? formatVND(balance) : '•••••••• ₫'}
+        </div>
+
+        {/* Sub-balances: Locked Escrow & Pending Withdrawal Reserve */}
+        <div
+          style={{
+            display: 'flex',
+            gap: 12,
+            flexWrap: 'wrap',
             marginBottom: 24,
           }}
         >
-          {showBalance ? formatVND(balance) : '•••••••• ₫'}
+          <div
+            style={{
+              background: 'rgba(255,255,255,0.12)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              borderRadius: 8,
+              padding: '8px 14px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              fontSize: 13,
+            }}
+          >
+            <LockSimpleIcon size={15} weight="bold" color="rgba(255,255,255,0.85)" />
+            <span style={{ color: 'rgba(255,255,255,0.80)' }}>Đang ký quỹ:</span>
+            <strong style={{ color: '#fff' }}>
+              {isLoading ? '...' : showBalance ? formatVND(lockedBalance) : '•••• ₫'}
+            </strong>
+          </div>
+
+          <div
+            style={{
+              background: 'rgba(255,255,255,0.12)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              borderRadius: 8,
+              padding: '8px 14px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              fontSize: 13,
+            }}
+          >
+            <ClockCountdownIcon size={15} weight="bold" color="#FDE68A" />
+            <span style={{ color: 'rgba(255,255,255,0.80)' }}>Đang chờ rút:</span>
+            <strong style={{ color: '#fff' }}>
+              {isLoading ? '...' : showBalance ? formatVND(withdrawalReservedBalance) : '•••• ₫'}
+            </strong>
+          </div>
         </div>
 
         {/* Action Buttons: Nạp tiền vào ví & Rút tiền */}
@@ -88,24 +170,27 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
           <button
             type="button"
             onClick={onOpenDeposit}
+            disabled={actionsDisabled}
             style={{
               padding: '12px 24px',
               borderRadius: 8,
               border: 'none',
-              background: '#fff',
+              background: actionsDisabled ? 'rgba(255,255,255,0.55)' : '#fff',
               color: '#0A66C2',
               fontSize: 15,
               fontWeight: 700,
-              cursor: 'pointer',
+              cursor: actionsDisabled ? 'not-allowed' : 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+              boxShadow: actionsDisabled ? 'none' : '0 4px 12px rgba(0,0,0,0.15)',
               transition: 'transform 150ms ease',
             }}
-            onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)')
-            }
+            onMouseEnter={(e) => {
+              if (!actionsDisabled) {
+                ;(e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'
+              }
+            }}
             onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.transform = 'none')}
           >
             <PlusIcon size={18} weight="bold" color="#0A66C2" /> Nạp tiền vào ví
@@ -114,6 +199,7 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
           <button
             type="button"
             onClick={onOpenWithdraw}
+            disabled={actionsDisabled}
             style={{
               padding: '12px 24px',
               borderRadius: 8,
@@ -122,7 +208,8 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
               color: '#fff',
               fontSize: 15,
               fontWeight: 700,
-              cursor: 'pointer',
+              opacity: actionsDisabled ? 0.55 : 1,
+              cursor: actionsDisabled ? 'not-allowed' : 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
@@ -130,9 +217,11 @@ export function WalletHeroCard({ balance, onOpenDeposit, onOpenWithdraw }: Walle
               transition: 'all 150ms ease',
             }}
             onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement
-              el.style.background = 'rgba(255,255,255,0.20)'
-              el.style.transform = 'translateY(-1px)'
+              if (!actionsDisabled) {
+                const el = e.currentTarget as HTMLElement
+                el.style.background = 'rgba(255,255,255,0.20)'
+                el.style.transform = 'translateY(-1px)'
+              }
             }}
             onMouseLeave={(e) => {
               const el = e.currentTarget as HTMLElement
