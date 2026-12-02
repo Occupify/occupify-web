@@ -21,6 +21,7 @@ import {
 import { useCurrentUser } from '@/features/auth'
 import { useProjects, type CreateProjectFormData } from '@/features/projects'
 import { useSavedJobs } from '@/features/saved-items'
+import { useWalletBalance } from '@/features/wallet'
 import { toast } from '@/components/feedback'
 import { ApiError } from '@/types'
 import {
@@ -89,11 +90,12 @@ export function HomePage({
     [onViewProfile, navigate],
   )
 
-  // Server state: Current user profile from TanStack Query
+  // Server state: Current user profile & live wallet balance from TanStack Query
   const { data: currentUser } = useCurrentUser()
+  const { availableBalance: liveWalletBalance } = useWalletBalance(propWalletBalance === undefined)
   const { myProjects = [], employeeProjects = [], pending = [], createProject } = useProjects()
   const currentUserName = propUserName ?? currentUser?.fullName
-  const walletBalance = propWalletBalance ?? currentUser?.walletBalance ?? 0
+  const walletBalance = propWalletBalance ?? liveWalletBalance ?? currentUser?.walletBalance ?? 0
   const myProjectsCount = propMyProjectsCount ?? myProjects.length
   const employeeProjectsCount = propEmployeeProjectsCount ?? employeeProjects.length
   const pendingProjectsCount = propPendingProjectsCount ?? pending.length
