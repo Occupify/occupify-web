@@ -10,7 +10,6 @@ export interface LandingPageProps {
   onLogin?: () => void
   onSignUp?: () => void
   onGoogle?: () => void
-  onAdmin?: () => void
 }
 
 /**
@@ -19,7 +18,7 @@ export interface LandingPageProps {
  * Exact match of Occupify-website-design Landing Page.
  * Orchestrates the Left Brand Panel and the Right Auth Panel.
  */
-export function LandingPage({ onLogin, onSignUp, onGoogle, onAdmin }: LandingPageProps) {
+export function LandingPage({ onLogin, onSignUp, onGoogle }: LandingPageProps) {
   const navigate = useNavigate()
   const googleLoginMutation = useGoogleLogin()
 
@@ -77,14 +76,6 @@ export function LandingPage({ onLogin, onSignUp, onGoogle, onAdmin }: LandingPag
     [googleLoginMutation, onGoogle, navigate],
   )
 
-  const handleAdmin = React.useCallback(() => {
-    if (onAdmin) {
-      onAdmin()
-    } else {
-      navigate('/admin')
-    }
-  }, [onAdmin, navigate])
-
   return (
     <div
       style={{
@@ -105,7 +96,6 @@ export function LandingPage({ onLogin, onSignUp, onGoogle, onAdmin }: LandingPag
         onSignUp={handleSignUp}
         onGoogle={handleGoogle}
         onGoogleSuccess={handleGoogleSuccess}
-        onAdmin={handleAdmin}
       />
     </div>
   )

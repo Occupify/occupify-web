@@ -1,5 +1,5 @@
 import { useEffect, useCallback } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   AdminSidebar,
   UsersTab,
@@ -17,17 +17,27 @@ import {
   useAdminPortal,
 } from '@/features/admin'
 import type { AdminTabId } from '@/features/admin'
+import { useCurrentUser, useSignOut } from '@/features/auth'
+import { useAuthStore } from '@/stores'
 
 const VALID_TABS: AdminTabId[] = ['users', 'projects', 'contracts', 'violations']
 
 export function AdminPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
+  const { isAuthenticated, user } = useAuthStore()
+  const { data: currentUser, isLoading: isLoadingUser } = useCurrentUser()
+  const signOutMutation = useSignOut()
+
+  const effectiveUser = currentUser?.id ? currentUser : user
+  const effectiveRole = effectiveUser?.role?.toUpperCase()
+  const isAdmin = isAuthenticated && effectiveRole === 'ADMIN'
+  const isCheckingAdmin = isAuthenticated && !effectiveRole && isLoadingUser
 
   const tabParam = searchParams.get('tab') as AdminTabId
   const initialTab: AdminTabId = VALID_TABS.includes(tabParam) ? tabParam : 'users'
 
-  const portal = useAdminPortal(initialTab)
+  const portal = useAdminPortal(initialTab, { enabled: isAdmin })
 
   // Sync tab with URL search parameter
   useEffect(() => {
@@ -46,8 +56,33 @@ export function AdminPage() {
   )
 
   const handleBackToWeb = useCallback(() => {
-    navigate('/')
+    navigate('/home')
   }, [navigate])
+
+  const handleSignOut = useCallback(async () => {
+    await signOutMutation.mutateAsync(undefined)
+    navigate('/login', { replace: true })
+  }, [signOutMutation, navigate])
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
+
+  if (isCheckingAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F4F2EE] text-sm font-medium text-black/60">
+        Đang xác thực quyền quản trị...
+      </div>
+    )
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/home" replace />
+  }
+
+  const adminName =
+    effectiveUser?.fullName || effectiveUser?.email?.split('@')[0] || 'Quản trị viên'
+  const adminEmail = effectiveUser?.email || ''
 
   return (
     <div className="flex min-h-screen bg-[#F4F2EE]">
@@ -57,7 +92,11 @@ export function AdminPage() {
         onSelectNav={handleSelectNav}
         flaggedUsersCount={portal.flaggedUsersCount}
         pendingViolationsCount={portal.pendingViolationsCount}
+        adminName={adminName}
+        adminEmail={adminEmail}
+        adminAvatarUrl={effectiveUser?.avatarUrl}
         onBack={handleBackToWeb}
+        onSignOut={handleSignOut}
       />
 
       {/* ── Main Workspace ── */}
