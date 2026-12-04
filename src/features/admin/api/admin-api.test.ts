@@ -8,12 +8,16 @@ import {
   mapReportStatusToLabel,
   mapUserStatusToLabel,
   mapUserRoleToLabel,
+  mapContractStatusToLabel,
+  mapSalaryTypeToPeriod,
   toAdminUser,
   toAdminProject,
+  toAdminContract,
   toAdminViolation,
 } from './admin-mappers.ts'
 import {
   accountModerationRequestSchema,
+  adminContractDetailSingleResponseSchema,
   adminProjectSingleResponseSchema,
   adminReportSingleResponseSchema,
   adminUserSingleResponseSchema,
@@ -230,4 +234,79 @@ test('Zod response schemas validate backend envelopes for users, projects, repor
     },
   })
   assert.strictEqual(dismissedReport.data.status, 'DISMISSED')
+
+  const contractDetail = adminContractDetailSingleResponseSchema.parse({
+    statusCode: 200,
+    message: 'Contract details retrieved successfully',
+    data: {
+      id: 'c2222222-2222-2222-2222-222222222222',
+      jobId: 'b0000000-0000-0000-0000-000000000002',
+      title: 'Frontend Developer - Mobile App',
+      role: 'Frontend Developer',
+      message: 'Deliver milestones weekly',
+      employer: {
+        id: '00000000-0000-0000-0000-000000000001',
+        email: 'employer@occupify.vn',
+        fullName: 'Le Thi Hoa',
+      },
+      employee: {
+        id: '33333333-3333-3333-3333-333333333333',
+        email: 'khoa.nguyen@gmail.com',
+        fullName: 'Nguyen Minh Khoa',
+      },
+      freelancerEmail: 'khoa.nguyen@gmail.com',
+      agreedRate: 15000000,
+      salaryType: 'MONTHLY',
+      status: 'IN_PROGRESS',
+      paymentStatus: 'ESCROW_LOCKED',
+      startedAt: '2026-11-10T00:00:00Z',
+      finishedAt: null,
+      createdAt: '2026-11-10T00:00:00Z',
+      cancellations: [],
+    },
+  })
+  assert.strictEqual(contractDetail.data.status, 'IN_PROGRESS')
+})
+
+test('mapContractStatusToLabel, mapSalaryTypeToPeriod, and toAdminContract map contracts accurately', () => {
+  assert.strictEqual(mapContractStatusToLabel('PENDING'), 'Chờ xác nhận')
+  assert.strictEqual(mapContractStatusToLabel('PENDING_ESCROW'), 'Chờ xác nhận')
+  assert.strictEqual(mapContractStatusToLabel('IN_PROGRESS'), 'Đang thực hiện')
+  assert.strictEqual(mapContractStatusToLabel('COMPLETED'), 'Hoàn thành')
+  assert.strictEqual(mapContractStatusToLabel('CANCELLED'), 'Đã hủy / Thất bại')
+
+  assert.strictEqual(mapSalaryTypeToPeriod('HOURLY'), 'Theo giờ')
+  assert.strictEqual(mapSalaryTypeToPeriod('WEEKLY'), 'Hàng tuần')
+  assert.strictEqual(mapSalaryTypeToPeriod('MONTHLY'), 'Hàng tháng')
+  assert.strictEqual(mapSalaryTypeToPeriod('FIXED'), 'Cố định')
+
+  const mapped = toAdminContract({
+    id: 'c2222222-2222-2222-2222-222222222222',
+    title: 'Frontend Developer - Mobile App',
+    role: 'Frontend Developer',
+    employer: {
+      id: 'emp-1',
+      email: 'employer@occupify.vn',
+      fullName: 'Le Thi Hoa',
+    },
+    employee: {
+      id: 'dev-1',
+      email: 'khoa.nguyen@gmail.com',
+      fullName: 'Nguyen Minh Khoa',
+    },
+    agreedRate: 15000000,
+    salaryType: 'MONTHLY',
+    status: 'IN_PROGRESS',
+    paymentStatus: 'ESCROW_LOCKED',
+    startedAt: '2026-11-10T00:00:00Z',
+    finishedAt: null,
+    createdAt: '2026-11-10T00:00:00Z',
+  })
+
+  assert.strictEqual(mapped.project, 'Frontend Developer - Mobile App')
+  assert.strictEqual(mapped.client.name, 'Le Thi Hoa')
+  assert.strictEqual(mapped.freelancer.name, 'Nguyen Minh Khoa')
+  assert.strictEqual(mapped.status, 'Đang thực hiện')
+  assert.strictEqual(mapped.period, 'Hàng tháng')
+  assert.ok(mapped.payment.includes('/tháng'))
 })
