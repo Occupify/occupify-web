@@ -1,12 +1,15 @@
 import type {
   AdminUser,
   AdminProject,
+  AdminContract,
   AdminViolation,
   AdminProjectReport,
   ProjectHistoryItem,
   UserStatus,
   UserRole,
   ProjectStatus,
+  ContractStatus,
+  ContractPaymentPeriod,
   ViolationCategory,
   ViolationStatus,
 } from '../types'
@@ -15,6 +18,10 @@ import type {
   AdminProjectBackendResponse,
   AdminProjectDetailBackendResponse,
 } from './admin-projects'
+import type {
+  AdminContractBackendResponse,
+  AdminContractDetailBackendResponse,
+} from './admin-contracts'
 import type { AdminReportBackendResponse, AdminReportDetailBackendResponse } from './admin-reports'
 
 const AVATAR_COLORS = [
@@ -245,5 +252,130 @@ export function toAdminViolation(
     evidence: item.description,
     evidenceImage: evidenceImg,
     evidenceUrls: detail?.evidenceUrls || (evidenceImg ? [evidenceImg] : []),
+  }
+}
+
+export function mapContractStatusToLabel(status?: string | null): ContractStatus {
+  const normalized = (status || '').toUpperCase()
+  switch (normalized) {
+    case 'IN_PROGRESS':
+      return 'Đang thực hiện'
+    case 'COMPLETED':
+      return 'Hoàn thành'
+    case 'CANCELLED':
+      return 'Đã hủy / Thất bại'
+    case 'PENDING':
+    case 'PENDING_ESCROW':
+    default:
+      return 'Chờ xác nhận'
+  }
+}
+
+export function mapSalaryTypeToPeriod(salaryType?: string | null): ContractPaymentPeriod {
+  switch ((salaryType || '').toUpperCase()) {
+    case 'HOURLY':
+      return 'Theo giờ'
+    case 'WEEKLY':
+      return 'Hàng tuần'
+    case 'MONTHLY':
+      return 'Hàng tháng'
+    case 'QUARTERLY':
+      return 'Hàng quý'
+    case 'FIXED':
+    default:
+      return 'Cố định'
+  }
+}
+
+function formatDateOnly(isoString?: string | null, fallback = 'Chưa xác định'): string {
+  if (!isoString) return fallback
+  try {
+    const d = new Date(isoString)
+    if (Number.isNaN(d.getTime())) return isoString
+    const pad = (n: number) => n.toString().padStart(2, '0')
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`
+  } catch {
+    return isoString
+  }
+}
+
+export function toAdminContract(
+  item: AdminContractBackendResponse,
+  detail?: AdminContractDetailBackendResponse,
+): AdminContract {
+  const employer = detail?.employer ?? item.employer
+  const employee = detail?.employee ?? item.employee
+  const clientEmail = employer?.email || 'Chưa cập nhật'
+  const clientName =
+    employer?.fullName?.trim() || (employer?.email ? employer.email.split('@')[0] : 'Bên thuê')
+
+  const freelancerEmail = employee?.email || item.freelancerEmail || 'Chưa cập nhật'
+  const freelancerName =
+    employee?.fullName?.trim() ||
+    (freelancerEmail !== 'Chưa cập nhật' ? freelancerEmail.split('@')[0] : 'Freelancer')
+
+  const agreedRate = detail?.agreedRate ?? item.agreedRate
+  const period = mapSalaryTypeToPeriod(detail?.salaryType ?? item.salaryType)
+  const formattedValue =
+    typeof agreedRate === 'number'
+      ? `${new Intl.NumberFormat('vi-VN').format(agreedRate)} ₫`
+      : 'Thỏa thuận'
+
+  const periodSuffixMap: Record<ContractPaymentPeriod, string> = {
+    'Theo giờ': '/giờ',
+    'Hàng tuần': '/tuần',
+    'Hàng tháng': '/tháng',
+    'Hàng quý': '/quý',
+    'Cố định': '',
+  }
+  const paymentDisplay =
+    typeof agreedRate === 'number' ? `${formattedValue}${periodSuffixMap[period]}` : 'Thỏa thuận'
+
+  const rawStatus = (detail?.status || item.status || 'PENDING').toUpperCase()
+  const status = mapContractStatusToLabel(rawStatus)
+  const startDate = formatDateOnly(detail?.startedAt ?? item.startedAt ?? item.createdAt)
+  const endDate = formatDateOnly(
+    detail?.finishedAt ?? item.finishedAt,
+    rawStatus === 'COMPLETED' ? 'Đã hoàn thành' : 'Đang mở',
+  )
+  const title = (detail?.title ?? item.title)?.trim() || `Hợp đồng #${item.id.slice(0, 8)}`
+  const roleLabel = (detail?.role ?? item.role)?.trim() || 'Freelancer'
+
+  return {
+    id: item.id,
+    jobId: detail?.jobId ?? item.jobId ?? undefined,
+    project: title,
+    role: detail?.role ?? item.role ?? null,
+    message: detail?.message ?? null,
+    client: {
+      id: employer?.id,
+      name: clientName,
+      initials: getInitialsFromName(clientName),
+      color: getColorFromString(clientEmail),
+      role: 'Bên thuê (Client)',
+      email: clientEmail,
+    },
+    freelancer: {
+      id: employee?.id,
+      name: freelancerName,
+      initials: getInitialsFromName(freelancerName),
+      color: getColorFromString(freelancerEmail),
+      role: roleLabel,
+      email: freelancerEmail,
+    },
+    value: formattedValue,
+    period,
+    startDate,
+    endDate,
+    status,
+    rawStatus,
+    paymentStatus: detail?.paymentStatus ?? item.paymentStatus ?? null,
+    attachment: {
+      name: `Hop_Dong_${item.id.slice(0, 8).toUpperCase()}.pdf`,
+      size: 'Bản lưu hệ thống',
+    },
+    cancellations: detail?.cancellations ?? [],
+    payment: paymentDisplay,
+    dateRange: `${startDate} — ${endDate}`,
   }
 }

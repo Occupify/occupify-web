@@ -28,11 +28,11 @@ export function ContractDetailModal({ contract, onClose }: ContractDetailModalPr
         {/* Header */}
         <div className="flex items-center justify-between border-b border-black/8 px-6 py-4">
           <div className="flex items-center gap-2 min-w-0 pr-2">
-            <span className="rounded bg-[#EAF1FA] px-2 py-0.5 font-mono text-xs font-bold text-[#0A66C2] shrink-0">
-              {contract.id}
-            </span>
-            <span className="rounded-full border border-[#FDE68A] bg-[#FEF7E0] px-2 py-0.5 text-[10px] font-bold text-[#B06000] shrink-0">
-              Đang phát triển
+            <span
+              className="rounded bg-[#EAF1FA] px-2 py-0.5 font-mono text-xs font-bold text-[#0A66C2] shrink-0"
+              title={contract.id}
+            >
+              #{contract.id.slice(0, 8).toUpperCase()}
             </span>
             <h2 className="text-base font-bold text-black/90 truncate" title={contract.project}>
               {contract.project}
@@ -46,17 +46,6 @@ export function ContractDetailModal({ contract, onClose }: ContractDetailModalPr
           >
             <XIcon size={18} weight="bold" />
           </button>
-        </div>
-
-        {/* Development notice */}
-        <div className="mx-6 mt-4 flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FEF7E0] px-3.5 py-2.5 text-xs text-[#92400E]">
-          <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 text-[10px] font-bold text-white shrink-0">
-            Đang phát triển
-          </span>
-          <span>
-            Dữ liệu hợp đồng chi tiết và tải file PDF hiện đang được hoàn thiện tích hợp cùng
-            backend.
-          </span>
         </div>
 
         {/* Body - Vertical List (1 column, clean & simple) */}
@@ -93,16 +82,20 @@ export function ContractDetailModal({ contract, onClose }: ContractDetailModalPr
                     <EnvelopeIcon size={14} className="text-black/40 shrink-0" />
                     <span>{contract.client.email}</span>
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <PhoneIcon size={14} className="text-black/40 shrink-0" />
-                    <span>{contract.client.phone}</span>
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[#B45309] font-medium">
-                    <StarIcon size={14} weight="fill" className="text-[#F59E0B] shrink-0" />
-                    <span>
-                      {contract.client.rating} / 5.0 ({contract.client.reviewCount} đánh giá)
+                  {contract.client.phone && (
+                    <span className="flex items-center gap-1.5">
+                      <PhoneIcon size={14} className="text-black/40 shrink-0" />
+                      <span>{contract.client.phone}</span>
                     </span>
-                  </span>
+                  )}
+                  {typeof contract.client.rating === 'number' && (
+                    <span className="flex items-center gap-1.5 text-[#B45309] font-medium">
+                      <StarIcon size={14} weight="fill" className="text-[#F59E0B] shrink-0" />
+                      <span>
+                        {contract.client.rating} / 5.0 ({contract.client.reviewCount ?? 0} đánh giá)
+                      </span>
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -136,17 +129,21 @@ export function ContractDetailModal({ contract, onClose }: ContractDetailModalPr
                     <EnvelopeIcon size={14} className="text-black/40 shrink-0" />
                     <span>{contract.freelancer.email}</span>
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <PhoneIcon size={14} className="text-black/40 shrink-0" />
-                    <span>{contract.freelancer.phone}</span>
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[#B45309] font-medium">
-                    <StarIcon size={14} weight="fill" className="text-[#F59E0B] shrink-0" />
-                    <span>
-                      {contract.freelancer.rating} / 5.0 ({contract.freelancer.reviewCount} đánh
-                      giá)
+                  {contract.freelancer.phone && (
+                    <span className="flex items-center gap-1.5">
+                      <PhoneIcon size={14} className="text-black/40 shrink-0" />
+                      <span>{contract.freelancer.phone}</span>
                     </span>
-                  </span>
+                  )}
+                  {typeof contract.freelancer.rating === 'number' && (
+                    <span className="flex items-center gap-1.5 text-[#B45309] font-medium">
+                      <StarIcon size={14} weight="fill" className="text-[#F59E0B] shrink-0" />
+                      <span>
+                        {contract.freelancer.rating} / 5.0 ({contract.freelancer.reviewCount ?? 0}{' '}
+                        đánh giá)
+                      </span>
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -179,7 +176,49 @@ export function ContractDetailModal({ contract, onClose }: ContractDetailModalPr
               <span className="font-medium text-black/60">Ngày kết thúc:</span>
               <span className="font-bold text-black/85">{contract.endDate}</span>
             </div>
+
+            {contract.paymentStatus && (
+              <div className="flex items-center justify-between py-3">
+                <span className="font-medium text-black/60">Trạng thái thanh toán:</span>
+                <span className="font-bold text-black/85">{contract.paymentStatus}</span>
+              </div>
+            )}
           </div>
+
+          {contract.message && (
+            <div className="rounded-lg border border-black/8 bg-[#FAFAF8] p-4">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-black/45">
+                Ghi chú / Điều khoản bổ sung
+              </div>
+              <p className="mt-1.5 whitespace-pre-line leading-relaxed text-black/75">
+                {contract.message}
+              </p>
+            </div>
+          )}
+
+          {contract.cancellations && contract.cancellations.length > 0 && (
+            <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] p-4">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C]">
+                Yêu cầu hủy hợp đồng ({contract.cancellations.length})
+              </div>
+              <div className="mt-2 space-y-2">
+                {contract.cancellations.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded border border-[#FECACA] bg-white p-2.5 text-black/75"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-black/85">
+                        {item.requestedByName || 'Người yêu cầu'}
+                      </span>
+                      <AdminStatusBadge status={item.status} />
+                    </div>
+                    {item.reason && <p className="mt-1 text-black/65">{item.reason}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* 5. Section Preview PDF Tài liệu hợp đồng */}
           <div className="rounded-lg border border-black/8 bg-[#FAFAF8] p-4">

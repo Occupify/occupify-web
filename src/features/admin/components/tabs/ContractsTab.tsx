@@ -25,40 +25,24 @@ export function ContractsTab({
   onStatusFilterChange,
   onSelectContract,
 }: ContractsTabProps) {
-  const FILTER_OPTIONS = ['Tất cả', 'Đang thực hiện', 'Hoàn thành', 'Đã hủy / Thất bại']
+  const FILTER_OPTIONS = [
+    'Tất cả',
+    'Chờ xác nhận',
+    'Đang thực hiện',
+    'Hoàn thành',
+    'Đã hủy / Thất bại',
+  ]
 
   return (
     <div>
       {/* Page Header */}
       <div className="mb-5">
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-black/90">
-            Quản lý hợp đồng
-          </h1>
-          <span className="rounded-full border border-[#FDE68A] bg-[#FEF7E0] px-2.5 py-0.5 text-xs font-bold text-[#B06000]">
-            Tính năng đang phát triển
-          </span>
-        </div>
+        <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-black/90">
+          Quản lý hợp đồng
+        </h1>
         <p className="mt-1 text-sm text-black/60">
           Giám sát hợp đồng điện tử pháp lý và tiến độ bàn giao giữa các bên
         </p>
-      </div>
-
-      {/* Development Notice Banner */}
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#FDE68A] bg-[#FEF7E0] p-4 text-[#92400E]">
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B06000] text-xs font-bold text-white">
-          !
-        </div>
-        <div>
-          <div className="text-xs font-bold uppercase tracking-wide text-[#B06000]">
-            Thông báo tính năng đang phát triển
-          </div>
-          <p className="mt-0.5 text-xs text-[#92400E] leading-relaxed">
-            Hệ thống Quản lý hợp đồng toàn sàn hiện đang được hoàn thiện API backend ở phiên bản kế
-            tiếp. Bạn có thể theo dõi danh sách hợp đồng của từng người dùng cụ thể trong mục{' '}
-            <strong>Quản lý tài khoản</strong>.
-          </p>
-        </div>
       </div>
 
       {/* Top 3 Metric Cards */}
@@ -151,8 +135,11 @@ export function ContractsTab({
                 contracts.map((c) => (
                   <tr key={c.id} className="transition-colors hover:bg-[#FAFAF8]">
                     <td className="px-4 py-3">
-                      <span className="rounded bg-[#EAF1FA] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0A66C2]">
-                        {c.id}
+                      <span
+                        className="rounded bg-[#EAF1FA] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0A66C2]"
+                        title={c.id}
+                      >
+                        #{c.id.slice(0, 8).toUpperCase()}
                       </span>
                       <button
                         type="button"

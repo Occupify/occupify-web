@@ -100,6 +100,55 @@ export const adminReportSingleResponseSchema = z.object({
   data: adminReportBackendSchema,
 })
 
+export const adminContractPartySchema = z
+  .object({
+    id: z.string(),
+    email: nullableString,
+    fullName: nullableString,
+    avatarUrl: z.string().nullable().optional(),
+    role: z.string().nullable().optional(),
+  })
+  .nullable()
+  .optional()
+
+export const adminContractCancellationSchema = z.object({
+  id: z.string(),
+  requestedByUserId: z.string().nullable().optional(),
+  requestedByName: z.string().nullable().optional(),
+  reason: z.string().nullable().optional(),
+  status: z.string(),
+})
+
+export const adminContractBackendSchema = z.object({
+  id: z.string(),
+  jobId: z.string().nullable().optional(),
+  title: z.string().nullable().optional(),
+  role: z.string().nullable().optional(),
+  employer: adminContractPartySchema,
+  employee: adminContractPartySchema,
+  freelancerEmail: z.string().nullable().optional(),
+  agreedRate: z.number().nullable().optional(),
+  salaryType: z.string().nullable().optional(),
+  status: z.string(),
+  paymentStatus: z.string().nullable().optional(),
+  sourceType: z.string().nullable().optional(),
+  startedAt: z.string().nullable().optional(),
+  finishedAt: z.string().nullable().optional(),
+  createdAt: z.string().nullable().optional(),
+})
+
+export const adminContractDetailBackendSchema = adminContractBackendSchema.extend({
+  message: z.string().nullable().optional(),
+  sourceId: z.string().nullable().optional(),
+  cancellations: z.array(adminContractCancellationSchema).optional().default([]),
+})
+
+export const adminContractDetailSingleResponseSchema = z.object({
+  statusCode: z.number(),
+  message: z.string(),
+  data: adminContractDetailBackendSchema,
+})
+
 export function normalizeModerationReason(reason?: string | null): string | null {
   if (typeof reason !== 'string') return null
   const trimmed = reason.trim()

@@ -6,16 +6,9 @@ export interface AuthPanelProps {
   onSignUp: () => void
   onGoogle: () => void
   onGoogleSuccess?: (credentialResponse: CredentialResponse) => void
-  onAdmin: () => void
 }
 
-export function AuthPanel({
-  onLogin,
-  onSignUp,
-  onGoogle,
-  onGoogleSuccess,
-  onAdmin,
-}: AuthPanelProps) {
+export function AuthPanel({ onLogin, onSignUp, onGoogle, onGoogleSuccess }: AuthPanelProps) {
   return (
     <div
       style={{
@@ -153,34 +146,6 @@ export function AuthPanel({
           </span>{' '}
           của Occupify.
         </p>
-        <div style={{ marginTop: 20, textAlign: 'center' }}>
-          <button
-            type="button"
-            onClick={onAdmin}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 12.5,
-              color: '#64748B',
-              fontFamily: 'inherit',
-              fontWeight: 600,
-              padding: '4px 8px',
-              borderRadius: 6,
-              transition: 'all 150ms',
-            }}
-            onMouseEnter={(e) => {
-              ;(e.currentTarget as HTMLElement).style.color = '#0A66C2'
-              ;(e.currentTarget as HTMLElement).style.background = '#EFF6FF'
-            }}
-            onMouseLeave={(e) => {
-              ;(e.currentTarget as HTMLElement).style.color = '#64748B'
-              ;(e.currentTarget as HTMLElement).style.background = 'none'
-            }}
-          >
-            Truy cập Admin Portal →
-          </button>
-        </div>
       </div>
     </div>
   )

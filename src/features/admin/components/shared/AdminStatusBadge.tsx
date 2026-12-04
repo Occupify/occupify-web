@@ -33,8 +33,10 @@ const STATUS_CONFIG: Record<string, StatusStyle> = {
   CLOSED: { label: 'Đã đóng', bg: 'bg-[#F4F2EE]', fg: 'text-black/50' },
   'Đã đóng': { label: 'Đã đóng', bg: 'bg-[#F4F2EE]', fg: 'text-black/50' },
 
-  // Trạng thái khiếu nại / Báo cáo vi phạm
+  // Trạng thái khiếu nại / Báo cáo vi phạm & hợp đồng
   PENDING: { label: 'Chờ xử lý', bg: 'bg-[#FEF7E0]', fg: 'text-[#B06000]' },
+  PENDING_ESCROW: { label: 'Chờ ký quỹ', bg: 'bg-[#FEF7E0]', fg: 'text-[#B06000]' },
+  'Chờ xác nhận': { label: 'Chờ xác nhận', bg: 'bg-[#FEF7E0]', fg: 'text-[#B06000]' },
   'Chờ xử lý': { label: 'Chờ xử lý', bg: 'bg-[#FEF7E0]', fg: 'text-[#B06000]' },
   INVESTIGATING: { label: 'Đang xác minh', bg: 'bg-[#EAF1FA]', fg: 'text-[#0A66C2]' },
   'Đang xác minh': { label: 'Đang xác minh', bg: 'bg-[#EAF1FA]', fg: 'text-[#0A66C2]' },
@@ -42,6 +44,7 @@ const STATUS_CONFIG: Record<string, StatusStyle> = {
   'Đã giải quyết': { label: 'Đã giải quyết', bg: 'bg-[#E6F4EA]', fg: 'text-[#137333]' },
   DISMISSED: { label: 'Đã bác bỏ', bg: 'bg-[#F4F2EE]', fg: 'text-black/50' },
   'Đã bác bỏ': { label: 'Đã bác bỏ', bg: 'bg-[#F4F2EE]', fg: 'text-black/50' },
+  CANCELLED: { label: 'Đã hủy / Thất bại', bg: 'bg-[#FCE8E6]', fg: 'text-[#C03A2B]' },
   'Đã hủy / Thất bại': { bg: 'bg-[#FCE8E6]', fg: 'text-[#C03A2B]', label: 'Đã hủy / Thất bại' },
 }
 

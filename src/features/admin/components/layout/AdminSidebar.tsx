@@ -4,6 +4,7 @@ import {
   FileTextIcon,
   ShieldCheckIcon,
   ArrowLeftIcon,
+  SignOutIcon,
 } from '@phosphor-icons/react'
 import type { AdminTabId } from '../../types'
 
@@ -12,7 +13,21 @@ interface AdminSidebarProps {
   onSelectNav: (tab: AdminTabId) => void
   flaggedUsersCount: number
   pendingViolationsCount: number
+  adminName?: string
+  adminEmail?: string
+  adminAvatarUrl?: string | null
   onBack: () => void
+  onSignOut?: () => void
+}
+
+function getInitials(name?: string, email?: string): string {
+  const source = (name || email || '').trim()
+  if (!source) return 'AD'
+  const parts = source.split(/\s+/).filter(Boolean)
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+  }
+  return source.slice(0, 2).toUpperCase()
 }
 
 export function AdminSidebar({
@@ -20,8 +35,13 @@ export function AdminSidebar({
   onSelectNav,
   flaggedUsersCount,
   pendingViolationsCount,
+  adminName = 'Quản trị viên',
+  adminEmail = '',
+  adminAvatarUrl,
   onBack,
+  onSignOut,
 }: AdminSidebarProps) {
+  const initials = getInitials(adminName, adminEmail)
   const NAV_ITEMS = [
     {
       id: 'users' as const,
@@ -46,7 +66,6 @@ export function AdminSidebar({
       badge: null,
       badgeColor: 'text-[#0A66C2]',
       badgeBg: 'bg-[#EAF1FA]',
-      isDeveloping: true,
     },
     {
       id: 'violations' as const,
@@ -79,7 +98,7 @@ export function AdminSidebar({
           Bảng điều khiển cốt lõi
         </div>
 
-        {NAV_ITEMS.map(({ id, label, Icon, badge, badgeColor, badgeBg, isDeveloping }) => {
+        {NAV_ITEMS.map(({ id, label, Icon, badge, badgeColor, badgeBg }) => {
           const isActive = activeNav === id
           return (
             <button
@@ -94,11 +113,6 @@ export function AdminSidebar({
             >
               <Icon size={18} weight={isActive ? 'fill' : 'regular'} className="shrink-0" />
               <span className="flex-1 truncate">{label}</span>
-              {isDeveloping && (
-                <span className="inline-flex shrink-0 items-center rounded-full border border-[#FDE68A] bg-[#FEF7E0] px-1.5 py-0.5 text-[10px] font-bold text-[#B06000]">
-                  Đang phát triển
-                </span>
-              )}
               {badge !== null && badge > 0 && (
                 <span
                   className={`inline-flex h-[18px] min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${badgeBg} ${badgeColor}`}
@@ -114,12 +128,20 @@ export function AdminSidebar({
       {/* Footer Profile & Back link */}
       <div className="flex shrink-0 flex-col gap-3 border-t border-black/8 bg-[#FAFAF8] p-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A66C2] text-xs font-extrabold text-white">
-            AD
-          </div>
+          {adminAvatarUrl ? (
+            <img
+              src={adminAvatarUrl}
+              alt={adminName}
+              className="h-9 w-9 shrink-0 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0A66C2] text-xs font-extrabold text-white">
+              {initials}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-bold text-black/90">Quản trị viên</div>
-            <div className="truncate text-[11px] text-black/45">admin@occupify.vn</div>
+            <div className="truncate text-sm font-bold text-black/90">{adminName}</div>
+            {adminEmail && <div className="truncate text-[11px] text-black/45">{adminEmail}</div>}
           </div>
         </div>
 
@@ -131,6 +153,17 @@ export function AdminSidebar({
           <ArrowLeftIcon size={14} weight="bold" />
           <span>Quay lại Occupify</span>
         </button>
+
+        {onSignOut && (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#FCA5A5] bg-white py-2 px-3.5 text-xs font-semibold text-[#B91C1C] transition-all hover:bg-[#FEF2F2]"
+          >
+            <SignOutIcon size={14} weight="bold" />
+            <span>Đăng xuất</span>
+          </button>
+        )}
       </div>
     </aside>
   )
