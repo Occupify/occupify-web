@@ -18,13 +18,17 @@ import {
   getAdminProjects,
   getAdminProjectDetail,
   closeAdminProject,
+  getAdminContracts,
+  getAdminContractDetail,
   getAdminReports,
   getAdminReportDetail,
   updateAdminReportStatus,
   toAdminUser,
   toAdminProject,
+  toAdminContract,
   toAdminViolation,
   normalizeModerationReason,
+  type BackendContractStatus,
   type BackendReportStatus,
 } from '../api'
 
@@ -40,7 +44,15 @@ function getErrorMessage(error: unknown, fallback: string): string {
   return fallback
 }
 
-export function useAdminPortal(initialTab: AdminTabId = 'users') {
+export interface UseAdminPortalOptions {
+  enabled?: boolean
+}
+
+export function useAdminPortal(
+  initialTab: AdminTabId = 'users',
+  options: UseAdminPortalOptions = {},
+) {
+  const { enabled = true } = options
   // Navigation
   const [activeNav, setActiveNavState] = useState<AdminTabId>(initialTab)
 
@@ -58,6 +70,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
 
   // Load real users from backend API
   useEffect(() => {
+    if (!enabled) return
     let isMounted = true
     const fetchUsers = async () => {
       try {
@@ -81,7 +94,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
     return () => {
       isMounted = false
     }
-  }, [userSearch, userStatusFilter])
+  }, [enabled, userSearch, userStatusFilter])
 
   const setActiveNav = useCallback((tab: AdminTabId) => {
     setActiveNavState(tab)
@@ -303,6 +316,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
 
   // Load real projects from backend API
   useEffect(() => {
+    if (!enabled) return
     let isMounted = true
     const fetchProjects = async () => {
       try {
@@ -325,7 +339,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
     return () => {
       isMounted = false
     }
-  }, [projectSearch, projectStatusFilter])
+  }, [enabled, projectSearch, projectStatusFilter])
 
   const hiringProjectsCount = useMemo(
     () =>
@@ -419,10 +433,39 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
   }, [])
 
   // ── 3. CONTRACTS DOMAIN ─────────────────────────────────────────────────────
-  const [contracts] = useState<AdminContract[]>([])
+  const [contracts, setContracts] = useState<AdminContract[]>([])
   const [contractSearch, setContractSearch] = useState('')
   const [contractStatusFilter, setContractStatusFilter] = useState('Tất cả')
   const [selectedContractDetail, setSelectedContractDetail] = useState<AdminContract | null>(null)
+
+  // Load real contracts from backend API
+  useEffect(() => {
+    if (!enabled) return
+    let isMounted = true
+    const fetchContracts = async () => {
+      try {
+        let statusParam: BackendContractStatus | undefined = undefined
+        if (contractStatusFilter === 'Chờ xác nhận') statusParam = 'PENDING'
+        if (contractStatusFilter === 'Đang thực hiện') statusParam = 'IN_PROGRESS'
+        if (contractStatusFilter === 'Hoàn thành') statusParam = 'COMPLETED'
+        if (contractStatusFilter === 'Đã hủy / Thất bại') statusParam = 'CANCELLED'
+
+        const res = await getAdminContracts({
+          keyword: contractSearch.trim() || undefined,
+          status: statusParam,
+        })
+        if (isMounted && Array.isArray(res.data)) {
+          setContracts(res.data.map((c) => toAdminContract(c)))
+        }
+      } catch {
+        // Fallback gracefully
+      }
+    }
+    fetchContracts()
+    return () => {
+      isMounted = false
+    }
+  }, [enabled, contractSearch, contractStatusFilter])
 
   const inProgressContractsCount = useMemo(
     () =>
@@ -444,18 +487,36 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
     return contracts.filter((c) => {
       const matchQ =
         !q ||
+        c.id.toLowerCase().includes(q) ||
         c.project.toLowerCase().includes(q) ||
         c.client.name.toLowerCase().includes(q) ||
-        c.freelancer.name.toLowerCase().includes(q)
+        c.client.email.toLowerCase().includes(q) ||
+        c.freelancer.name.toLowerCase().includes(q) ||
+        c.freelancer.email.toLowerCase().includes(q)
       const matchStatus =
         contractStatusFilter === 'Tất cả' ||
         c.status === contractStatusFilter ||
+        (contractStatusFilter === 'Chờ xác nhận' &&
+          ((c.status as string) === 'PENDING' || (c.status as string) === 'PENDING_ESCROW')) ||
         (contractStatusFilter === 'Đang thực hiện' && (c.status as string) === 'IN_PROGRESS') ||
         (contractStatusFilter === 'Hoàn thành' && (c.status as string) === 'COMPLETED') ||
         (contractStatusFilter === 'Đã hủy / Thất bại' && (c.status as string) === 'CANCELLED')
       return matchQ && matchStatus
     })
   }, [contracts, contractSearch, contractStatusFilter])
+
+  const handleOpenContractDetail = useCallback(async (contract: AdminContract | null) => {
+    setSelectedContractDetail(contract)
+    if (!contract) return
+    try {
+      const res = await getAdminContractDetail(contract.id)
+      if (res.data) {
+        setSelectedContractDetail(toAdminContract(res.data, res.data))
+      }
+    } catch {
+      // Keep initial modal data
+    }
+  }, [])
 
   // ── 4. VIOLATIONS DOMAIN ────────────────────────────────────────────────────
   const [violations, setViolations] = useState<AdminViolation[]>([])
@@ -471,6 +532,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
 
   // Load real violation reports from backend API
   useEffect(() => {
+    if (!enabled) return
     let isMounted = true
     const fetchReports = async () => {
       try {
@@ -493,7 +555,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
     return () => {
       isMounted = false
     }
-  }, [violationStatusFilter])
+  }, [enabled, violationStatusFilter])
 
   const pendingViolationsCount = useMemo(
     () =>
@@ -747,7 +809,7 @@ export function useAdminPortal(initialTab: AdminTabId = 'users') {
     inProgressContractsCount,
     completedContractsCount,
     selectedContractDetail,
-    setSelectedContractDetail,
+    setSelectedContractDetail: handleOpenContractDetail,
 
     // Violations
     violations,
