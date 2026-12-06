@@ -17,6 +17,7 @@ const AdminPage = lazy(() => import('@/pages/admin'))
 const MyWalletPage = lazy(() => import('@/pages/wallet'))
 const FinancialHistoryPage = lazy(() => import('@/pages/financial-history'))
 const OccupifyAiPage = lazy(() => import('@/pages/occupify-ai'))
+const JobFinderPage = lazy(() => import('@/pages/job-finder'))
 
 export const router = createBrowserRouter([
   // Standalone public entry / authentication views
@@ -72,6 +73,10 @@ export const router = createBrowserRouter([
       {
         path: 'occupify-ai',
         Component: OccupifyAiPage,
+      },
+      {
+        path: 'job-finder',
+        Component: JobFinderPage,
       },
       {
         path: 'projects',

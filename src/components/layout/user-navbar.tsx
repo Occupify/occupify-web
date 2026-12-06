@@ -5,6 +5,7 @@ import {
   BookmarkIcon,
   BriefcaseMetalIcon,
   CaretDownIcon,
+  GraphIcon,
   HouseIcon,
   SignOutIcon,
   SparkleIcon,
@@ -46,6 +47,7 @@ export function UserNavBar({ unreadNotificationsCount }: UserNavBarProps = {}) {
   const navItems = [
     { to: '/home', label: 'Trang chủ', Icon: HouseIcon, end: false },
     { to: '/workspace', label: 'Quản lý dự án', Icon: BriefcaseMetalIcon, end: false },
+    { to: '/job-finder', label: 'Tìm việc IT', Icon: GraphIcon, end: false },
     { to: '/occupify-ai', label: 'Occupify AI', Icon: SparkleIcon, end: false },
     { to: '/saved', label: 'Mục đã lưu', Icon: BookmarkIcon, end: false },
     {
@@ -96,7 +98,7 @@ export function UserNavBar({ unreadNotificationsCount }: UserNavBarProps = {}) {
               {({ isActive }) => (
                 <>
                   <Icon size={19} weight={isActive ? 'fill' : 'regular'} />
-                  <span className="hidden sm:inline">{label}</span>
+                  <span className="hidden md:inline whitespace-nowrap">{label}</span>
                   {badge !== undefined && (
                     <span className="min-w-[16px] rounded-full px-1.5 py-0.5 text-center text-[10px] font-bold !text-white !bg-[#EF4444] shadow-xs">
                       {badge}

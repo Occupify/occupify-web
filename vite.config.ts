@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const isAnalyze = mode === 'analyze'
   const port = Number(env.VITE_APP_PORT) || 3000
+  const jobFinderProxyTarget = env.VITE_JOB_FINDER_PROXY_TARGET || 'http://127.0.0.1:8000'
 
   return {
     plugins: [
@@ -31,6 +32,13 @@ export default defineConfig(({ mode }) => {
     server: {
       port,
       host: true,
+      proxy: {
+        '/job-finder-api': {
+          target: jobFinderProxyTarget,
+          changeOrigin: true,
+          rewrite: (requestPath) => requestPath.replace(/^\/job-finder-api/, ''),
+        },
+      },
     },
 
     build: {
@@ -52,6 +60,12 @@ export default defineConfig(({ mode }) => {
               }
               if (id.includes('@phosphor-icons/react')) {
                 return 'vendor-icons'
+              }
+              if (id.includes('echarts') || id.includes('zrender')) {
+                return 'vendor-echarts'
+              }
+              if (id.includes('pdfjs-dist')) {
+                return 'vendor-pdfjs'
               }
               if (
                 id.includes('zustand') ||
