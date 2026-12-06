@@ -106,6 +106,20 @@
 
   --color-secondary-500: #b07f00; /* LinkedIn Premium Gold */
   --color-tertiary-500: #44712e; /* Open To Work Green */
+
+  /* =========================================================================
+     Job Finder GNN Categorical Cluster & Domain Tokens
+     ========================================================================= */
+  --cluster-0: #b45309; /* Full-stack Web & Offshore */
+  --cluster-1: #2e7d32; /* Viễn thông, R&D & Cloud */
+  --cluster-2: #6d4c9e; /* Product / Enterprise SaaS */
+  --cluster-3: #0a66c2; /* Ngân hàng & Chuyển đổi Dữ liệu */
+  --cluster-4: #9f3a46; /* Nhúng / Automotive / C++ */
+
+  --domain-software: #0a66c2;
+  --domain-devops: #0f766e;
+  --domain-ai: #7c3aed;
+  --domain-management: #b45309;
 }
 
 /* Dark Mode Overrides */
@@ -138,9 +152,26 @@
   --color-occupify-primary: #0a66c2;
   --color-occupify-primary-hover: #084fa0;
   --color-occupify-primary-soft: #eaf1fa;
+  --color-occupify-primary-soft-hover: #dce9f8;
   --color-occupify-canvas: #f4f2ee;
+  --color-occupify-surface: #f8fafc;
+  --color-occupify-surface-subtle: #f1f5f9;
   --color-occupify-subtle: #fafaf8;
   --color-occupify-elevated: #ffffff;
+  --color-occupify-ink: #0f172a;
+  --color-occupify-ink-muted: #475569;
+  --color-occupify-ink-subtle: #94a3b8;
+  --color-occupify-border: #e2e8f0;
+  --color-occupify-border-strong: #cbd5e1;
+  --color-occupify-success: #057642;
+  --color-occupify-success-soft: #e5f6e8;
+  --color-occupify-warning: #915907;
+  --color-occupify-warning-soft: #fff4d6;
+  --color-occupify-warning-dot: #d97706;
+  --color-occupify-error: #c03a2b;
+  --color-occupify-error-soft: #fbe2e2;
+  --color-occupify-cluster-1: #2e7d32;
+  --color-occupify-gold: #b07f00;
 
   --font-sans:
     'Plus Jakarta Sans', 'Inter', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI',
@@ -473,6 +504,71 @@ h6 {
 
 .animate-spin-slow {
   animation: spinSlow 3s linear infinite;
+}
+
+/* =========================================================================
+   Job Finder Split Workspace Layout & Skeleton Utilities
+   ========================================================================= */
+.job-finder-viewport {
+  height: calc(100dvh - 3.5rem);
+}
+
+.job-finder-list-pane {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .job-finder-list-pane {
+    width: 440px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .job-finder-list-pane {
+    width: 480px;
+  }
+}
+
+.job-finder-filter-sidebar {
+  width: 296px;
+}
+
+.job-finder-drawer-panel {
+  max-width: 600px;
+}
+
+.job-finder-popover {
+  width: 272px;
+}
+
+.job-finder-search-dropdown {
+  width: 260px;
+}
+
+.job-finder-node-search {
+  width: 196px;
+}
+
+@media (min-width: 640px) {
+  .job-finder-node-search {
+    width: 232px;
+  }
+}
+
+.job-finder-skeleton {
+  background-color: var(--border-default);
+  border-radius: var(--radius-sm);
+  animation: jobFinderPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes jobFinderPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
