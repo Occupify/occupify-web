@@ -19,24 +19,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Fabrication",
-      "Production",
-      "Hàn Mig- Mag- Tig",
-      "WPS",
-      "Welding Technology"
-    ],
+    "skills": ["Fabrication", "Production", "Hàn Mig- Mag- Tig", "WPS", "Welding Technology"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": null,
     "description_text": "VDL ETG Vietnam is a Netherlands-based export processing manufacturing company. As we continue to grow, we are looking for 01 member to join our Production team.\nMain Tasks & Responsibilities:\n-\tDesign and read the 2D/3D drawing,\n-\tEstablish WPS (welding procedure specification), qualify welders\n-\tMaking Working instruction/ Manual/ Routing and Bill of Material (BOM)\n-\tCalibration welding machine, control welding...",
     "description_html": "<p>VDL ETG Vietnam is a Netherlands-based export processing manufacturing company. As we continue to grow, we are looking for 01 member to join our Production team.</p><p>Main Tasks &amp; Responsibilities:</p><p>-\tDesign and read the 2D/3D drawing, </p><p>-\tEstablish WPS (welding procedure specification), qualify welders</p><p>-\tMaking Working instruction/ Manual/ Routing and Bill of Material (BOM)</p><p>-\tCalibration welding machine, control welding...",
     "requirements_text": "- University & above graduated in Mechanical Engineering, Engineering, or equivalent\n- At least 2 years of relevant experience. Experience in metal welding, welding inspector, NDT\n(Freshers are warmly welcomed)\n- Familiar with TIG/MIG/MAG and ISO 9001, ERP system\n- Good computer skill and English (reading and writing), can communicate in oral English\nBENEFIT:\n- Competitive salary package + 13th-month...",
-    "benefits": [
-      "Team Activities",
-      "Transportation",
-      "Others"
-    ],
+    "benefits": ["Team Activities", "Transportation", "Others"],
     "posted_date": "2026-08-31T17:42:52+07:00",
     "expired_date": "2026-10-05T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:08:16.516138Z"
@@ -60,14 +50,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "AI",
-      "Generative AI",
-      "Agentic AI",
-      "DevOps",
-      "Fullstack",
-      "Software Architecture"
-    ],
+    "skills": ["AI", "Generative AI", "Agentic AI", "DevOps", "Fullstack", "Software Architecture"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -89,9 +72,7 @@
     "title": "Senior/Expert Data Architect Database, ETL/ELT",
     "company_name": "ABBANK",
     "company_logo": "https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NzA0NDc2OCwicHVyIjoiYmxvYl9pZCJ9fQ==--58852c6ffb6b5f4d6aa11d51a36133557ea29c4b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fZml0IjpbMTcwLG51bGxdfSwicHVyIjoidmFyaWF0aW9uIn19--f02e0eabf9f34431b8e6312d2e4f969eef4fa3a8/ABB_CoreID_RGB.png",
-    "locations": [
-      "36 Hoàng Cầu, Quận Đống Đa, Hà Nội"
-    ],
+    "locations": ["36 Hoàng Cầu, Quận Đống Đa, Hà Nội"],
     "salary": {
       "raw": "Very Attractive!!! USD",
       "currency": "USD",
@@ -99,14 +80,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Data Warehousing",
-      "Business Intelligence",
-      "Oracle",
-      "ELT",
-      "ETL",
-      "Database"
-    ],
+    "skills": ["Data Warehousing", "Business Intelligence", "Oracle", "ELT", "ETL", "Database"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -128,9 +102,7 @@
     "title": "Expert of Application Architecture",
     "company_name": "ABBANK",
     "company_logo": "https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NzA0NDc2OCwicHVyIjoiYmxvYl9pZCJ9fQ==--58852c6ffb6b5f4d6aa11d51a36133557ea29c4b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fZml0IjpbMTcwLG51bGxdfSwicHVyIjoidmFyaWF0aW9uIn19--f02e0eabf9f34431b8e6312d2e4f969eef4fa3a8/ABB_CoreID_RGB.png",
-    "locations": [
-      "36 Hoàng Cầu, Quận Đống Đa, Hà Nội"
-    ],
+    "locations": ["36 Hoàng Cầu, Quận Đống Đa, Hà Nội"],
     "salary": {
       "raw": "Very Attractive!!! USD",
       "currency": "USD",
@@ -138,14 +110,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Cloud",
-      "Software Architecture",
-      "API",
-      "Kubernetes",
-      "Docker",
-      "DevOps"
-    ],
+    "skills": ["Cloud", "Software Architecture", "API", "Kubernetes", "Docker", "DevOps"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -167,9 +132,7 @@
     "title": "Fullstack Developer (C#, .NET, Vuejs) - Lương Upto 40 Triệu/Tháng",
     "company_name": "Công ty Cổ phần MISA",
     "company_logo": "https://cdn-new.topcv.vn/unsafe/https://static.topcv.vn/company_logos/YVVFSY05ZUhqjlVHtBl2kOD1a189WFj0_1652947920____d78c5dd2ab820dcbb9a367b40e712067.jpg",
-    "locations": [
-      "Hà Nội"
-    ],
+    "locations": ["Hà Nội"],
     "salary": {
       "raw": "Tới 40 triệu Xem mức lương thị trường cho vị trí này",
       "currency": "VND",
@@ -177,11 +140,7 @@
       "max_value": 40000000.0,
       "is_negotiable": false
     },
-    "skills": [
-      "Fullstack Developer",
-      "Công nghệ Thông tin",
-      "Software Engineering"
-    ],
+    "skills": ["Fullstack Developer", "Công nghệ Thông tin", "Software Engineering"],
     "job_level": null,
     "employment_type": "Toàn thời gian",
     "experience": "3 năm",
@@ -201,10 +160,7 @@
     "title": "Senior IT Business Analyst (FMCG, Retail)",
     "company_name": "Công Ty Cổ Phần Tập Đoàn Masan",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/c0/11172433.png",
-    "locations": [
-      "Ho Chi Minh",
-      "23 Le Duan, Sai Gon Ward, HCMC"
-    ],
+    "locations": ["Ho Chi Minh", "23 Le Duan, Sai Gon Ward, HCMC"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -225,10 +181,7 @@
     "description_text": "Key Responsibilities\nWork directly with stakeholders to collect, analyze, and design requirements for internal systems and applications.\nAnalyze end-to-end business processes, handling multi-layer, cross-module flows.\nPrepare business requirement documentation and coordinate with the implementation team to ensure solutions meet the intended requirements.\nPartner with Dev/QC teams, supporting solution clarification and UAT.\nPropose enhancements and new features to existing systems...",
     "description_html": "<p><strong>Key Responsibilities</strong></p><p>Work directly with stakeholders to collect, analyze, and design requirements for internal systems and applications.</p><p>Analyze end-to-end business processes, handling multi-layer, cross-module flows.</p><p>Prepare business requirement documentation and coordinate with the implementation team to ensure solutions meet the intended requirements.</p><p>Partner with Dev/QC teams, supporting solution clarification and UAT.</p><p>Propose enhancements and new features to existing systems...",
     "requirements_text": "4+ years of experience as an IT Business Analyst.\nExperience implementing WMS, DMS, Staff Performance and relevant projects.\nProficient in Jira and Confluence.\nStrong logical thinking, with the ability to handle complex systems and multiple stakeholders.\nGood communication skills.\nRefer a candidate with experience in retail chain",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T18:14:14+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:26:45.805538Z"
@@ -241,10 +194,7 @@
     "title": "AI Engineer",
     "company_name": "Trường Đại học VinUni",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/d5/10894078.png",
-    "locations": [
-      "Ha Noi",
-      "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -265,10 +215,7 @@
     "description_text": "We are looking for an AI Engineer to build practical, reliable AI-powered solutions for Higher Education.\nYou will work closely with Product, Engineering, Data, and education-domain teams to translate real user needs into scalable AI capabilities. The role focuses on applying modern AI technologies effectively, integrating them into existing digital products and workflows, and continuously...",
     "description_html": "<p>We are looking for an AI Engineer to build practical, reliable AI-powered solutions for Higher Education.</p><p><br></p><p>You will work closely with Product, Engineering, Data, and education-domain teams to translate real user needs into scalable AI capabilities. The role focuses on applying modern AI technologies effectively, integrating them into existing digital products and workflows, and continuously...",
     "requirements_text": "Required\n- Bachelor’s or Master’s degree in Computer Science, AI, Data Science, Engineering, or related fields.\n- Strong foundation in machine learning and data structures.\n- Strong programming skills in Python and experience developing backend services or APIs and common AI frameworks (PyTorch, TensorFlow, or similar).\n- Ability to write clean, testable, maintainable, and well-documented code.\n- Strong problem-solving...",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T17:24:35+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:26:45.824888Z"
@@ -292,13 +239,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "C++",
-      "Machine Learning",
-      "Java",
-      "PYTHON",
-      "Deep Learning"
-    ],
+    "skills": ["C++", "Machine Learning", "Java", "PYTHON", "Deep Learning"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": null,
@@ -327,10 +268,7 @@
     "title": "Data Engineer",
     "company_name": "Trường Đại học VinUni",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/d5/10894078.png",
-    "locations": [
-      "Ha Noi",
-      "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -338,23 +276,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "PYTHON",
-      "Sql And Relational Databases",
-      "ETL",
-      "Cloud Platform",
-      "Collaboration"
-    ],
+    "skills": ["PYTHON", "Sql And Relational Databases", "ETL", "Cloud Platform", "Collaboration"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": "3 năm",
     "description_text": "We are looking for a Data Engineer with a strong backend engineering foundation to design, build, and operate scalable data pipelines, data services, and cloud-based data platforms.\nThe ideal candidate should have solid experience in data engineering, backend development, databases, and cloud infrastructure, with the ability to work across data integration, APIs, ETL/ELT, and production...",
     "description_html": "<p>We are looking for a Data Engineer with a strong backend engineering foundation to design, build, and operate scalable data pipelines, data services, and cloud-based data platforms.</p><p>The ideal candidate should have solid experience in data engineering, backend development, databases, and cloud infrastructure, with the ability to work across data integration, APIs, ETL/ELT, and production...",
     "requirements_text": "Required:\n- Bachelor‘s degree in Information Technology, Computer Science, System Engineering, or related field.\n- 3+ years of experience in Data Engineering, Backend Engineering, or related software engineering roles.\n- Strong programming skills in Python, Java, Node.js, or similar backend technologies.\n- Hands-on experience with SQL and relational databases such as PostgreSQL/MySQL, including data modeling and query optimization.\n-...",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T17:22:33+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:26:45.846805Z"
@@ -378,14 +307,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "AI",
-      "Generative AI",
-      "Agentic AI",
-      "DevOps",
-      "Fullstack",
-      "Software Architecture"
-    ],
+    "skills": ["AI", "Generative AI", "Agentic AI", "DevOps", "Fullstack", "Software Architecture"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -407,9 +329,7 @@
     "title": "Senior/Expert Data Architect Database, ETL/ELT",
     "company_name": "ABBANK",
     "company_logo": "https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NzA0NDc2OCwicHVyIjoiYmxvYl9pZCJ9fQ==--58852c6ffb6b5f4d6aa11d51a36133557ea29c4b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fZml0IjpbMTcwLG51bGxdfSwicHVyIjoidmFyaWF0aW9uIn19--f02e0eabf9f34431b8e6312d2e4f969eef4fa3a8/ABB_CoreID_RGB.png",
-    "locations": [
-      "36 Hoàng Cầu, Quận Đống Đa, Hà Nội"
-    ],
+    "locations": ["36 Hoàng Cầu, Quận Đống Đa, Hà Nội"],
     "salary": {
       "raw": "Very Attractive!!! USD",
       "currency": "USD",
@@ -417,14 +337,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Data Warehousing",
-      "Business Intelligence",
-      "Oracle",
-      "ELT",
-      "ETL",
-      "Database"
-    ],
+    "skills": ["Data Warehousing", "Business Intelligence", "Oracle", "ELT", "ETL", "Database"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -446,9 +359,7 @@
     "title": "Expert of Application Architecture",
     "company_name": "ABBANK",
     "company_logo": "https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NzA0NDc2OCwicHVyIjoiYmxvYl9pZCJ9fQ==--58852c6ffb6b5f4d6aa11d51a36133557ea29c4b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fZml0IjpbMTcwLG51bGxdfSwicHVyIjoidmFyaWF0aW9uIn19--f02e0eabf9f34431b8e6312d2e4f969eef4fa3a8/ABB_CoreID_RGB.png",
-    "locations": [
-      "36 Hoàng Cầu, Quận Đống Đa, Hà Nội"
-    ],
+    "locations": ["36 Hoàng Cầu, Quận Đống Đa, Hà Nội"],
     "salary": {
       "raw": "Very Attractive!!! USD",
       "currency": "USD",
@@ -456,14 +367,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Cloud",
-      "Software Architecture",
-      "API",
-      "Kubernetes",
-      "Docker",
-      "DevOps"
-    ],
+    "skills": ["Cloud", "Software Architecture", "API", "Kubernetes", "Docker", "DevOps"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -485,9 +389,7 @@
     "title": "Senior Database Administrator PostgreSQL/AWS/Aurora",
     "company_name": "Katalon",
     "company_logo": "https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mjg2Mjc5MywicHVyIjoiYmxvYl9pZCJ9fQ==--43a261ae00d3a967d1507a78539d8177bc53ec7d/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fZml0IjpbMTcwLG51bGxdfSwicHVyIjoidmFyaWF0aW9uIn19--f02e0eabf9f34431b8e6312d2e4f969eef4fa3a8/Katalon-Logo_stacked_RGB@1x%20(1).png",
-    "locations": [
-      "Viettel Building, 285 Cach Mang Thang Tam Street, Quận 10, Hồ Chí Minh"
-    ],
+    "locations": ["Viettel Building, 285 Cach Mang Thang Tam Street, Quận 10, Hồ Chí Minh"],
     "salary": {
       "raw": "You'll love it USD",
       "currency": "USD",
@@ -495,14 +397,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Database",
-      "Amazon Aurora",
-      "Oracle",
-      "DBA",
-      "PostgreSql",
-      "AWS"
-    ],
+    "skills": ["Database", "Amazon Aurora", "Oracle", "DBA", "PostgreSql", "AWS"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -535,14 +430,7 @@
       "max_value": 9000.0,
       "is_negotiable": false
     },
-    "skills": [
-      "Software Architecture",
-      "LLM",
-      "Data Warehousing",
-      "AI",
-      "DevSecOps",
-      "Security"
-    ],
+    "skills": ["Software Architecture", "LLM", "Data Warehousing", "AI", "DevSecOps", "Security"],
     "job_level": null,
     "employment_type": "FULL_TIME",
     "experience": null,
@@ -564,9 +452,7 @@
     "title": "Kỹ Sư AI/ Máy Học (AI/ML Engineer) - 25-70 Triệu - Hồ Chí Minh (Hóc Môn/ Quận 12)",
     "company_name": "Công Ty Cổ Phần Thực Phẩm Fresco",
     "company_logo": "https://cdn-new.topcv.vn/unsafe/https://static.topcv.vn/company_logos/DF324nPuoWLXyIStnjiqLMhKZfUvAZpj_1690253526____bb950267bf0306848571193d29ae7dc2.png",
-    "locations": [
-      "Hồ Chí Minh"
-    ],
+    "locations": ["Hồ Chí Minh"],
     "salary": {
       "raw": "25 - 70 triệu Xem mức lương thị trường cho vị trí này",
       "currency": "VND",
@@ -574,11 +460,7 @@
       "max_value": 70000000.0,
       "is_negotiable": false
     },
-    "skills": [
-      "AI Engineer",
-      "Công nghệ Thông tin",
-      "Artificial Intelligence (AI)"
-    ],
+    "skills": ["AI Engineer", "Công nghệ Thông tin", "Artificial Intelligence (AI)"],
     "job_level": null,
     "employment_type": "Toàn thời gian",
     "experience": "2 năm",
@@ -598,9 +480,7 @@
     "title": "Cộng Tác Viên Xử Lý Dữ Liệu Hình Ảnh",
     "company_name": "Công ty TNHH LTS Global Digital Services",
     "company_logo": "https://cdn-new.topcv.vn/unsafe/https://static.topcv.vn/company_logos/8MPVJwEDVDdhXUIG8dIWzCAlZNfwbUSc_1665048397____95aba972491311c760b00fe2759fbfba.jpg",
-    "locations": [
-      "Hà Nội"
-    ],
+    "locations": ["Hà Nội"],
     "salary": {
       "raw": "6 - 8 triệu Xem mức lương thị trường cho vị trí này",
       "currency": "VND",
@@ -632,10 +512,7 @@
     "title": "Senior IT Business Analyst (FMCG, Retail)",
     "company_name": "Công Ty Cổ Phần Tập Đoàn Masan",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/c0/11172433.png",
-    "locations": [
-      "Ho Chi Minh",
-      "23 Le Duan, Sai Gon Ward, HCMC"
-    ],
+    "locations": ["Ho Chi Minh", "23 Le Duan, Sai Gon Ward, HCMC"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -656,10 +533,7 @@
     "description_text": "Key Responsibilities\nWork directly with stakeholders to collect, analyze, and design requirements for internal systems and applications.\nAnalyze end-to-end business processes, handling multi-layer, cross-module flows.\nPrepare business requirement documentation and coordinate with the implementation team to ensure solutions meet the intended requirements.\nPartner with Dev/QC teams, supporting solution clarification and UAT.\nPropose enhancements and new features to existing systems...",
     "description_html": "<p><strong>Key Responsibilities</strong></p><p>Work directly with stakeholders to collect, analyze, and design requirements for internal systems and applications.</p><p>Analyze end-to-end business processes, handling multi-layer, cross-module flows.</p><p>Prepare business requirement documentation and coordinate with the implementation team to ensure solutions meet the intended requirements.</p><p>Partner with Dev/QC teams, supporting solution clarification and UAT.</p><p>Propose enhancements and new features to existing systems...",
     "requirements_text": "4+ years of experience as an IT Business Analyst.\nExperience implementing WMS, DMS, Staff Performance and relevant projects.\nProficient in Jira and Confluence.\nStrong logical thinking, with the ability to handle complex systems and multiple stakeholders.\nGood communication skills.\nRefer a candidate with experience in retail chain",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T18:14:14+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:07.988605Z"
@@ -672,10 +546,7 @@
     "title": "AI Engineer",
     "company_name": "Trường Đại học VinUni",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/d5/10894078.png",
-    "locations": [
-      "Ha Noi",
-      "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -696,10 +567,7 @@
     "description_text": "We are looking for an AI Engineer to build practical, reliable AI-powered solutions for Higher Education.\nYou will work closely with Product, Engineering, Data, and education-domain teams to translate real user needs into scalable AI capabilities. The role focuses on applying modern AI technologies effectively, integrating them into existing digital products and workflows, and continuously...",
     "description_html": "<p>We are looking for an AI Engineer to build practical, reliable AI-powered solutions for Higher Education.</p><p><br></p><p>You will work closely with Product, Engineering, Data, and education-domain teams to translate real user needs into scalable AI capabilities. The role focuses on applying modern AI technologies effectively, integrating them into existing digital products and workflows, and continuously...",
     "requirements_text": "Required\n- Bachelor’s or Master’s degree in Computer Science, AI, Data Science, Engineering, or related fields.\n- Strong foundation in machine learning and data structures.\n- Strong programming skills in Python and experience developing backend services or APIs and common AI frameworks (PyTorch, TensorFlow, or similar).\n- Ability to write clean, testable, maintainable, and well-documented code.\n- Strong problem-solving...",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T17:24:35+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.008852Z"
@@ -723,13 +591,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "C++",
-      "Machine Learning",
-      "Java",
-      "PYTHON",
-      "Deep Learning"
-    ],
+    "skills": ["C++", "Machine Learning", "Java", "PYTHON", "Deep Learning"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": null,
@@ -758,10 +620,7 @@
     "title": "Data Engineer",
     "company_name": "Trường Đại học VinUni",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/d5/10894078.png",
-    "locations": [
-      "Ha Noi",
-      "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Trường đại học VinUni, Vinhomes Ocean park, Gia Lâm, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -769,23 +628,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "PYTHON",
-      "Sql And Relational Databases",
-      "ETL",
-      "Cloud Platform",
-      "Collaboration"
-    ],
+    "skills": ["PYTHON", "Sql And Relational Databases", "ETL", "Cloud Platform", "Collaboration"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": "3 năm",
     "description_text": "We are looking for a Data Engineer with a strong backend engineering foundation to design, build, and operate scalable data pipelines, data services, and cloud-based data platforms.\nThe ideal candidate should have solid experience in data engineering, backend development, databases, and cloud infrastructure, with the ability to work across data integration, APIs, ETL/ELT, and production...",
     "description_html": "<p>We are looking for a Data Engineer with a strong backend engineering foundation to design, build, and operate scalable data pipelines, data services, and cloud-based data platforms.</p><p>The ideal candidate should have solid experience in data engineering, backend development, databases, and cloud infrastructure, with the ability to work across data integration, APIs, ETL/ELT, and production...",
     "requirements_text": "Required:\n- Bachelor‘s degree in Information Technology, Computer Science, System Engineering, or related field.\n- 3+ years of experience in Data Engineering, Backend Engineering, or related software engineering roles.\n- Strong programming skills in Python, Java, Node.js, or similar backend technologies.\n- Hands-on experience with SQL and relational databases such as PostgreSQL/MySQL, including data modeling and query optimization.\n-...",
-    "benefits": [
-      "Training",
-      "Others"
-    ],
+    "benefits": ["Training", "Others"],
     "posted_date": "2026-09-21T17:22:33+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.026692Z"
@@ -822,11 +672,7 @@
     "description_text": "JOB OVERVIEW:\nWe are seeking a highly motivated and analytically strong Commercial Data Analyst to support the Global Commercial Excellence Team. In this role, you will transform commercial, market, customer, and performance data into actionable insights that support strategic planning, pricing excellence, commercial governance, forecasting, channel development, and business growth initiatives across regions, channels, and...",
     "description_html": "<p><strong>JOB OVERVIEW:</strong></p><p>We are seeking a highly motivated and analytically strong <strong>Commercial Data Analyst</strong> to support the Global Commercial Excellence Team. In this role, you will transform commercial, market, customer, and performance data into actionable insights that support strategic planning, pricing excellence, commercial governance, forecasting, channel development, and business growth initiatives across regions, channels, and...",
     "requirements_text": "QUALIFICATIONS:\n• Bachelor's degree in Business Administration, Economics, Finance, Data Analytics, Statistics, or a related field.\n• Minimum 3 years of experience in Commercial Analytics, Business Intelligence, Sales Controlling, Business Analytics, or a related analytical role.\n• Advanced Microsoft Excel skills.\n• Strong Power BI expertise, including dashboard development, KPI tracking, and management reporting.\n• Excellent English communication...",
-    "benefits": [
-      "Training",
-      "Team Activities",
-      "Others"
-    ],
+    "benefits": ["Training", "Team Activities", "Others"],
     "posted_date": "2026-09-21T16:50:37+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.032114Z"
@@ -839,10 +685,7 @@
     "title": "Chuyên Viên Bảo Mật Ứng Dụng",
     "company_name": "Công Ty Cổ Phần Chứng Khoán Agribank",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/fe/10662367.png",
-    "locations": [
-      "Ha Noi",
-      "Tầng 5 tòa nhà Green Diamond, 93 Láng Hạ, Đống Đa, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Tầng 5 tòa nhà Green Diamond, 93 Láng Hạ, Đống Đa, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -850,24 +693,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "An Toàn Thông Tin",
-      "Công Nghệ Thông Tin",
-      "PHP",
-      ".NET",
-      "Python"
-    ],
+    "skills": ["An Toàn Thông Tin", "Công Nghệ Thông Tin", "PHP", ".NET", "Python"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": null,
     "description_text": "1. Mô tả công việc:\nChuyên viên Bảo mật Ứng dụng chịu trách nhiệm triển khai, giám sát và nâng cao mức độ an toàn bảo mật cho các hệ thống ứng dụng của Công ty trong toàn bộ vòng đời phát triển và vận hành, nhằm giảm thiểu rủi ro an ninh thông tin,...",
     "description_html": "<p><strong>1. Mô tả công việc:</strong></p><p>Chuyên viên Bảo mật Ứng dụng chịu trách nhiệm triển khai, giám sát và nâng cao mức độ an toàn bảo mật cho các hệ thống ứng dụng của Công ty trong toàn bộ vòng đời phát triển và vận hành, nhằm giảm thiểu rủi ro an ninh thông tin,...",
     "requirements_text": "• Tốt nghiệp Đại học trở lên các chuyên ngành An toàn thông tin, Công nghệ thông tin hoặc các chuyên ngành liên quan.\n• Có khả năng nghiên cứu, đọc hiểu và sử dụng tài liệu kỹ thuật chuyên ngành bằng tiếng Anh.\n• Có kiến thức nền tảng về các lỗ hổng bảo mật...",
-    "benefits": [
-      "Bonus",
-      "Healthcare Plan",
-      "Others"
-    ],
+    "benefits": ["Bonus", "Healthcare Plan", "Others"],
     "posted_date": "2026-09-21T16:49:33+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.037003Z"
@@ -880,10 +713,7 @@
     "title": "AI Engineer (Junior-Middle Level)",
     "company_name": "K&amp;m Holdings",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/31/11435513.png",
-    "locations": [
-      "Ha Noi",
-      "33 Mạc Thái Tổ, Cầu Giấy, Hà Nội"
-    ],
+    "locations": ["Ha Noi", "33 Mạc Thái Tổ, Cầu Giấy, Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -891,24 +721,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Python",
-      "RAG Systems",
-      "LLM",
-      "FastApi",
-      "OCR systems"
-    ],
+    "skills": ["Python", "RAG Systems", "LLM", "FastApi", "OCR systems"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": "2 năm",
     "description_text": "Mô tả công việc\n• Tham gia phát triển và triển khai các hệ thống AI production phục vụ sản phẩm thực tế\n• Xây dựng OCR pipeline, Chatbot/Voice bot platform\n• Phát triển AI Agent workflow sử dụng LangChain / LangGraph / ADK\n• Xây dựng và tối ưu hệ thống RAG, embeddings và retrieval pipeline\n• Tích...",
     "description_html": "<p><strong>Mô tả công việc</strong></p><p>• Tham gia phát triển và triển khai các hệ thống AI production phục vụ sản phẩm thực tế</p><p>• Xây dựng OCR pipeline, Chatbot/Voice bot platform</p><p>• Phát triển AI Agent workflow sử dụng LangChain / LangGraph / ADK</p><p>• Xây dựng và tối ưu hệ thống RAG, embeddings và retrieval pipeline</p><p>• Tích...",
     "requirements_text": "• Có từ 2 năm kinh nghiệm tại vị trí AI Engineer hoặc tương đương\n• Thành thạo:\no Python\no FastAPI (REST APIs)\no Git\n• Có kinh nghiệm với:\no LangChain / LangGraph/ ADK\no RAG systems\no AI Agent workflow\n• Có kinh nghiệm làm việc với OCR systems:\no PaddleOCR / tương tự\n• Có kinh nghiệm với:\no Milvus\no Neo4j\n• Có...",
-    "benefits": [
-      "Bonus",
-      "Paid Leave",
-      "Travel Opportunities"
-    ],
+    "benefits": ["Bonus", "Paid Leave", "Travel Opportunities"],
     "posted_date": "2026-09-21T16:25:00+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.047242Z"
@@ -946,9 +766,7 @@
     "description_text": "Key Responsibilities:\n- Design and optimize system architecture for complex, real-time, high-concurrency applications with strong scalability, availability, and fault-tolerance requirements.\n- Define and standardize SOA / Microservices architecture across multiple applications, tenants, and regions.\n- Re-engineer existing systems to improve scalability, performance, availability, resilience, and end-user response time.\n- Ensure strong observability, tracing, monitoring, performance tuning, and production...",
     "description_html": "<p><strong>Key Responsibilities:</strong></p><p>- Design and optimize system architecture for complex, real-time, high-concurrency applications with strong scalability, availability, and fault-tolerance requirements.</p><p>- Define and standardize SOA / Microservices architecture across multiple applications, tenants, and regions.</p><p>- Re-engineer existing systems to improve scalability, performance, availability, resilience, and end-user response time.</p><p>- Ensure strong observability, tracing, monitoring, performance tuning, and production...",
     "requirements_text": "- Minimum 3 years of backend development experience and 2 years of system architecture experience.\n- Strong knowledge of modern backend languages and frameworks such as Java/Spring, Scala, Python, Node.js, Go, Rust, Erlang/OTP, Spark, Flink, or Beam.\n- Strong understanding of SOA, Microservices, system integration, and DevSecOps.\n- Solid knowledge of RESTful APIs, JWT/OAuth2, messaging, batch and...",
-    "benefits": [
-      "Bonus"
-    ],
+    "benefits": ["Bonus"],
     "posted_date": "2026-09-21T15:11:14+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.062008Z"
@@ -985,9 +803,7 @@
     "description_text": "1. Tối ưu chất lượng dữ liệu thầu\nChuẩn hóa, rà soát và đảm bảo tính chính xác của dữ liệu mời thầu và kết quả trúng thầu.\nXác định và sửa lỗi nhập liệu, nâng cao độ tin cậy của dữ liệu để phục vụ phân tích kinh doanh.\nXây dựng bộ từ khóa để khắc...",
     "description_html": "<p><br></p><p><strong>1. Tối ưu chất lượng dữ liệu thầu</strong></p><p>Chuẩn hóa, rà soát và đảm bảo tính chính xác của dữ liệu mời thầu và kết quả trúng thầu.</p><p>Xác định và sửa lỗi nhập liệu, nâng cao độ tin cậy của dữ liệu để phục vụ phân tích kinh doanh.</p><p>Xây dựng bộ từ khóa để khắc...",
     "requirements_text": "Tốt nghiệp Cao đẳng/Đại học các ngành Kinh tế, Dược, Hệ thống thông tin, CNTT, Toán thống kê hoặc các ngành liên quan.\nFresh hoặc 1 năm kinh nghiệm trong các vị trí Data Analyst, Reporting Analyst, Data Operations, Master Data hoặc các vị trí xử lý dữ liệu tương đương.\nThành thạo Microsoft Excel\nCó...",
-    "benefits": [
-      "Others"
-    ],
+    "benefits": ["Others"],
     "posted_date": "2026-09-21T15:09:20+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.066942Z"
@@ -1011,13 +827,7 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "Cloud",
-      "Terraform",
-      "Azure Devops",
-      "Devops",
-      "Powershell"
-    ],
+    "skills": ["Cloud", "Terraform", "Azure Devops", "Devops", "Powershell"],
     "job_level": "Nhân viên",
     "employment_type": "Toàn thời gian",
     "experience": "5 năm",
@@ -1046,9 +856,7 @@
     "title": "Site Power Engineer",
     "company_name": "Công Ty TNHH Công Nghệ Huawei Việt Nam",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/80/11186571.png",
-    "locations": [
-      "Ha Noi"
-    ],
+    "locations": ["Ha Noi"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -1068,13 +876,7 @@
     "description_text": "Power technical Engineer in telecommunications ensures that the power systems powering communication networks are reliable, efficient, and compliant with safety and regulatory standards. Have enough experience in telecom field power facilities, able to troubleshoot electrical power infrastructure, ensuring uninterrupted service for telecommunication facilities. Strong understanding of electrical engineering principles, including AC and DC power...",
     "description_html": "<p>Power technical Engineer in telecommunications ensures that the power systems powering communication networks are reliable, efficient, and compliant with safety and regulatory standards. Have enough experience in telecom field power facilities, able to troubleshoot electrical power infrastructure, ensuring uninterrupted service for telecommunication facilities. Strong understanding of electrical engineering principles, including AC and DC power...",
     "requirements_text": "*** Open for fresh graduates and experienced candidates\n1. Bachelor's degree in Electrical Engineering or Telecommunication Engineering, or any related major to Telecommunication and Power\n2. Expertise implementing electrical power systems, energy, infrastructure telecommunication (preferably more than 2 years of working experience)\n3. Have skill and knowledge of rectifier, battery, grid and monitoring system analysis\n4. Knowledge of...",
-    "benefits": [
-      "Healthcare Plan",
-      "Training",
-      "Awards",
-      "Team Activities",
-      "Others"
-    ],
+    "benefits": ["Healthcare Plan", "Training", "Awards", "Team Activities", "Others"],
     "posted_date": "2026-09-21T14:47:56+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.077311Z"
@@ -1087,9 +889,7 @@
     "title": "Transmission Engineer",
     "company_name": "Công Ty TNHH Công Nghệ Huawei Việt Nam",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/80/11186571.png",
-    "locations": [
-      "Ha Noi"
-    ],
+    "locations": ["Ha Noi"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -1097,25 +897,14 @@
       "max_value": null,
       "is_negotiable": false
     },
-    "skills": [
-      "DWDM",
-      "Transmission",
-      "NMS",
-      "Network Performance Optimization"
-    ],
+    "skills": ["DWDM", "Transmission", "NMS", "Network Performance Optimization"],
     "job_level": "Mới Tốt Nghiệp",
     "employment_type": "Toàn thời gian",
     "experience": "3 năm",
     "description_text": "KEY RESPONSIBILITIES OF THIS ROLE\n• Plan, deploy, and maintain DWDM, OTN, NMS transmission systems in core and metro networks.\n• Perform commissioning, integration, cut-over, and acceptance testing for DWDM equipment.\n• Monitor and optimize network performance, ensuring high availability and low latency.\n• Troubleshoot transmission issues, perform root-cause analysis, and coordinate with operator for resolution.\n• Support capacity...",
     "description_html": "<p><strong>KEY RESPONSIBILITIES OF THIS ROLE</strong></p><p>• Plan, deploy, and maintain DWDM, OTN, NMS transmission systems in core and metro networks.</p><p>• Perform commissioning, integration, cut-over, and acceptance testing for DWDM equipment.</p><p>• Monitor and optimize network performance, ensuring high availability and low latency.</p><p>• Troubleshoot transmission issues, perform root-cause analysis, and coordinate with operator for resolution.</p><p>• Support capacity...",
     "requirements_text": "• Education Background Requirements: Bachelor or higher, major: Telecommunications technology, or related fields.\n• Minimum 3–5 years of hands-on experience with DWDM/OTN equipment (Huawei OSN 9800/8800/1800, etc. or similar).\n• Strong understanding of optical transmission technologies (DWDM, OTN, ROADM, EDFA, RAMAN, ASON, CDCF, coherent optics).\n• Experience with NMS platforms (Huawei U2000/NCE-T, etc.).\n• Able to communicate effectively...",
-    "benefits": [
-      "Healthcare Plan",
-      "Training",
-      "Awards",
-      "Team Activities",
-      "Others"
-    ],
+    "benefits": ["Healthcare Plan", "Training", "Awards", "Team Activities", "Others"],
     "posted_date": "2026-09-21T14:47:50+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.082903Z"
@@ -1152,13 +941,7 @@
     "description_text": "Position Summary:\nWe are seeking an Optimization Engineer to join our innovative team at VinFast. This role is crucial in applying AI technologies to enhance operational efficiency and implement practical solutions. The ideal candidate will possess strong skills in Macro, VBA Excel, Python, and data visualization tools such as Superset, Power BI, or QuickSight, along...",
     "description_html": "<p>Position Summary:</p><p>We are seeking an Optimization Engineer to join our innovative team at VinFast. This role is crucial in applying AI technologies to enhance operational efficiency and implement practical solutions. The ideal candidate will possess strong skills in Macro, VBA Excel, Python, and data visualization tools such as Superset, Power BI, or QuickSight, along...",
     "requirements_text": "- Minimum of 3 years of experience in optimization or a related field.\n- Proficiency in AI applications relevant to operational processes.\n- Strong skills in Macro, VBA Excel, and Python programming.\n- Experience with data visualization tools such as Superset, Power BI, or QuickSight.\n- Familiarity with cloud computing technologies.\n- Excellent analytical and problem-solving skills.\n- Ability to...",
-    "benefits": [
-      "Bonus",
-      "Healthcare Plan",
-      "Training",
-      "Vouchers",
-      "Others"
-    ],
+    "benefits": ["Bonus", "Healthcare Plan", "Training", "Vouchers", "Others"],
     "posted_date": "2026-09-21T14:29:48+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.087769Z"
@@ -1171,11 +954,7 @@
     "title": "Senior RAN Automation Engineer",
     "company_name": "Công Ty TNHH Trace - Tec Việt Nam",
     "company_logo": "https://images.vietnamworks.com/pictureofcompany/bf/11281457.png",
-    "locations": [
-      "Ha Noi",
-      "Ho Chi Minh",
-      "Số 125 phố Đại Linh, Phường Đại Mỗ, TP Hà Nội"
-    ],
+    "locations": ["Ha Noi", "Ho Chi Minh", "Số 125 phố Đại Linh, Phường Đại Mỗ, TP Hà Nội"],
     "salary": {
       "raw": "Thương lượng",
       "currency": "VND",
@@ -1196,11 +975,7 @@
     "description_text": "• Deliver, operate, and optimize RAN Automation / SMO solutions in 5G/LTE and multi-vendor environments.\n• Design, develop, and onboard automation applications and use cases.\n• Manage the application lifecycle, including coding, integration, testing, deployment, and maintenance.\n• Analyze network performance and KPIs to drive optimization.\n• Troubleshoot issues across RAN, OSS, and automation platforms.\n• Collaborate with customers,...",
     "description_html": "<p>• Deliver, operate, and optimize RAN Automation / SMO solutions in 5G/LTE and multi-vendor environments.</p><p>• Design, develop, and onboard automation applications and use cases.</p><p>• Manage the application lifecycle, including coding, integration, testing, deployment, and maintenance.</p><p>• Analyze network performance and KPIs to drive optimization.</p><p>• Troubleshoot issues across RAN, OSS, and automation platforms.</p><p>• Collaborate with customers,...",
     "requirements_text": "•   5+ years of experience in Wireless Networks, preferably 5G/LTE.\n•   Strong knowledge of RAN architecture, optimization, and performance monitoring.\n•   Experience in multi-vendor RAN environments (Ericsson, Nokia, Huawei, ZTE, Samsung).\n•   Proficiency in Python or another programming/scripting language.\n•   Familiarity with Network Automation, SON, or SMO.\n• ...",
-    "benefits": [
-      "Bonus",
-      "Healthcare Plan",
-      "Team Activities"
-    ],
+    "benefits": ["Bonus", "Healthcare Plan", "Team Activities"],
     "posted_date": "2026-09-21T14:05:28+07:00",
     "expired_date": "2026-10-21T23:59:59+07:00",
     "crawled_at": "2026-09-21T13:45:08.092914Z"

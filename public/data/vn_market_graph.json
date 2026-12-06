@@ -1687,14 +1687,7 @@
         "data": 3,
         "ai": 1
       },
-      "top_skills": [
-        "java",
-        "aws",
-        "linux",
-        "embedded systems",
-        "devops",
-        "spring boot"
-      ],
+      "top_skills": ["java", "aws", "linux", "embedded systems", "devops", "spring boot"],
       "cluster": 1,
       "x": 0.1337,
       "y": -0.0867
@@ -1736,14 +1729,7 @@
         "devops_cloud": 4,
         "project": 4
       },
-      "top_skills": [
-        "python",
-        "aws",
-        "artificial intelligence",
-        "java",
-        "llm",
-        "agile"
-      ],
+      "top_skills": ["python", "aws", "artificial intelligence", "java", "llm", "agile"],
       "cluster": 1,
       "x": -0.0426,
       "y": -0.0206
@@ -1761,14 +1747,7 @@
         "project": 2,
         "ai": 5
       },
-      "top_skills": [
-        "sql",
-        "aws",
-        "python",
-        "devops",
-        "linux",
-        "artificial intelligence"
-      ],
+      "top_skills": ["sql", "aws", "python", "devops", "linux", "artificial intelligence"],
       "cluster": 4,
       "x": 0.3868,
       "y": 0.0333
@@ -1933,14 +1912,7 @@
         "software": 3,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "python",
-        "sql",
-        "business analysis",
-        "data analysis",
-        "java",
-        "spring boot"
-      ],
+      "top_skills": ["python", "sql", "business analysis", "data analysis", "java", "spring boot"],
       "cluster": 0,
       "x": -0.4367,
       "y": 0.0834
@@ -1982,14 +1954,7 @@
         "ai": 2,
         "project": 4
       },
-      "top_skills": [
-        "project management",
-        "sql",
-        "java",
-        "etl",
-        "mongodb",
-        "oracle"
-      ],
+      "top_skills": ["project management", "sql", "java", "etl", "mongodb", "oracle"],
       "cluster": 0,
       "x": -0.3941,
       "y": 0.0577
@@ -2007,14 +1972,7 @@
         "devops_cloud": 3,
         "ai": 1
       },
-      "top_skills": [
-        "product management",
-        "agile",
-        "scrum",
-        "python",
-        "android",
-        "ios"
-      ],
+      "top_skills": ["product management", "agile", "scrum", "python", "android", "ios"],
       "cluster": 0,
       "x": -0.3303,
       "y": -0.0372
@@ -2031,14 +1989,7 @@
         "ai": 2,
         "software": 4
       },
-      "top_skills": [
-        "sql",
-        "oop",
-        "docker",
-        "python",
-        "figma",
-        "rest api"
-      ],
+      "top_skills": ["sql", "oop", "docker", "python", "figma", "rest api"],
       "cluster": 1,
       "x": 0.1958,
       "y": 0.1826
@@ -2151,14 +2102,7 @@
         "software": 1,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "node.js",
-        "react",
-        "agile",
-        "next.js",
-        "sql",
-        "typescript"
-      ],
+      "top_skills": ["node.js", "react", "agile", "next.js", "sql", "typescript"],
       "cluster": 3,
       "x": -0.2878,
       "y": -0.4843
@@ -2244,13 +2188,7 @@
         "software": 9,
         "data": 1
       },
-      "top_skills": [
-        "c++",
-        "embedded systems",
-        ".net",
-        "java",
-        "sql"
-      ],
+      "top_skills": ["c++", "embedded systems", ".net", "java", "sql"],
       "cluster": 2,
       "x": 0.4836,
       "y": -0.436
@@ -2290,14 +2228,7 @@
         "data": 1,
         "project": 1
       },
-      "top_skills": [
-        "java",
-        "aws",
-        "python",
-        "android",
-        "rest api",
-        "ios"
-      ],
+      "top_skills": ["java", "aws", "python", "android", "rest api", "ios"],
       "cluster": 3,
       "x": 0.4174,
       "y": 0.3983
@@ -2314,14 +2245,7 @@
         "devops_cloud": 4,
         "data": 2
       },
-      "top_skills": [
-        "python",
-        "software testing",
-        "c#",
-        "javascript",
-        "test automation",
-        ".net"
-      ],
+      "top_skills": ["python", "software testing", "c#", "javascript", "test automation", ".net"],
       "cluster": 1,
       "x": 0.1826,
       "y": 0.0656
@@ -2385,14 +2309,7 @@
         "data": 6,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "data analysis",
-        "power bi",
-        "sql",
-        "tableau",
-        "ab testing",
-        "data science"
-      ],
+      "top_skills": ["data analysis", "power bi", "sql", "tableau", "ab testing", "data science"],
       "cluster": 0,
       "x": -0.2586,
       "y": 0.2181
@@ -2410,14 +2327,7 @@
         "devops_cloud": 2,
         "project": 1
       },
-      "top_skills": [
-        "sql",
-        "product management",
-        "aws",
-        "python",
-        "business analysis",
-        "golang"
-      ],
+      "top_skills": ["sql", "product management", "aws", "python", "business analysis", "golang"],
       "cluster": 0,
       "x": -0.1234,
       "y": 0.218
@@ -2458,14 +2368,7 @@
         "data": 2,
         "ai": 2
       },
-      "top_skills": [
-        "ci/cd",
-        "aws",
-        "devops",
-        "data analysis",
-        "cybersecurity",
-        "erp"
-      ],
+      "top_skills": ["ci/cd", "aws", "devops", "data analysis", "cybersecurity", "erp"],
       "cluster": 0,
       "x": -0.0862,
       "y": 0.1415
@@ -2480,14 +2383,7 @@
         "software": 7,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "java",
-        "python",
-        "vue.js",
-        "blockchain",
-        "javascript",
-        "devops"
-      ],
+      "top_skills": ["java", "python", "vue.js", "blockchain", "javascript", "devops"],
       "cluster": 3,
       "x": 0.3431,
       "y": 0.2762
@@ -2527,14 +2423,7 @@
         "devops_cloud": 1,
         "ai": 1
       },
-      "top_skills": [
-        "agile",
-        "business analysis",
-        "ui/ux design",
-        "html",
-        "mysql",
-        "javascript"
-      ],
+      "top_skills": ["agile", "business analysis", "ui/ux design", "html", "mysql", "javascript"],
       "cluster": 3,
       "x": -0.389,
       "y": -0.3405
@@ -2550,14 +2439,7 @@
         "ai": 1,
         "data": 4
       },
-      "top_skills": [
-        "sql",
-        "java",
-        "javascript",
-        "spring boot",
-        "oracle",
-        "software testing"
-      ],
+      "top_skills": ["sql", "java", "javascript", "spring boot", "oracle", "software testing"],
       "cluster": 3,
       "x": 0.1179,
       "y": 0.3196
@@ -2715,14 +2597,7 @@
         "ai": 1,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "python",
-        "c++",
-        "typescript",
-        "react",
-        "rust",
-        "golang"
-      ],
+      "top_skills": ["python", "c++", "typescript", "react", "rust", "golang"],
       "cluster": 2,
       "x": 0.5099,
       "y": -0.327
@@ -2806,14 +2681,7 @@
         "software": 3,
         "data": 2
       },
-      "top_skills": [
-        "android",
-        "node.js",
-        "php",
-        "business analysis",
-        "ios",
-        "ui/ux design"
-      ],
+      "top_skills": ["android", "node.js", "php", "business analysis", "ios", "ui/ux design"],
       "cluster": 3,
       "x": 0.4341,
       "y": 0.4223
@@ -2944,12 +2812,7 @@
         "software": 6,
         "data": 1
       },
-      "top_skills": [
-        "angular",
-        "java",
-        "python",
-        "sql"
-      ],
+      "top_skills": ["angular", "java", "python", "sql"],
       "cluster": 3,
       "x": 0.2627,
       "y": 0.3824
@@ -2989,14 +2852,7 @@
         "devops_cloud": 3,
         "ai": 1
       },
-      "top_skills": [
-        "agile",
-        "kafka",
-        "ci/cd",
-        "redis",
-        "rest api",
-        "spring boot"
-      ],
+      "top_skills": ["agile", "kafka", "ci/cd", "redis", "rest api", "spring boot"],
       "cluster": 4,
       "x": 0.447,
       "y": 0.0419
@@ -3013,11 +2869,7 @@
         "data": 1,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "project management",
-        "aws",
-        "devops"
-      ],
+      "top_skills": ["project management", "aws", "devops"],
       "cluster": 4,
       "x": 0.4938,
       "y": -0.128
@@ -3056,14 +2908,7 @@
         "devops_cloud": 2,
         "ai": 1
       },
-      "top_skills": [
-        "java",
-        "software testing",
-        "c#",
-        "python",
-        "selenium",
-        "information systems"
-      ],
+      "top_skills": ["java", "software testing", "c#", "python", "selenium", "information systems"],
       "cluster": 1,
       "x": 0.2203,
       "y": -0.1614
@@ -3079,14 +2924,7 @@
         "devops_cloud": 2,
         "data": 1
       },
-      "top_skills": [
-        "c++",
-        "embedded systems",
-        "c language",
-        "python",
-        "devops",
-        "vue.js"
-      ],
+      "top_skills": ["c++", "embedded systems", "c language", "python", "devops", "vue.js"],
       "cluster": 2,
       "x": 0.4715,
       "y": -0.3953
@@ -3125,14 +2963,7 @@
         "project": 2,
         "software": 1
       },
-      "top_skills": [
-        "erp",
-        "sql",
-        "python",
-        "rest api",
-        "business analysis",
-        "crm"
-      ],
+      "top_skills": ["erp", "sql", "python", "rest api", "business analysis", "crm"],
       "cluster": 0,
       "x": -0.4757,
       "y": 0.0818
@@ -3149,14 +2980,7 @@
         "data": 1,
         "project": 1
       },
-      "top_skills": [
-        "java",
-        ".net",
-        "python",
-        "react",
-        "c#",
-        "next.js"
-      ],
+      "top_skills": ["java", ".net", "python", "react", "c#", "next.js"],
       "cluster": 0,
       "x": -0.2664,
       "y": -0.0389
@@ -3173,14 +2997,7 @@
         "ai": 1,
         "software": 1
       },
-      "top_skills": [
-        "agile",
-        "business analysis",
-        "uml",
-        "aws",
-        "cloud computing",
-        "devops"
-      ],
+      "top_skills": ["agile", "business analysis", "uml", "aws", "cloud computing", "devops"],
       "cluster": 1,
       "x": 0.2271,
       "y": -0.0941
@@ -3313,14 +3130,7 @@
         "project": 4,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "business analysis",
-        "confluence",
-        "figma",
-        "jira",
-        "devops",
-        "docker"
-      ],
+      "top_skills": ["business analysis", "confluence", "figma", "jira", "devops", "docker"],
       "cluster": 0,
       "x": -0.3853,
       "y": -0.1123
@@ -3381,14 +3191,7 @@
         "ai": 1,
         "devops_cloud": 3
       },
-      "top_skills": [
-        "devops",
-        "react native",
-        "leadership",
-        "grafana",
-        "kubernetes",
-        "prometheus"
-      ],
+      "top_skills": ["devops", "react native", "leadership", "grafana", "kubernetes", "prometheus"],
       "cluster": 4,
       "x": 0.5451,
       "y": 0.0104
@@ -3428,14 +3231,7 @@
         "ai": 1,
         "software": 1
       },
-      "top_skills": [
-        "sql",
-        "golang",
-        "python",
-        "kafka",
-        "react",
-        "ui/ux design"
-      ],
+      "top_skills": ["sql", "golang", "python", "kafka", "react", "ui/ux design"],
       "cluster": 0,
       "x": -0.0106,
       "y": 0.3188
@@ -3568,9 +3364,7 @@
         "ai": 2,
         "software": 3
       },
-      "top_skills": [
-        "artificial intelligence"
-      ],
+      "top_skills": ["artificial intelligence"],
       "cluster": 0,
       "x": 0.0522,
       "y": 0.1755
@@ -3587,14 +3381,7 @@
         "devops_cloud": 1,
         "data": 1
       },
-      "top_skills": [
-        "data analysis",
-        "sql",
-        "data science",
-        "machine learning",
-        "python",
-        "java"
-      ],
+      "top_skills": ["data analysis", "sql", "data science", "machine learning", "python", "java"],
       "cluster": 0,
       "x": -0.1783,
       "y": 0.1524
@@ -3608,9 +3395,7 @@
       "role_distribution": {
         "software": 5
       },
-      "top_skills": [
-        "software testing"
-      ],
+      "top_skills": ["software testing"],
       "cluster": 0,
       "x": 0.0008,
       "y": -0.4733
@@ -3626,14 +3411,7 @@
         "ai": 3,
         "data": 1
       },
-      "top_skills": [
-        "c#",
-        "typescript",
-        ".net",
-        "azure",
-        "llm",
-        "python"
-      ],
+      "top_skills": ["c#", "typescript", ".net", "azure", "llm", "python"],
       "cluster": 3,
       "x": 0.1835,
       "y": 0.3031
@@ -3694,10 +3472,7 @@
         "devops_cloud": 3,
         "software": 2
       },
-      "top_skills": [
-        "it support",
-        "system administration"
-      ],
+      "top_skills": ["it support", "system administration"],
       "cluster": 1,
       "x": 0.2337,
       "y": -0.3511
@@ -3713,14 +3488,7 @@
         "devops_cloud": 1,
         "data": 1
       },
-      "top_skills": [
-        "java",
-        "git",
-        "mongodb",
-        "mysql",
-        "spring boot",
-        "docker"
-      ],
+      "top_skills": ["java", "git", "mongodb", "mysql", "spring boot", "docker"],
       "cluster": 3,
       "x": 0.3582,
       "y": 0.305
@@ -3782,14 +3550,7 @@
         "software": 3,
         "devops_cloud": 2
       },
-      "top_skills": [
-        "java",
-        "kotlin",
-        "node.js",
-        "react",
-        "software architecture",
-        "typescript"
-      ],
+      "top_skills": ["java", "kotlin", "node.js", "react", "software architecture", "typescript"],
       "cluster": 3,
       "x": 0.3097,
       "y": 0.2984
@@ -3804,14 +3565,7 @@
         "ai": 4,
         "software": 1
       },
-      "top_skills": [
-        "artificial intelligence",
-        "aws",
-        "rest api",
-        "llm",
-        "python",
-        "sql"
-      ],
+      "top_skills": ["artificial intelligence", "aws", "rest api", "llm", "python", "sql"],
       "cluster": 0,
       "x": 0.1319,
       "y": 0.1172
@@ -3829,14 +3583,7 @@
         "data": 1,
         "ai": 1
       },
-      "top_skills": [
-        "python",
-        "java",
-        "kafka",
-        "microservices",
-        "mysql",
-        "spring boot"
-      ],
+      "top_skills": ["python", "java", "kafka", "microservices", "mysql", "spring boot"],
       "cluster": 0,
       "x": -0.1356,
       "y": 0.2038
@@ -9362,11 +9109,7 @@
     {
       "cluster_id": 0,
       "num_companies": 42,
-      "top_roles": [
-        "data",
-        "ai",
-        "project"
-      ],
+      "top_roles": ["data", "ai", "project"],
       "signature_skills": [
         "sql",
         "python",
@@ -9407,11 +9150,7 @@
     {
       "cluster_id": 1,
       "num_companies": 34,
-      "top_roles": [
-        "software",
-        "devops_cloud",
-        "ai"
-      ],
+      "top_roles": ["software", "devops_cloud", "ai"],
       "signature_skills": [
         "python",
         "artificial intelligence",
@@ -9452,11 +9191,7 @@
     {
       "cluster_id": 2,
       "num_companies": 4,
-      "top_roles": [
-        "software",
-        "devops_cloud",
-        "ai"
-      ],
+      "top_roles": ["software", "devops_cloud", "ai"],
       "signature_skills": [
         "c++",
         "embedded systems",
@@ -9489,11 +9224,7 @@
     {
       "cluster_id": 3,
       "num_companies": 12,
-      "top_roles": [
-        "software",
-        "devops_cloud",
-        "project"
-      ],
+      "top_roles": ["software", "devops_cloud", "project"],
       "signature_skills": [
         "java",
         "python",
@@ -9534,11 +9265,7 @@
     {
       "cluster_id": 4,
       "num_companies": 7,
-      "top_roles": [
-        "devops_cloud",
-        "data",
-        "software"
-      ],
+      "top_roles": ["devops_cloud", "data", "software"],
       "signature_skills": [
         "aws",
         "devops",
