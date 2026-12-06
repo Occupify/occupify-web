@@ -13,6 +13,7 @@ export const env = {
     'development') as 'development' | 'staging' | 'production',
   appPort: Number(getEnvVar('VITE_APP_PORT', '3000')),
   apiBaseUrl: getEnvVar('VITE_API_BASE_URL', 'http://localhost:8180'),
+  jobFinderApiUrl: getEnvVar('VITE_JOB_FINDER_API_URL', ''),
   googleClientId: getEnvVar('VITE_GOOGLE_CLIENT_ID', ''),
 } as const
 
