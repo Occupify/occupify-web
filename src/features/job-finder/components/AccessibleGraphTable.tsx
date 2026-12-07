@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { GraphIcon, SortDescendingIcon } from '@phosphor-icons/react'
+import { GraphIcon } from '@phosphor-icons/react'
 import { COMPANY_CLUSTER_META, formatRoleLabel } from '../api/constants.ts'
 import type { GraphNode, IndexedMarketGraph } from '../types/index.ts'
 import { getSkillBridges } from '../utils/graph-utils.ts'
@@ -22,17 +22,10 @@ export function AccessibleGraphTable({
   onJumpToCanvas,
 }: AccessibleGraphTableProps) {
   const [subTab, setSubTab] = useState<TableSubTab>('skills')
-  const [skillSort, setSkillSort] = useState<'job_count' | 'role_entropy'>('job_count')
 
   const skills = useMemo(() => {
-    return nodes
-      .filter((n) => n.type === 'skill')
-      .sort((a, b) =>
-        skillSort === 'role_entropy'
-          ? b.role_entropy - a.role_entropy || b.job_count - a.job_count
-          : b.job_count - a.job_count,
-      )
-  }, [nodes, skillSort])
+    return nodes.filter((n) => n.type === 'skill').sort((a, b) => b.job_count - a.job_count)
+  }, [nodes])
 
   const companies = useMemo(() => {
     return nodes.filter((n) => n.type === 'company').sort((a, b) => b.job_count - a.job_count)
@@ -73,24 +66,6 @@ export function AccessibleGraphTable({
             </button>
           ))}
         </div>
-
-        {subTab === 'skills' && (
-          <div className="flex items-center gap-1.5 text-xs">
-            <SortDescendingIcon size={14} className="text-occupify-ink-subtle" aria-hidden="true" />
-            <label htmlFor="table-skill-sort" className="sr-only">
-              Sắp xếp kỹ năng
-            </label>
-            <select
-              id="table-skill-sort"
-              value={skillSort}
-              onChange={(e) => setSkillSort(e.target.value as 'job_count' | 'role_entropy')}
-              className="rounded-sm border border-occupify-border-strong bg-occupify-elevated px-2 py-1 text-xs font-semibold text-occupify-ink"
-            >
-              <option value="job_count">Số tin IT</option>
-              <option value="role_entropy">Entropy chuyển vai trò</option>
-            </select>
-          </div>
-        )}
       </div>
 
       <div className="flex-1 overflow-auto">
@@ -100,7 +75,6 @@ export function AccessibleGraphTable({
               <tr className="text-xs font-semibold text-occupify-ink-muted">
                 <th className="px-4 py-2.5">Kỹ năng</th>
                 <th className="px-3 py-2.5 text-right">Tin IT</th>
-                <th className="px-3 py-2.5 text-right">Entropy</th>
                 <th className="px-3 py-2.5">Top Cầu nối GNN</th>
                 <th className="px-3 py-2.5 text-right">Sơ đồ</th>
               </tr>
@@ -127,9 +101,6 @@ export function AccessibleGraphTable({
                     </td>
                     <td className="px-3 py-2 text-right font-semibold tabular-nums">
                       {sk.job_count}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-occupify-ink-muted">
-                      {sk.role_entropy.toFixed(2)}
                     </td>
                     <td className="px-3 py-2 text-xs text-occupify-ink-muted">
                       {bridges.length > 0

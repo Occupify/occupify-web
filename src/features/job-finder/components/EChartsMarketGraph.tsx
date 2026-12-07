@@ -601,7 +601,7 @@ export function EChartsMarketGraph({
                 ? '<span style="color:#915907;font-weight:600">OOV 2026</span>'
                 : '<span style="color:#0A66C2;font-weight:600">Kỹ năng IT</span>'
             return `<div style="font-weight:700">${n.name}</div>
-              <div style="margin-top:2px;font-size:12px">${badge} · <strong>${n.job_count}</strong> tin · Entropy ${n.role_entropy.toFixed(2)}</div>${domainLine}`
+              <div style="margin-top:2px;font-size:12px">${badge} · <strong>${n.job_count}</strong> tin</div>${domainLine}`
           }
           const cMeta = COMPANY_CLUSTER_META[n.cluster]
           return `<div style="font-weight:700">${n.name}</div>
