@@ -4,15 +4,18 @@ import { BriefcaseIcon, GraphIcon } from '@phosphor-icons/react'
 import {
   extractSkillsFromText,
   findBestNodeIdByName,
+  findCompanyNodeIdByName,
   indexMarketGraph,
   JobListPane,
   MarketGraphPane,
+  matchesCompanyName,
   useDebouncedValue,
   useJobFinderHealth,
   useJobFinderSearch,
   useMarketGraph,
   useParseCvMutation,
   type ApiHealthStatus,
+  type CompanyNode,
   type JobSearchRequest,
   type MinimalFilters,
   type ParsedCvProfile,
@@ -78,6 +81,7 @@ export function JobFinderPage() {
   const [uploadedCv, setUploadedCv] = useState<ParsedCvProfile | null>(null)
   const [cvError, setCvError] = useState<string | null>(null)
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
+  const [cvFocusEnabled, setCvFocusEnabled] = useState(true)
 
   // Server state via TanStack Query v5
   const healthQuery = useJobFinderHealth()
@@ -131,21 +135,71 @@ export function JobFinderPage() {
     }
   }, [debouncedQuery, debouncedSkills, filters, uploadedCv])
 
+  const selectedCompanyNode = useMemo<CompanyNode | null>(() => {
+    if (!selectedNodeId || !indexed) return null
+    const node = indexed.nodeById.get(selectedNodeId)
+    return node?.type === 'company' ? node : null
+  }, [selectedNodeId, indexed])
+
+  const companySearchRequest = useMemo<JobSearchRequest>(() => {
+    const topSkills = selectedCompanyNode?.top_skills.slice(0, 5) ?? []
+    const desc = selectedCompanyNode
+      ? [selectedCompanyNode.name, ...topSkills.slice(0, 4)].join(' ').trim()
+      : ''
+    return {
+      user_id: 'company_focus',
+      role: filters.role || null,
+      level: filters.level || null,
+      locations: filters.location ? [filters.location] : [],
+      skills: topSkills,
+      description: desc,
+      use_cv: false,
+      cv_id: null,
+      top_k: 40,
+    }
+  }, [selectedCompanyNode, filters])
+
   const searchQuery = useJobFinderSearch(searchRequest)
+  const companySearchQuery = useJobFinderSearch(companySearchRequest, Boolean(selectedCompanyNode))
   const parseCvMutation = useParseCvMutation(knownSkillNames)
 
-  // Smart Sync (Left -> Right): Highlight matching skill nodes on the GNN Graph
-  const highlightedNodeIds = useMemo(() => {
-    const set = new Set<string>()
-    if (!indexed || effectiveSkills.length === 0) return set
-    for (const sk of effectiveSkills) {
-      const id = findBestNodeIdByName(sk, 'skill', indexed)
-      if (id && indexed.nodeById.get(id)?.type === 'skill') {
-        set.add(id)
+  const baseJobs = useMemo(
+    () => searchQuery.data?.response.jobs ?? [],
+    [searchQuery.data?.response.jobs],
+  )
+
+  // Smart Sync (Left -> Right): Match CV/search skills AND ranked Top-20 companies to GNN graph nodes
+  const { highlightedNodeIds, cvFocusNodeIds, cvMatchedSkillCount, cvMatchedCompanyCount } =
+    useMemo(() => {
+      const skillIds = new Set<string>()
+      const companyIds = new Set<string>()
+
+      if (indexed && effectiveSkills.length > 0) {
+        for (const sk of effectiveSkills) {
+          const id = findBestNodeIdByName(sk, 'skill', indexed)
+          if (id && indexed.nodeById.get(id)?.type === 'skill') {
+            skillIds.add(id)
+          }
+        }
       }
-    }
-    return set
-  }, [indexed, effectiveSkills])
+
+      if (indexed && uploadedCv && baseJobs.length > 0) {
+        for (const job of baseJobs.slice(0, 20)) {
+          const compId = findCompanyNodeIdByName(job.company, indexed)
+          if (compId) {
+            companyIds.add(compId)
+          }
+        }
+      }
+
+      const combined = new Set<string>([...skillIds, ...companyIds])
+      return {
+        highlightedNodeIds: combined,
+        cvFocusNodeIds: uploadedCv && combined.size > 0 ? combined : null,
+        cvMatchedSkillCount: skillIds.size,
+        cvMatchedCompanyCount: companyIds.size,
+      }
+    }, [indexed, effectiveSkills, uploadedCv, baseJobs])
 
   const handleUploadCvFile = useCallback(
     async (file: File) => {
@@ -155,6 +209,7 @@ export function JobFinderPage() {
         setUploadedCv(parsed)
         setExplicitSkills(parsed.skills)
         setSelectedNodeId(null)
+        setCvFocusEnabled(true)
       } catch (err: unknown) {
         setCvError(err instanceof Error ? err.message : 'Không thể đọc tệp CV.')
       }
@@ -166,6 +221,7 @@ export function JobFinderPage() {
     setUploadedCv(null)
     setExplicitSkills([])
     setCvError(null)
+    setCvFocusEnabled(true)
   }, [])
 
   const handleRemoveSkill = useCallback((skill: string) => {
@@ -193,9 +249,30 @@ export function JobFinderPage() {
     [indexed],
   )
 
-  const jobs = searchQuery.data?.response.jobs ?? []
-  const jobsSource = searchQuery.data?.source ?? 'offline'
-  const jobsLoading = searchQuery.isPending
+  // Right -> Left Company Sync: when a Company node is clicked, prioritize direct company jobs,
+  // or fall back cleanly to jobs matching the company's top_skills if it has no open RECRUITING roles.
+  const { jobs, selectedCompanyContext } = useMemo(() => {
+    if (!selectedCompanyNode) {
+      return { jobs: baseJobs, selectedCompanyContext: null }
+    }
+    const rawCompJobs = companySearchQuery.data?.response.jobs ?? []
+    const directMatches = rawCompJobs.filter((j) =>
+      matchesCompanyName(j.company, selectedCompanyNode.name),
+    )
+    return {
+      jobs: directMatches.length > 0 ? directMatches : rawCompJobs.slice(0, 20),
+      selectedCompanyContext: {
+        name: selectedCompanyNode.name,
+        directMatchCount: directMatches.length,
+        topSkills: selectedCompanyNode.top_skills,
+      },
+    }
+  }, [selectedCompanyNode, baseJobs, companySearchQuery.data?.response.jobs])
+
+  const jobsSource = selectedCompanyNode
+    ? (companySearchQuery.data?.source ?? searchQuery.data?.source ?? 'offline')
+    : (searchQuery.data?.source ?? 'offline')
+  const jobsLoading = selectedCompanyNode ? companySearchQuery.isPending : searchQuery.isPending
   const apiHealth = healthQuery.data ?? DEFAULT_HEALTH
   const graphError =
     graphQuery.error instanceof Error
@@ -262,6 +339,8 @@ export function JobFinderPage() {
             onClearCv={handleClearCv}
             activeSkills={explicitSkills}
             onRemoveSkill={handleRemoveSkill}
+            selectedCompany={selectedCompanyContext}
+            onClearSelectedCompany={() => setSelectedNodeId(null)}
             jobs={jobs}
             isLoading={jobsLoading}
             dataSource={jobsSource}
@@ -283,6 +362,11 @@ export function JobFinderPage() {
             selectedNodeId={selectedNodeId}
             onSelectNode={setSelectedNodeId}
             highlightedNodeIds={highlightedNodeIds}
+            cvFocusNodeIds={cvFocusNodeIds}
+            cvMatchedSkillCount={cvMatchedSkillCount}
+            cvMatchedCompanyCount={cvMatchedCompanyCount}
+            isCvFocusActive={cvFocusEnabled && Boolean(cvFocusNodeIds)}
+            onToggleCvFocus={() => setCvFocusEnabled((prev) => !prev)}
           />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowCounterClockwiseIcon,
+  BuildingsIcon,
   FileTextIcon,
   MagnifyingGlassIcon,
   SlidersHorizontalIcon,
@@ -19,6 +20,12 @@ import type {
 } from '../types/index.ts'
 import { CompactJobCard } from './CompactJobCard.tsx'
 
+export interface SelectedCompanyContext {
+  name: string
+  directMatchCount: number
+  topSkills: string[]
+}
+
 export interface JobListPaneProps {
   query: string
   onQueryChange: (value: string) => void
@@ -32,6 +39,8 @@ export interface JobListPaneProps {
   onClearCv: () => void
   activeSkills: string[]
   onRemoveSkill: (skill: string) => void
+  selectedCompany?: SelectedCompanyContext | null
+  onClearSelectedCompany?: () => void
   jobs: JobMatchItem[]
   isLoading: boolean
   dataSource: DataSourceMode
@@ -54,6 +63,8 @@ export function JobListPane({
   onClearCv,
   activeSkills,
   onRemoveSkill,
+  selectedCompany = null,
+  onClearSelectedCompany,
   jobs,
   isLoading,
   dataSource,
@@ -371,6 +382,49 @@ export function JobListPane({
               <span className="text-xs font-semibold text-occupify-ink-muted tabular-nums">
                 +{activeSkills.length - 6} kỹ năng
               </span>
+            )}
+          </div>
+        )}
+
+        {/* Selected Company Context Banner (Right -> Left sync when clicking a Company node) */}
+        {selectedCompany && (
+          <div className="mt-2.5 flex items-start justify-between gap-2 rounded-lg border border-occupify-primary/25 bg-occupify-primary-soft/75 px-2.5 py-2 text-xs">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 font-semibold text-occupify-primary">
+                <BuildingsIcon size={14} weight="fill" className="shrink-0" aria-hidden="true" />
+                <span className="truncate">{selectedCompany.name}</span>
+              </div>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-occupify-ink-muted">
+                {selectedCompany.directMatchCount > 0 ? (
+                  <>
+                    Tìm thấy{' '}
+                    <strong className="font-semibold text-occupify-ink">
+                      {selectedCompany.directMatchCount}
+                    </strong>{' '}
+                    tin đang mở của công ty này.
+                  </>
+                ) : (
+                  <>
+                    Hiện chưa có tin đang mở của công ty này — đang gợi ý việc làm tương tự theo kỹ
+                    năng:{' '}
+                    <strong className="font-semibold text-occupify-ink">
+                      {selectedCompany.topSkills.slice(0, 4).join(', ')}
+                    </strong>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
+            {onClearSelectedCompany && (
+              <button
+                type="button"
+                onClick={onClearSelectedCompany}
+                aria-label="Bỏ lọc theo công ty"
+                title="Bỏ lọc công ty"
+                className="shrink-0 rounded-full p-1 text-occupify-ink-subtle hover:bg-occupify-primary/15 hover:text-occupify-primary cursor-pointer"
+              >
+                <XIcon size={13} weight="bold" aria-hidden="true" />
+              </button>
             )}
           </div>
         )}
