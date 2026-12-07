@@ -154,18 +154,12 @@ export function JobFinderPage() {
         const parsed = await parseCvMutation.mutateAsync(file)
         setUploadedCv(parsed)
         setExplicitSkills(parsed.skills)
-        if (parsed.role || parsed.level) {
-          updateUrlParams({
-            role: parsed.role ?? filters.role,
-            level: parsed.level ?? filters.level,
-          })
-        }
         setSelectedNodeId(null)
       } catch (err: unknown) {
         setCvError(err instanceof Error ? err.message : 'Không thể đọc tệp CV.')
       }
     },
-    [parseCvMutation, updateUrlParams, filters.role, filters.level],
+    [parseCvMutation],
   )
 
   const handleClearCv = useCallback(() => {
