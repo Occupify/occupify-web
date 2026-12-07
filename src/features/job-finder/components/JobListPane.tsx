@@ -384,16 +384,18 @@ export function JobListPane({
             type="button"
             onClick={onRecheckHealth}
             title={
-              apiHealth.online
-                ? `Job Finder API trực tuyến (${apiHealth.indexedJobs ?? '—'} tin) — nhấn để kiểm tra lại`
-                : 'Chế độ dữ liệu mẫu Offline — nhấn để kiểm tra kết nối API :8000'
+              apiHealth.online || dataSource === 'live'
+                ? `Job Finder API trực tuyến (${apiHealth.indexedJobs ?? '—'} tin đang tuyển) — nhấn để kiểm tra lại`
+                : 'Chế độ dữ liệu mẫu Offline — nhấn để kiểm tra kết nối Job Finder API'
             }
             aria-label="Kiểm tra trạng thái kết nối Job Finder API"
             className="inline-flex items-center gap-1.5 rounded-full border border-occupify-border bg-occupify-surface px-2.5 py-0.5 text-xs font-semibold text-occupify-ink-muted hover:border-occupify-primary/40 hover:text-occupify-primary transition-colors cursor-pointer"
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                apiHealth.online ? 'bg-occupify-success' : 'bg-occupify-warning-dot'
+                apiHealth.online || dataSource === 'live'
+                  ? 'bg-occupify-success'
+                  : 'bg-occupify-warning-dot'
               }`}
               aria-hidden="true"
             />

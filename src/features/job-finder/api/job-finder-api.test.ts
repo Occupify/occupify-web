@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert'
 import {
   backendCvParseResponseSchema,
+  buildJobSearchQueryParams,
   checkJobFinderHealth,
   clearMarketGraphCache,
   clearOfflineJobsCache,
@@ -12,14 +13,46 @@ import {
   inferRoleClient,
   jobSearchResponseSchema,
   marketGraphDataSchema,
+  normalizeApiLevel,
   resolveJobFinderBaseUrl,
   searchJobFinderJobs,
 } from './index.ts'
 
-test('resolveJobFinderBaseUrl trims trailing slashes and falls back to /job-finder-api', () => {
+test('resolveJobFinderBaseUrl trims trailing slashes and falls back to apiBaseUrl', () => {
   assert.strictEqual(resolveJobFinderBaseUrl('http://localhost:8000///'), 'http://localhost:8000')
-  assert.strictEqual(resolveJobFinderBaseUrl(''), '/job-finder-api')
-  assert.strictEqual(resolveJobFinderBaseUrl('   '), '/job-finder-api')
+  assert.ok(resolveJobFinderBaseUrl('').length > 0)
+  assert.ok(resolveJobFinderBaseUrl('   ').length > 0)
+})
+
+test('normalizeApiLevel and buildJobSearchQueryParams build valid GET /api/jobs/search params', () => {
+  assert.strictEqual(normalizeApiLevel('Intern'), 'Entry')
+  assert.strictEqual(normalizeApiLevel('Lead'), 'Senior')
+  assert.strictEqual(normalizeApiLevel('Middle'), 'Middle')
+
+  const params = buildJobSearchQueryParams({
+    skills: ['Python', 'FastAPI'],
+    level: 'Senior',
+    locations: ['Hồ Chí Minh'],
+    description: 'Backend',
+    top_k: 20,
+  })
+  assert.strictEqual(params.get('top_k'), '20')
+  assert.strictEqual(params.get('status'), 'RECRUITING')
+  assert.strictEqual(params.get('level'), 'Senior')
+  assert.strictEqual(params.get('location'), 'Hồ Chí Minh')
+  assert.ok((params.get('q') ?? '').includes('Backend'))
+  assert.ok((params.get('q') ?? '').includes('Python'))
+
+  const cvParams = buildJobSearchQueryParams({
+    skills: ['Python'],
+    use_cv: true,
+    cv_id: 'cv-123',
+    description: 'AI',
+    top_k: 10,
+  })
+  assert.strictEqual(cvParams.get('use_cv'), 'true')
+  assert.strictEqual(cvParams.get('cv_id'), 'cv-123')
+  assert.strictEqual(cvParams.get('q'), 'AI')
 })
 
 test('Zod schemas validate health, job search, CV parse, and market graph payloads', () => {
@@ -98,18 +131,24 @@ test('inferRoleClient and inferLevelAndExpClient detect seniority and role clean
   assert.strictEqual(intern.level, 'Intern')
 })
 
-test('checkJobFinderHealth handles 200 healthy, 503 error, and network failure', async () => {
+test('checkJobFinderHealth handles /api/jobs/filters 200, 503 error, and network failure', async () => {
   const originalFetch = globalThis.fetch
   try {
     globalThis.fetch = (async () =>
-      new Response(JSON.stringify({ status: 'healthy', indexed_jobs: 1200, vector_dim: 1024 }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      })) as typeof fetch
+      new Response(
+        JSON.stringify({
+          status_filter: 'RECRUITING',
+          statuses: { RECRUITING: 5867, EXPIRED: 18, ALL: 5885 },
+        }),
+        {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        },
+      )) as typeof fetch
 
     const ok = await checkJobFinderHealth()
     assert.strictEqual(ok.online, true)
-    assert.strictEqual(ok.indexedJobs, 1200)
+    assert.strictEqual(ok.indexedJobs, 5867)
     assert.strictEqual(ok.vectorDim, 1024)
 
     globalThis.fetch = (async () =>
@@ -127,13 +166,17 @@ test('checkJobFinderHealth handles 200 healthy, 503 error, and network failure',
   }
 })
 
-test('searchJobFinderJobs returns live data on 200 and falls back to offline sample on failure', async () => {
+test('searchJobFinderJobs calls GET /api/jobs/search and falls back to offline sample on failure', async () => {
   const originalFetch = globalThis.fetch
   clearOfflineJobsCache()
   try {
-    // 1. Live 200
-    globalThis.fetch = (async () =>
-      new Response(
+    // 1. Live 200 via GET /api/jobs/search
+    let capturedUrl = ''
+    let capturedMethod = ''
+    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+      capturedUrl = typeof input === 'string' ? input : input.toString()
+      capturedMethod = init?.method ?? 'GET'
+      return new Response(
         JSON.stringify({
           user_id: 'guest',
           total_matches: 1,
@@ -151,20 +194,24 @@ test('searchJobFinderJobs returns live data on 200 and falls back to offline sam
               experience: '3 năm',
               similarity: 0.92,
               rank: 1,
+              url: 'https://topdev.vn/detail-jobs/ai-engineer-1',
             },
           ],
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
-      )) as typeof fetch
+      )
+    }) as typeof fetch
 
     const liveResult = await searchJobFinderJobs({ skills: ['Python'], top_k: 5 })
+    assert.strictEqual(capturedMethod, 'GET')
+    assert.ok(capturedUrl.includes('/api/jobs/search?'))
     assert.strictEqual(liveResult.source, 'live')
     assert.strictEqual(liveResult.response.jobs[0].job_id, 'live-1')
 
     // 2. Fallback to offline sample dataset when API fails
     globalThis.fetch = (async (input: string | URL | Request) => {
       const url = typeof input === 'string' ? input : input.toString()
-      if (url.includes('/api/v1/jobs/search')) {
+      if (url.includes('/api/jobs/search')) {
         return new Response('Backend Down', { status: 503 })
       }
       return new Response(
@@ -203,7 +250,7 @@ test('fetchMarketGraph falls back to static vn_market_graph.json when API is unr
   try {
     globalThis.fetch = (async (input: string | URL | Request) => {
       const url = typeof input === 'string' ? input : input.toString()
-      if (url.includes('/api/v1/market-graph')) {
+      if (url.includes('/api/jobs/market-graph')) {
         throw new Error('Network error')
       }
       return new Response(

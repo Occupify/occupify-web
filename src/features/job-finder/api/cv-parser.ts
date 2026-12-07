@@ -1,6 +1,6 @@
 import type { ParsedCvProfile } from '../types/index.ts'
 import { POPULAR_IT_SKILLS } from './constants.ts'
-import { parseCvOnBackend } from './job-finder-api.ts'
+import { parseCvOnBackend, uploadCvToJobFinder } from './job-finder-api.ts'
 
 const SKILL_ALIASES: Record<string, string> = {
   reactjs: 'react',
@@ -136,6 +136,23 @@ export function inferLevelAndExpClient(text: string): {
 }
 
 export async function parseCvFile(file: File, knownSkills: string[]): Promise<ParsedCvProfile> {
+  // 1. Primary path: upload directly to POST /api/jobs/cv (server parses, embeds, and stores CV)
+  const uploaded = await uploadCvToJobFinder(file)
+  if (uploaded) {
+    const profile = uploaded.extracted_profile
+    return {
+      cvId: uploaded.cv_id,
+      filename: uploaded.original_filename || file.name,
+      skills: profile.skills,
+      role: profile.inferred_role,
+      level: profile.inferred_level,
+      experienceYears: profile.experience_years,
+      summaryText: profile.summary_text,
+      source: 'live',
+    }
+  }
+
+  // 2. Fallback: extract text client-side / legacy parse endpoint
   const lowerName = file.name.toLowerCase()
   let extractedText = ''
   let contentBase64: string | undefined

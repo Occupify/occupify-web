@@ -1,6 +1,6 @@
 export type RoleCategory = 'software' | 'data' | 'ai' | 'devops_cloud' | 'project'
 
-export type JobLevel = 'Intern' | 'Fresher' | 'Junior' | 'Middle' | 'Senior' | 'Lead'
+export type JobLevel = 'Entry' | 'Intern' | 'Fresher' | 'Junior' | 'Middle' | 'Senior' | 'Lead'
 
 export type DomainId = 'software' | 'devops_cloud' | 'ai' | 'management'
 
@@ -31,11 +31,15 @@ export interface JobSearchRequest {
   description?: string
   expected_salary?: number | null
   experience_years?: number | null
+  use_cv?: boolean
+  cv_id?: string | null
+  status?: string | null
   top_k?: number
 }
 
 export interface JobMatchItem {
   job_id: string
+  platform?: string | null
   title: string
   company: string
   locations: string
@@ -46,8 +50,12 @@ export interface JobMatchItem {
   salary_min?: number | null
   salary_max?: number | null
   experience: string
+  is_closed?: boolean
+  job_status?: string | null
+  expired_date?: string | null
   similarity: number
   rank: number
+  rank_score?: number | null
   final_score?: number | null
   semantic_score?: number | null
   final_rank?: number | null
@@ -64,9 +72,14 @@ export interface JobSearchResponse {
   user_id: string
   total_matches: number
   query_text: string
+  status_filter?: string | null
+  used_cv?: boolean
+  cv_id?: string | null
+  search_mode?: string | null
   target_role?: string | null
   target_level?: string | null
   target_locations: string[]
+  ranking_model?: string | null
   metric: string
   jobs: JobMatchItem[]
 }
@@ -96,7 +109,28 @@ export interface BackendCvParseResponse {
   char_count: number
 }
 
+export interface BackendCvUploadResponse {
+  cv_id: string
+  user_id: string
+  original_filename: string
+  size_bytes: number
+  sha256: string
+  deduplicated: boolean
+  embedding_ready: boolean
+  vector_dim?: number | null
+  extracted_profile: {
+    inferred_role: string | null
+    inferred_level: string | null
+    skills: string[]
+    locations: string[]
+    experience_years: number | null
+    summary_text: string
+    raw_text_length: number
+  }
+}
+
 export interface ParsedCvProfile {
+  cvId?: string | null
   filename: string
   skills: string[]
   role: string | null

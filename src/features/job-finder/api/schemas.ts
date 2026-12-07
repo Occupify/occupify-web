@@ -8,9 +8,17 @@ export const healthResponseSchema = z
   })
   .loose()
 
+export const jobFilterOptionsResponseSchema = z
+  .object({
+    status_filter: z.string().default('RECRUITING'),
+    statuses: z.record(z.string(), z.number()).default({}),
+  })
+  .loose()
+
 export const jobMatchItemSchema = z
   .object({
     job_id: z.string(),
+    platform: z.string().nullable().optional(),
     title: z.string(),
     company: z.string(),
     locations: z.string().default('Việt Nam'),
@@ -21,8 +29,12 @@ export const jobMatchItemSchema = z
     salary_min: z.number().nullable().optional(),
     salary_max: z.number().nullable().optional(),
     experience: z.string().default(''),
+    is_closed: z.boolean().optional(),
+    job_status: z.string().nullable().optional(),
+    expired_date: z.string().nullable().optional(),
     similarity: z.number(),
     rank: z.number(),
+    rank_score: z.number().nullable().optional(),
     final_score: z.number().nullable().optional(),
     semantic_score: z.number().nullable().optional(),
     final_rank: z.number().nullable().optional(),
@@ -41,11 +53,40 @@ export const jobSearchResponseSchema = z
     user_id: z.string().default('guest'),
     total_matches: z.number().default(0),
     query_text: z.string().default(''),
+    status_filter: z.string().nullable().optional(),
+    used_cv: z.boolean().optional(),
+    cv_id: z.string().nullable().optional(),
+    search_mode: z.string().nullable().optional(),
     target_role: z.string().nullable().optional(),
     target_level: z.string().nullable().optional(),
     target_locations: z.array(z.string()).default([]),
+    ranking_model: z.string().nullable().optional(),
     metric: z.string().default('cosine_similarity'),
     jobs: z.array(jobMatchItemSchema).default([]),
+  })
+  .loose()
+
+export const backendCvUploadResponseSchema = z
+  .object({
+    cv_id: z.string(),
+    user_id: z.string().default('guest'),
+    original_filename: z.string(),
+    size_bytes: z.number().default(0),
+    sha256: z.string().default(''),
+    deduplicated: z.boolean().default(false),
+    embedding_ready: z.boolean().default(true),
+    vector_dim: z.number().nullable().optional(),
+    extracted_profile: z
+      .object({
+        inferred_role: z.string().nullable().default(null),
+        inferred_level: z.string().nullable().default(null),
+        skills: z.array(z.string()).default([]),
+        locations: z.array(z.string()).default([]),
+        experience_years: z.number().nullable().default(null),
+        summary_text: z.string().default(''),
+        raw_text_length: z.number().default(0),
+      })
+      .loose(),
   })
   .loose()
 
