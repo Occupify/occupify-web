@@ -52,15 +52,24 @@ export const ROLE_OPTIONS: Array<{ value: '' | RoleCategory; label: string }> = 
 
 export const LEVEL_OPTIONS: Array<{ value: '' | JobLevel; label: string }> = [
   { value: '', label: 'Tất cả cấp bậc' },
-  { value: 'Intern', label: 'Intern' },
+  { value: 'Entry', label: 'Entry / Intern' },
   { value: 'Fresher', label: 'Fresher' },
   { value: 'Junior', label: 'Junior' },
   { value: 'Middle', label: 'Middle' },
   { value: 'Senior', label: 'Senior' },
-  { value: 'Lead', label: 'Lead / Principal' },
 ]
 
-export const LOCATION_OPTIONS = ['Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng', 'Remote'] as const
+export const LOCATION_OPTIONS = [
+  'Hồ Chí Minh',
+  'Hà Nội',
+  'Đà Nẵng',
+  'Remote',
+  'Bình Dương',
+  'Đồng Nai',
+  'Hải Phòng',
+  'Bắc Ninh',
+  'Cần Thơ',
+] as const
 
 export const COMPANY_CLUSTER_META: Record<
   number,
