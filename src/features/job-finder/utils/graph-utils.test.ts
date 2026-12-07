@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert'
 import { DEFAULT_GRAPH_FILTER_STATE } from '../api/constants.ts'
+import { classifyNodeDomain } from '../api/domain-library.ts'
 import type { MarketGraphData } from '../types/index.ts'
 import {
   applyGraphFilters,
@@ -158,4 +159,15 @@ test('applyGraphFilters respects showTypes, domain filter, and neighborhood isol
     'skill:python',
   )
   assert.ok(withCompany.nodes.some((n) => n.id === 'company:vng'))
+})
+
+test('classifyNodeDomain prefers exported node.domain and falls back to dominant_role', () => {
+  const withExplicitDomain = {
+    ...SAMPLE_GRAPH.nodes[1],
+    domain: 'devops_cloud' as const,
+  }
+  assert.strictEqual(classifyNodeDomain(withExplicitDomain), 'devops_cloud')
+  assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[1]), 'ai')
+  assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[2]), 'software')
+  assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[3]), 'devops_cloud')
 })
