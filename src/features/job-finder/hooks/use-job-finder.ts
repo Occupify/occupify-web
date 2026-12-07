@@ -17,6 +17,8 @@ export function normalizeSearchKey(req: JobSearchRequest) {
     skills: [...req.skills].map((s) => s.trim().toLowerCase()).sort(),
     description: (req.description ?? '').trim(),
     experience_years: req.experience_years ?? null,
+    use_cv: Boolean(req.use_cv),
+    cv_id: req.cv_id ?? null,
     top_k: req.top_k ?? 20,
   }
 }

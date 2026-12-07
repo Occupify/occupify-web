@@ -112,19 +112,21 @@ export function JobFinderPage() {
   const debouncedSkills = useDebouncedValue(effectiveSkills, 220)
 
   const searchRequest = useMemo<JobSearchRequest>(() => {
-    const descriptionText = [debouncedQuery.trim(), uploadedCv?.summaryText ?? '']
-      .filter(Boolean)
-      .join(' ')
-      .trim()
+    const hasBackendCv = Boolean(uploadedCv?.cvId)
+    const descriptionText = hasBackendCv
+      ? debouncedQuery.trim()
+      : [debouncedQuery.trim(), uploadedCv?.summaryText ?? ''].filter(Boolean).join(' ').trim()
 
     return {
       user_id: uploadedCv ? 'cv_upload' : 'guest',
-      role: filters.role || uploadedCv?.role || null,
-      level: filters.level || uploadedCv?.level || null,
+      role: filters.role || (!hasBackendCv ? (uploadedCv?.role ?? null) : null),
+      level: filters.level || (!hasBackendCv ? (uploadedCv?.level ?? null) : null),
       locations: filters.location ? [filters.location] : [],
       skills: debouncedSkills,
       description: descriptionText,
       experience_years: uploadedCv?.experienceYears ?? null,
+      use_cv: hasBackendCv,
+      cv_id: uploadedCv?.cvId ?? null,
       top_k: 20,
     }
   }, [debouncedQuery, debouncedSkills, filters, uploadedCv])
