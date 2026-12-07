@@ -375,13 +375,11 @@ export function applyGraphFilters(
   // When clicking a Company node while Skill checkbox is unchecked, auto-allow connected skills
   // so the user sees the company's hired tech stack instead of 1 isolated node with 0 edges.
   const autoShowSkillsForCompany =
-    !isCvFocusActive && selectedNodeObj?.type === 'company' && !filterState.showTypes.skill
+    selectedNodeObj?.type === 'company' && !filterState.showTypes.skill
 
-  const effectiveShowTypes: GraphShowTypeFilter = isCvFocusActive
-    ? { skill: true, company: true }
-    : autoShowSkillsForCompany
-      ? { skill: true, company: filterState.showTypes.company }
-      : filterState.showTypes
+  const effectiveShowTypes: GraphShowTypeFilter = autoShowSkillsForCompany
+    ? { skill: true, company: filterState.showTypes.company }
+    : filterState.showTypes
 
   const isTypeEnabled = (node: GraphNode): boolean => {
     if (node.type === 'skill') return effectiveShowTypes.skill
@@ -399,14 +397,14 @@ export function applyGraphFilters(
   for (const node of allNodes) {
     const d = classifyNodeDomain(node)
     nodeDomainMap.set(node.id, d)
-    if (isCvFocusActive) {
-      if (cvFocusNodeIds?.has(node.id)) {
-        domainCounts[d] += 1
-      }
-    } else if (
+    const userTypeEnabled =
       (node.type === 'skill' && filterState.showTypes.skill) ||
       (node.type === 'company' && filterState.showTypes.company)
-    ) {
+    if (isCvFocusActive) {
+      if (cvFocusNodeIds?.has(node.id) && userTypeEnabled) {
+        domainCounts[d] += 1
+      }
+    } else if (userTypeEnabled) {
       domainCounts[d] += 1
     }
   }
@@ -422,9 +420,9 @@ export function applyGraphFilters(
   })
 
   if (isCvFocusActive && cvFocusNodeIds) {
-    const cvCandidates = allNodes.filter((node) => {
+    const cvPool = allNodes.filter((node) => {
       if (!cvFocusNodeIds.has(node.id)) return false
-      if (node.type === 'role') return false
+      if (!isTypeEnabled(node)) return false
       if (filterState.domain !== null && node.id !== selectedNodeId) {
         const d = nodeDomainMap.get(node.id) ?? 'software'
         if (d !== filterState.domain) return false
@@ -432,13 +430,13 @@ export function applyGraphFilters(
       return true
     })
 
-    const cvVisibleIds = new Set(cvCandidates.map((n) => n.id))
+    const cvPoolIds = new Set(cvPool.map((n) => n.id))
     const cvInternalEdges = baseEdges.filter(
-      (e) => cvVisibleIds.has(e.source) && cvVisibleIds.has(e.target),
+      (e) => cvPoolIds.has(e.source) && cvPoolIds.has(e.target),
     )
 
     const cvHopDepths =
-      selectedNodeId && cvVisibleIds.has(selectedNodeId)
+      selectedNodeId && cvPoolIds.has(selectedNodeId)
         ? computeMultiHopNeighborhood(
             [selectedNodeId],
             cvInternalEdges,
@@ -447,9 +445,21 @@ export function applyGraphFilters(
           )
         : null
 
+    // If Skill checkbox is off and a Company node is clicked, keep only the selected company
+    // and its connected CV-matched skills (don't flood with unrelated CV skills).
+    const cvCandidates =
+      autoShowSkillsForCompany && cvHopDepths
+        ? cvPool.filter((node) => node.type === 'company' || cvHopDepths.has(node.id))
+        : cvPool
+
+    const cvVisibleIds = new Set(cvCandidates.map((n) => n.id))
+    const cvVisibleEdges = cvInternalEdges.filter(
+      (e) => cvVisibleIds.has(e.source) && cvVisibleIds.has(e.target),
+    )
+
     return {
       nodes: cvCandidates,
-      edges: cvInternalEdges,
+      edges: cvVisibleEdges,
       hopDepths: cvHopDepths,
       domainCounts,
     }

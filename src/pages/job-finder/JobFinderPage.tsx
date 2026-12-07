@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { BriefcaseIcon, GraphIcon } from '@phosphor-icons/react'
 import {
+  DEFAULT_GRAPH_FILTER_STATE,
   extractSkillsFromText,
   findBestNodeIdByName,
   findCompanyNodeIdByName,
@@ -16,6 +17,7 @@ import {
   useParseCvMutation,
   type ApiHealthStatus,
   type CompanyNode,
+  type GraphFilterState,
   type JobSearchRequest,
   type MinimalFilters,
   type ParsedCvProfile,
@@ -82,6 +84,9 @@ export function JobFinderPage() {
   const [cvError, setCvError] = useState<string | null>(null)
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
   const [cvFocusEnabled, setCvFocusEnabled] = useState(true)
+  const [graphFilterState, setGraphFilterState] = useState<GraphFilterState>(
+    DEFAULT_GRAPH_FILTER_STATE,
+  )
 
   // Server state via TanStack Query v5
   const healthQuery = useJobFinderHealth()
@@ -210,6 +215,13 @@ export function JobFinderPage() {
         setExplicitSkills(parsed.skills)
         setSelectedNodeId(null)
         setCvFocusEnabled(true)
+        // Default on CV upload: show matched companies only (Skill off, toggleable in sidebar)
+        setGraphFilterState((prev) => ({
+          ...prev,
+          domain: null,
+          skills: [],
+          showTypes: { skill: false, company: true },
+        }))
       } catch (err: unknown) {
         setCvError(err instanceof Error ? err.message : 'Không thể đọc tệp CV.')
       }
@@ -222,6 +234,7 @@ export function JobFinderPage() {
     setExplicitSkills([])
     setCvError(null)
     setCvFocusEnabled(true)
+    setGraphFilterState(DEFAULT_GRAPH_FILTER_STATE)
   }, [])
 
   const handleRemoveSkill = useCallback((skill: string) => {
@@ -235,6 +248,8 @@ export function JobFinderPage() {
     setUploadedCv(null)
     setCvError(null)
     setSelectedNodeId(null)
+    setCvFocusEnabled(true)
+    setGraphFilterState(DEFAULT_GRAPH_FILTER_STATE)
   }, [updateUrlParams])
 
   const handleInspectSkillInGraph = useCallback(
@@ -362,6 +377,8 @@ export function JobFinderPage() {
             selectedNodeId={selectedNodeId}
             onSelectNode={setSelectedNodeId}
             highlightedNodeIds={highlightedNodeIds}
+            filterState={graphFilterState}
+            onChangeFilterState={setGraphFilterState}
             cvFocusNodeIds={cvFocusNodeIds}
             cvMatchedSkillCount={cvMatchedSkillCount}
             cvMatchedCompanyCount={cvMatchedCompanyCount}
