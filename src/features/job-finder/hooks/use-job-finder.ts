@@ -19,6 +19,7 @@ export function normalizeSearchKey(req: JobSearchRequest) {
     experience_years: req.experience_years ?? null,
     use_cv: Boolean(req.use_cv),
     cv_id: req.cv_id ?? null,
+    status: (req.status ?? 'RECRUITING').trim().toUpperCase(),
     top_k: req.top_k ?? 20,
   }
 }

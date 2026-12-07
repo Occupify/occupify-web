@@ -26,4 +26,13 @@ test('JOB_FINDER_QUERY_KEYS produces stable hierarchical query keys', () => {
   assert.strictEqual(searchKey[0], 'job-finder')
   assert.strictEqual(searchKey[1], 'search')
   assert.strictEqual(searchKey[2].role, 'ai')
+  assert.strictEqual(searchKey[2].status, 'RECRUITING')
+
+  const allStatusKey = JOB_FINDER_QUERY_KEYS.search({
+    skills: ['Python'],
+    role: 'ai',
+    status: 'all',
+  })
+  assert.strictEqual(allStatusKey[2].status, 'ALL')
+  assert.notDeepStrictEqual(searchKey, allStatusKey)
 })

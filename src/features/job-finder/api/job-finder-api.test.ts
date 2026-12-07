@@ -48,10 +48,12 @@ test('normalizeApiLevel and buildJobSearchQueryParams build valid GET /api/jobs/
     use_cv: true,
     cv_id: 'cv-123',
     description: 'AI',
+    status: 'ALL',
     top_k: 10,
   })
   assert.strictEqual(cvParams.get('use_cv'), 'true')
   assert.strictEqual(cvParams.get('cv_id'), 'cv-123')
+  assert.strictEqual(cvParams.get('status'), 'ALL')
   assert.strictEqual(cvParams.get('q'), 'AI')
 })
 
