@@ -129,7 +129,7 @@ export function JobFinderPage() {
     return {
       user_id: uploadedCv ? 'cv_upload' : 'guest',
       role: filters.role || (!hasBackendCv ? (uploadedCv?.role ?? null) : null),
-      level: filters.level || (!hasBackendCv ? (uploadedCv?.level ?? null) : null),
+      level: filters.level || null,
       locations: filters.location ? [filters.location] : [],
       skills: debouncedSkills,
       description: descriptionText,
@@ -180,16 +180,26 @@ export function JobFinderPage() {
   const companySearchQuery = useJobFinderSearch(companySearchRequest, Boolean(selectedCompanyNode))
   const parseCvMutation = useParseCvMutation(knownSkillNames)
 
-  const baseJobs = useMemo(
-    () => searchQuery.data?.response.jobs ?? [],
-    [searchQuery.data?.response.jobs],
-  )
+  const rawBaseJobs = searchQuery.data?.response.jobs
+  const baseJobs = useMemo(() => {
+    const list = rawBaseJobs ?? []
+    if (hasLiveBackendCv && filters.role) {
+      const targetRole = filters.role.trim().toLowerCase()
+      return list.filter((j) => (j.role_category ?? '').trim().toLowerCase() === targetRole)
+    }
+    return list
+  }, [rawBaseJobs, hasLiveBackendCv, filters.role])
 
   const cvAllStatusRawJobs = cvAllStatusQuery.data?.response.jobs
-  const cvAllStatusJobs = useMemo(
-    () => (hasLiveBackendCv ? (cvAllStatusRawJobs ?? []) : []),
-    [hasLiveBackendCv, cvAllStatusRawJobs],
-  )
+  const cvAllStatusJobs = useMemo(() => {
+    if (!hasLiveBackendCv) return []
+    const list = cvAllStatusRawJobs ?? []
+    if (filters.role) {
+      const targetRole = filters.role.trim().toLowerCase()
+      return list.filter((j) => (j.role_category ?? '').trim().toLowerCase() === targetRole)
+    }
+    return list
+  }, [hasLiveBackendCv, cvAllStatusRawJobs, filters.role])
 
   // Smart Sync (Left -> Right): Match CV/search skills AND ranked companies (both active RECRUITING
   // and expired-only matches from status=ALL so companies without open roles still surface on the graph).

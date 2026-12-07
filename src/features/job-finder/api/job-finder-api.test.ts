@@ -14,6 +14,7 @@ import {
   jobSearchResponseSchema,
   marketGraphDataSchema,
   normalizeApiLevel,
+  offlineSearchJobs,
   resolveJobFinderBaseUrl,
   searchJobFinderJobs,
 } from './index.ts'
@@ -272,5 +273,71 @@ test('fetchMarketGraph falls back to static vn_market_graph.json when API is unr
   } finally {
     globalThis.fetch = originalFetch
     clearMarketGraphCache()
+  }
+})
+
+test('offlineSearchJobs strictly applies level, location, and role filters without silent fallback', async () => {
+  const originalFetch = globalThis.fetch
+  clearOfflineJobsCache()
+  try {
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify([
+          {
+            id: 'ai-senior-hcm',
+            title: 'Senior AI Engineer',
+            company_name: 'Bosch',
+            locations: ['Hồ Chí Minh'],
+            skills: ['Python', 'PyTorch', 'Machine Learning'],
+            job_level: 'Senior',
+            description_text: 'Deep learning and AI systems',
+          },
+          {
+            id: 'data-fresher-hn',
+            title: 'Data Analyst',
+            company_name: 'VinUni',
+            locations: ['Hà Nội'],
+            skills: ['SQL', 'Python'],
+            job_level: 'Mới Tốt Nghiệp',
+            description_text: 'Data analysis and SQL reporting',
+          },
+          {
+            id: 'sw-intern-hcm',
+            title: 'Software Engineer Intern',
+            company_name: 'FPT Software',
+            locations: ['Hồ Chí Minh'],
+            skills: ['Java', 'Spring Boot'],
+            job_level: null,
+            description_text: 'Backend Java internship',
+          },
+        ]),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      )) as typeof fetch
+
+    const fresher = await offlineSearchJobs({ skills: [], level: 'Fresher' })
+    assert.deepStrictEqual(
+      fresher.jobs.map((j) => j.job_id),
+      ['data-fresher-hn'],
+    )
+
+    const entry = await offlineSearchJobs({ skills: [], level: 'Entry' })
+    assert.deepStrictEqual(
+      entry.jobs.map((j) => j.job_id),
+      ['sw-intern-hcm'],
+    )
+
+    const noMatchLoc = await offlineSearchJobs({ skills: [], locations: ['Đà Nẵng'] })
+    assert.strictEqual(noMatchLoc.jobs.length, 0)
+
+    const noMatchCombo = await offlineSearchJobs({
+      skills: [],
+      role: 'ai',
+      level: 'Entry',
+      locations: ['Hồ Chí Minh'],
+    })
+    assert.strictEqual(noMatchCombo.jobs.length, 0)
+  } finally {
+    globalThis.fetch = originalFetch
+    clearOfflineJobsCache()
   }
 })
