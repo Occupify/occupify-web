@@ -61,10 +61,11 @@ export function useMarketGraph() {
   })
 }
 
-export function useJobFinderSearch(req: JobSearchRequest) {
+export function useJobFinderSearch(req: JobSearchRequest, enabled = true) {
   return useQuery({
     queryKey: JOB_FINDER_QUERY_KEYS.search(req),
     queryFn: () => searchJobFinderJobs(req),
+    enabled,
     placeholderData: keepPreviousData,
     staleTime: 30_000,
     retry: false,

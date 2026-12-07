@@ -1,5 +1,6 @@
 export type {
   ApiHealthStatus,
+  CompanyNode,
   DataSourceMode,
   DomainDefinition,
   DomainId,
@@ -34,7 +35,12 @@ export {
   useParseCvMutation,
 } from './hooks/index.ts'
 
-export { findBestNodeIdByName, indexMarketGraph } from './utils/index.ts'
+export {
+  findBestNodeIdByName,
+  findCompanyNodeIdByName,
+  indexMarketGraph,
+  matchesCompanyName,
+} from './utils/index.ts'
 
 export { JobDetailDrawer, JobListPane, MarketGraphPane } from './components/index.ts'
 export type {

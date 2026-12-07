@@ -163,6 +163,124 @@ export function getSimilarCompanies(
   return scored.slice(0, limit)
 }
 
+const COMPANY_CANONICAL_PATTERNS: Array<[RegExp, string]> = [
+  [/mb\s*bank|ngân hàng tmcp quân đội/i, 'mb bank'],
+  [/bosch global software|robert bosch/i, 'bosch global software technologies'],
+  [/fpt software/i, 'fpt software'],
+  [/fpt telecom/i, 'fpt telecom'],
+  [/fpt is|fpt information system/i, 'fpt is'],
+  [/vnpt|bưu chính viễn thông việt nam/i, 'vnpt'],
+  [/mobifone/i, 'mobifone'],
+  [/viettel/i, 'viettel group'],
+  [/vpbank|việt nam thịnh vượng/i, 'vpbank'],
+  [/techcombank|kỹ thương việt nam/i, 'techcombank'],
+  [/pvcombank|ngân hàng tmcp đại chúng việt nam/i, 'pvcombank'],
+  [/abbank|an bình/i, 'abbank'],
+  [/hdbank|phát triển tp\.?\s*hcm/i, 'hdbank'],
+  [/tpbank|tiên phong/i, 'tpbank'],
+  [/sacombank|sài gòn thương tín/i, 'sacombank'],
+  [/\bvib\b|quốc tế việt nam/i, 'vib'],
+  [/\bmsb\b|hàng hải việt nam/i, 'msb'],
+  [/\bacb\b|á châu/i, 'acb'],
+  [/\bbidv\b|đầu tư và phát triển việt nam/i, 'bidv'],
+  [/vietinbank|công thương việt nam/i, 'vietinbank'],
+  [/vietcombank|ngoại thương việt nam/i, 'vietcombank'],
+  [/seabank|đông nam á/i, 'seabank'],
+  [/\bshb\b|sài gòn - hà nội/i, 'shb'],
+  [/huawei/i, 'huawei vietnam'],
+  [/nab innovation|national australia bank/i, 'nab innovation centre vietnam'],
+  [/samsung/i, 'samsung vietnam'],
+  [/\bvng\b/i, 'vng corporation'],
+  [/tma solutions/i, 'tma solutions'],
+  [/kms technology/i, 'kms technology'],
+  [/nashtech/i, 'nashtech vietnam'],
+  [/cmc global|cmc corporation|cmc telecom/i, 'cmc corporation'],
+  [/\bmomo\b|dịch vụ di động trực tuyến/i, 'momo'],
+  [/zalopay|\bzion\b/i, 'zalopay'],
+  [/shopee/i, 'shopee vietnam'],
+  [/\bgrab\b/i, 'grab vietnam'],
+  [/lg electronics|lg cns|lg vehicle|\blg vietnam\b/i, 'lg vietnam'],
+  [/panasonic/i, 'panasonic vietnam'],
+  [/renesas/i, 'renesas design vietnam'],
+  [/marvell/i, 'marvell vietnam'],
+  [/\baxon\b/i, 'axon enterprise vietnam'],
+  [/home credit/i, 'home credit vietnam'],
+  [/fe credit/i, 'fe credit'],
+  [/manulife/i, 'manulife vietnam'],
+  [/prudential/i, 'prudential vietnam'],
+  [/one mount/i, 'one mount group'],
+  [/vingroup|vinbigdata|vinai|vinhomes|vinfast|vinsmart/i, 'vingroup / vintech'],
+  [/sotatek/i, 'sotatek'],
+  [/rikkeisoft/i, 'rikkeisoft'],
+  [/ntq solution/i, 'ntq solution'],
+  [/vmo holdings/i, 'vmo holdings'],
+  [/amela/i, 'amela technology'],
+]
+
+export function normalizeCompanyNameForMatch(raw: string): string {
+  const cleaned = raw.trim().replace(/\s+/g, ' ').toLowerCase()
+  if (!cleaned) return ''
+  for (const [pattern, canonical] of COMPANY_CANONICAL_PATTERNS) {
+    if (pattern.test(cleaned)) {
+      return canonical
+    }
+  }
+  return cleaned
+    .replace(
+      /\b(công ty tnhh|công ty cổ phần|công ty cp|cty tnhh|ctcp|tập đoàn|chi nhánh|co\.?,?\s*ltd\.?|company limited|limited|jsc|inc\.?|corp\.?|corporation|vietnam|việt nam)\b/gi,
+      ' ',
+    )
+    .replace(/[()[\],.-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function matchesCompanyName(jobCompany: string, targetCompany: string): boolean {
+  const rawA = jobCompany.trim().toLowerCase()
+  const rawB = targetCompany.trim().toLowerCase()
+  if (!rawA || !rawB) return false
+  if (rawA === rawB) return true
+
+  const normA = normalizeCompanyNameForMatch(rawA)
+  const normB = normalizeCompanyNameForMatch(rawB)
+  if (!normA || !normB) return false
+  if (normA === normB) return true
+  if (normA.length >= 4 && normB.length >= 4) {
+    return normA.includes(normB) || normB.includes(normA)
+  }
+  return false
+}
+
+export function findCompanyNodeIdByName(
+  rawCompany: string,
+  indexed: IndexedMarketGraph,
+): string | null {
+  const trimmed = rawCompany.trim()
+  if (!trimmed) return null
+
+  const low = trimmed.toLowerCase()
+  const exactRaw = indexed.companies.find((c) => c.name.toLowerCase() === low)
+  if (exactRaw) return exactRaw.id
+
+  const normQuery = normalizeCompanyNameForMatch(trimmed)
+  if (!normQuery) return null
+
+  const exactNorm = indexed.companies.find(
+    (c) => normalizeCompanyNameForMatch(c.name) === normQuery,
+  )
+  if (exactNorm) return exactNorm.id
+
+  if (normQuery.length >= 4) {
+    const partial = indexed.companies.find((c) => {
+      const cNorm = normalizeCompanyNameForMatch(c.name)
+      return cNorm.length >= 4 && (cNorm.includes(normQuery) || normQuery.includes(cNorm))
+    })
+    if (partial) return partial.id
+  }
+
+  return null
+}
+
 export function findBestNodeIdByName(
   query: string,
   preferredType: 'skill' | 'company' | 'role' | null,
@@ -245,14 +363,32 @@ export function applyGraphFilters(
   allEdges: GraphEdge[],
   filterState: GraphFilterState,
   selectedNodeId: string | null,
+  cvFocusNodeIds?: Set<string> | null,
 ): FilteredGraphResult {
+  const isCvFocusActive = Boolean(cvFocusNodeIds && cvFocusNodeIds.size > 0)
+  const nodeById = new Map<string, GraphNode>()
+  for (const node of allNodes) {
+    nodeById.set(node.id, node)
+  }
+
+  const selectedNodeObj = selectedNodeId ? (nodeById.get(selectedNodeId) ?? null) : null
+  // When clicking a Company node while Skill checkbox is unchecked, auto-allow connected skills
+  // so the user sees the company's hired tech stack instead of 1 isolated node with 0 edges.
+  const autoShowSkillsForCompany =
+    !isCvFocusActive && selectedNodeObj?.type === 'company' && !filterState.showTypes.skill
+
+  const effectiveShowTypes: GraphShowTypeFilter = isCvFocusActive
+    ? { skill: true, company: true }
+    : autoShowSkillsForCompany
+      ? { skill: true, company: filterState.showTypes.company }
+      : filterState.showTypes
+
   const isTypeEnabled = (node: GraphNode): boolean => {
-    if (node.type === 'skill') return filterState.showTypes.skill
-    if (node.type === 'company') return filterState.showTypes.company
+    if (node.type === 'skill') return effectiveShowTypes.skill
+    if (node.type === 'company') return effectiveShowTypes.company
     return false
   }
 
-  const nodeById = new Map<string, GraphNode>()
   const domainCounts: Record<DomainId, number> = {
     software: 0,
     devops_cloud: 0,
@@ -261,28 +397,67 @@ export function applyGraphFilters(
   }
   const nodeDomainMap = new Map<string, DomainId>()
   for (const node of allNodes) {
-    nodeById.set(node.id, node)
     const d = classifyNodeDomain(node)
     nodeDomainMap.set(node.id, d)
-    if (isTypeEnabled(node)) {
+    if (isCvFocusActive) {
+      if (cvFocusNodeIds?.has(node.id)) {
+        domainCounts[d] += 1
+      }
+    } else if (
+      (node.type === 'skill' && filterState.showTypes.skill) ||
+      (node.type === 'company' && filterState.showTypes.company)
+    ) {
       domainCounts[d] += 1
     }
   }
 
   const baseEdges = allEdges.filter((e) => {
     if (e.type === 'gnn_skill_bridge') {
-      return filterState.showTypes.skill && e.weight >= 0.65
+      return effectiveShowTypes.skill && e.weight >= 0.65
     }
     if (e.type === 'hires_skill') {
-      return filterState.showTypes.skill && filterState.showTypes.company
+      return effectiveShowTypes.skill && effectiveShowTypes.company
     }
     return false
   })
 
+  if (isCvFocusActive && cvFocusNodeIds) {
+    const cvCandidates = allNodes.filter((node) => {
+      if (!cvFocusNodeIds.has(node.id)) return false
+      if (node.type === 'role') return false
+      if (filterState.domain !== null && node.id !== selectedNodeId) {
+        const d = nodeDomainMap.get(node.id) ?? 'software'
+        if (d !== filterState.domain) return false
+      }
+      return true
+    })
+
+    const cvVisibleIds = new Set(cvCandidates.map((n) => n.id))
+    const cvInternalEdges = baseEdges.filter(
+      (e) => cvVisibleIds.has(e.source) && cvVisibleIds.has(e.target),
+    )
+
+    const cvHopDepths =
+      selectedNodeId && cvVisibleIds.has(selectedNodeId)
+        ? computeMultiHopNeighborhood(
+            [selectedNodeId],
+            cvInternalEdges,
+            filterState.level,
+            effectiveShowTypes,
+          )
+        : null
+
+    return {
+      nodes: cvCandidates,
+      edges: cvInternalEdges,
+      hopDepths: cvHopDepths,
+      domainCounts,
+    }
+  }
+
   const seedIds: string[] = []
   if (selectedNodeId) {
-    const selNode = nodeById.get(selectedNodeId)
-    if (selNode && isTypeEnabled(selNode)) {
+    if (selectedNodeObj && isTypeEnabled(selectedNodeObj)) {
       seedIds.push(selectedNodeId)
     }
   }
@@ -295,7 +470,7 @@ export function applyGraphFilters(
 
   const hopDepths =
     seedIds.length > 0
-      ? computeMultiHopNeighborhood(seedIds, baseEdges, filterState.level, filterState.showTypes)
+      ? computeMultiHopNeighborhood(seedIds, baseEdges, filterState.level, effectiveShowTypes)
       : null
 
   const shouldIsolateToNeighborhood = seedIds.length > 0
@@ -307,7 +482,10 @@ export function applyGraphFilters(
 
     if (filterState.domain !== null) {
       const d = nodeDomainMap.get(node.id) ?? 'software'
-      if (d !== filterState.domain) return false
+      // Keep directly hired skills of a selected company visible even if they span another domain
+      if (d !== filterState.domain && !(autoShowSkillsForCompany && hopDepths?.has(node.id))) {
+        return false
+      }
     }
 
     if (shouldIsolateToNeighborhood && hopDepths && !hopDepths.has(node.id)) {

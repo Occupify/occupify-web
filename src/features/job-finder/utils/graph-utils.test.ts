@@ -7,8 +7,10 @@ import {
   applyGraphFilters,
   computeMultiHopNeighborhood,
   findBestNodeIdByName,
+  findCompanyNodeIdByName,
   getSkillBridges,
   indexMarketGraph,
+  matchesCompanyName,
 } from './graph-utils.ts'
 
 const SAMPLE_GRAPH: MarketGraphData = {
@@ -170,4 +172,40 @@ test('classifyNodeDomain prefers exported node.domain and falls back to dominant
   assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[1]), 'ai')
   assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[2]), 'software')
   assert.strictEqual(classifyNodeDomain(SAMPLE_GRAPH.nodes[3]), 'devops_cloud')
+})
+
+test('matchesCompanyName and findCompanyNodeIdByName resolve Vietnamese company aliases', () => {
+  assert.strictEqual(matchesCompanyName('NGÂN HÀNG TMCP QUÂN ĐỘI (MB)', 'MB Bank'), true)
+  assert.strictEqual(matchesCompanyName('MBBANK', 'MB Bank'), true)
+  assert.strictEqual(matchesCompanyName('MobiFone IT', 'MobiFone'), true)
+  assert.strictEqual(matchesCompanyName('ACB - Ngân hàng TMCP Á Châu', 'ACB'), true)
+  assert.strictEqual(matchesCompanyName('VNG Corporation', 'FPT Software'), false)
+
+  const indexed = indexMarketGraph(SAMPLE_GRAPH)
+  assert.strictEqual(findCompanyNodeIdByName('VNG Corporation', indexed), 'company:vng')
+})
+
+test('applyGraphFilters auto-expands hired skills when clicking a company while skill toggle is off', () => {
+  const res = applyGraphFilters(
+    SAMPLE_GRAPH.nodes,
+    SAMPLE_GRAPH.edges,
+    { ...DEFAULT_GRAPH_FILTER_STATE, showTypes: { skill: false, company: true } },
+    'company:vng',
+  )
+  assert.deepStrictEqual(res.nodes.map((n) => n.id).sort(), ['company:vng', 'skill:python'])
+  assert.strictEqual(res.edges.length, 1)
+})
+
+test('applyGraphFilters in CV focus mode hides all non-matched nodes and keeps matched skills + companies', () => {
+  const cvFocus = new Set(['skill:python', 'company:vng'])
+  const res = applyGraphFilters(
+    SAMPLE_GRAPH.nodes,
+    SAMPLE_GRAPH.edges,
+    DEFAULT_GRAPH_FILTER_STATE,
+    null,
+    cvFocus,
+  )
+  assert.deepStrictEqual(res.nodes.map((n) => n.id).sort(), ['company:vng', 'skill:python'])
+  assert.strictEqual(res.edges.length, 1)
+  assert.strictEqual(res.hopDepths, null)
 })
