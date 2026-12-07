@@ -12,7 +12,6 @@ export interface DomainDefinition {
   color: string
   bgTint: string
   mappedRoles: string[]
-  keywords: string[]
 }
 
 export interface MinimalFilters {
@@ -181,6 +180,7 @@ export interface BaseGraphNode {
   name: string
   type: GraphNodeType
   job_count: number
+  domain?: DomainId
 }
 
 export interface RoleNode extends BaseGraphNode {

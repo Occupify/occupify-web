@@ -102,11 +102,14 @@ export const backendCvParseResponseSchema = z
   })
   .loose()
 
+const domainIdSchema = z.enum(['software', 'devops_cloud', 'ai', 'management'])
+
 const roleNodeSchema = z.object({
   id: z.string(),
   name: z.string(),
   type: z.literal('role'),
   job_count: z.number(),
+  domain: domainIdSchema.optional(),
 })
 
 const skillNodeSchema = z.object({
@@ -116,6 +119,7 @@ const skillNodeSchema = z.object({
   job_count: z.number(),
   source: z.enum(['jth_direct', 'bge_m3_inductive']),
   dominant_role: z.string(),
+  domain: domainIdSchema.optional(),
   role_distribution: z.record(z.string(), z.number()),
   role_entropy: z.number(),
   cluster: z.number(),
@@ -129,6 +133,7 @@ const companyNodeSchema = z.object({
   type: z.literal('company'),
   job_count: z.number(),
   dominant_role: z.string(),
+  domain: domainIdSchema.optional(),
   role_distribution: z.record(z.string(), z.number()),
   top_skills: z.array(z.string()),
   cluster: z.number(),
