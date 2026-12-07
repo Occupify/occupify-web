@@ -164,7 +164,19 @@ export function JobFinderPage() {
     }
   }, [selectedCompanyNode, filters])
 
+  const hasLiveBackendCv = Boolean(uploadedCv?.cvId && uploadedCv.source === 'live')
+
+  const cvAllStatusSearchRequest = useMemo<JobSearchRequest>(
+    () => ({
+      ...searchRequest,
+      status: 'ALL',
+      top_k: 40,
+    }),
+    [searchRequest],
+  )
+
   const searchQuery = useJobFinderSearch(searchRequest)
+  const cvAllStatusQuery = useJobFinderSearch(cvAllStatusSearchRequest, hasLiveBackendCv)
   const companySearchQuery = useJobFinderSearch(companySearchRequest, Boolean(selectedCompanyNode))
   const parseCvMutation = useParseCvMutation(knownSkillNames)
 
@@ -173,38 +185,83 @@ export function JobFinderPage() {
     [searchQuery.data?.response.jobs],
   )
 
-  // Smart Sync (Left -> Right): Match CV/search skills AND ranked Top-20 companies to GNN graph nodes
-  const { highlightedNodeIds, cvFocusNodeIds, cvMatchedSkillCount, cvMatchedCompanyCount } =
-    useMemo(() => {
-      const skillIds = new Set<string>()
-      const companyIds = new Set<string>()
+  const cvAllStatusRawJobs = cvAllStatusQuery.data?.response.jobs
+  const cvAllStatusJobs = useMemo(
+    () => (hasLiveBackendCv ? (cvAllStatusRawJobs ?? []) : []),
+    [hasLiveBackendCv, cvAllStatusRawJobs],
+  )
 
-      if (indexed && effectiveSkills.length > 0) {
-        for (const sk of effectiveSkills) {
-          const id = findBestNodeIdByName(sk, 'skill', indexed)
-          if (id && indexed.nodeById.get(id)?.type === 'skill') {
-            skillIds.add(id)
+  // Smart Sync (Left -> Right): Match CV/search skills AND ranked companies (both active RECRUITING
+  // and expired-only matches from status=ALL so companies without open roles still surface on the graph).
+  const {
+    highlightedNodeIds,
+    cvFocusNodeIds,
+    cvMatchedSkillCount,
+    cvMatchedCompanyCount,
+    cvActiveCompanyCount,
+    cvInactiveCompanyIds,
+    cvActiveJobCountByCompany,
+  } = useMemo(() => {
+    const skillIds = new Set<string>()
+    const activeCompanyIds = new Set<string>()
+    const inactiveCompanyIds = new Set<string>()
+    const activeJobCountByCompany = new Map<string, number>()
+    const countedActiveJobIds = new Set<string>()
+
+    if (indexed && effectiveSkills.length > 0) {
+      for (const sk of effectiveSkills) {
+        const id = findBestNodeIdByName(sk, 'skill', indexed)
+        if (id && indexed.nodeById.get(id)?.type === 'skill') {
+          skillIds.add(id)
+        }
+      }
+    }
+
+    if (indexed && uploadedCv) {
+      for (const job of baseJobs.slice(0, 20)) {
+        const compId = findCompanyNodeIdByName(job.company, indexed)
+        if (compId) {
+          activeCompanyIds.add(compId)
+          if (!countedActiveJobIds.has(job.job_id)) {
+            countedActiveJobIds.add(job.job_id)
+            activeJobCountByCompany.set(compId, (activeJobCountByCompany.get(compId) ?? 0) + 1)
           }
         }
       }
 
-      if (indexed && uploadedCv && baseJobs.length > 0) {
-        for (const job of baseJobs.slice(0, 20)) {
-          const compId = findCompanyNodeIdByName(job.company, indexed)
-          if (compId) {
-            companyIds.add(compId)
+      for (const job of cvAllStatusJobs) {
+        const compId = findCompanyNodeIdByName(job.company, indexed)
+        if (!compId) continue
+        const isExpired = job.is_closed === true || job.job_status?.toUpperCase() === 'EXPIRED'
+        if (!isExpired) {
+          activeCompanyIds.add(compId)
+          if (!countedActiveJobIds.has(job.job_id)) {
+            countedActiveJobIds.add(job.job_id)
+            activeJobCountByCompany.set(compId, (activeJobCountByCompany.get(compId) ?? 0) + 1)
           }
         }
       }
 
-      const combined = new Set<string>([...skillIds, ...companyIds])
-      return {
-        highlightedNodeIds: combined,
-        cvFocusNodeIds: uploadedCv && combined.size > 0 ? combined : null,
-        cvMatchedSkillCount: skillIds.size,
-        cvMatchedCompanyCount: companyIds.size,
+      for (const job of cvAllStatusJobs) {
+        const compId = findCompanyNodeIdByName(job.company, indexed)
+        if (compId && !activeCompanyIds.has(compId)) {
+          inactiveCompanyIds.add(compId)
+        }
       }
-    }, [indexed, effectiveSkills, uploadedCv, baseJobs])
+    }
+
+    const allCompanyIds = new Set<string>([...activeCompanyIds, ...inactiveCompanyIds])
+    const combined = new Set<string>([...skillIds, ...allCompanyIds])
+    return {
+      highlightedNodeIds: combined,
+      cvFocusNodeIds: uploadedCv && combined.size > 0 ? combined : null,
+      cvMatchedSkillCount: skillIds.size,
+      cvMatchedCompanyCount: allCompanyIds.size,
+      cvActiveCompanyCount: activeCompanyIds.size,
+      cvInactiveCompanyIds: inactiveCompanyIds,
+      cvActiveJobCountByCompany: activeJobCountByCompany,
+    }
+  }, [indexed, effectiveSkills, uploadedCv, baseJobs, cvAllStatusJobs])
 
   const handleUploadCvFile = useCallback(
     async (file: File) => {
@@ -382,6 +439,9 @@ export function JobFinderPage() {
             cvFocusNodeIds={cvFocusNodeIds}
             cvMatchedSkillCount={cvMatchedSkillCount}
             cvMatchedCompanyCount={cvMatchedCompanyCount}
+            cvActiveCompanyCount={cvActiveCompanyCount}
+            cvInactiveCompanyIds={cvInactiveCompanyIds}
+            cvActiveJobCountByCompany={cvActiveJobCountByCompany}
             isCvFocusActive={cvFocusEnabled && Boolean(cvFocusNodeIds)}
             onToggleCvFocus={() => setCvFocusEnabled((prev) => !prev)}
           />
