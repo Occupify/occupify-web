@@ -196,16 +196,32 @@ test('applyGraphFilters auto-expands hired skills when clicking a company while 
   assert.strictEqual(res.edges.length, 1)
 })
 
-test('applyGraphFilters in CV focus mode hides all non-matched nodes and keeps matched skills + companies', () => {
+test('applyGraphFilters in CV focus mode respects showTypes toggles and hides unrelated nodes', () => {
   const cvFocus = new Set(['skill:python', 'company:vng'])
-  const res = applyGraphFilters(
+
+  // Default CV upload state: Company ON, Skill OFF -> shows only matched companies
+  const companyOnly = applyGraphFilters(
     SAMPLE_GRAPH.nodes,
     SAMPLE_GRAPH.edges,
-    DEFAULT_GRAPH_FILTER_STATE,
+    { ...DEFAULT_GRAPH_FILTER_STATE, showTypes: { skill: false, company: true } },
     null,
     cvFocus,
   )
-  assert.deepStrictEqual(res.nodes.map((n) => n.id).sort(), ['company:vng', 'skill:python'])
-  assert.strictEqual(res.edges.length, 1)
-  assert.strictEqual(res.hopDepths, null)
+  assert.deepStrictEqual(
+    companyOnly.nodes.map((n) => n.id),
+    ['company:vng'],
+  )
+  assert.strictEqual(companyOnly.edges.length, 0)
+
+  // User toggles Skill ON -> shows both matched companies and matched skills
+  const bothEnabled = applyGraphFilters(
+    SAMPLE_GRAPH.nodes,
+    SAMPLE_GRAPH.edges,
+    { ...DEFAULT_GRAPH_FILTER_STATE, showTypes: { skill: true, company: true } },
+    null,
+    cvFocus,
+  )
+  assert.deepStrictEqual(bothEnabled.nodes.map((n) => n.id).sort(), ['company:vng', 'skill:python'])
+  assert.strictEqual(bothEnabled.edges.length, 1)
+  assert.strictEqual(bothEnabled.hopDepths, null)
 })

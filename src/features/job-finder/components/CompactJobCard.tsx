@@ -55,7 +55,7 @@ export function CompactJobCard({ job, matchedSkillsLower, onSkillClick }: Compac
         </h3>
       </div>
 
-      {/* Row 2: Company · Location · Salary */}
+      {/* Row 2: Company · Location */}
       <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-occupify-ink-muted">
         <span className="inline-flex max-w-48 items-center gap-1 font-semibold text-occupify-ink/85 truncate">
           <BuildingsIcon
@@ -65,12 +65,9 @@ export function CompactJobCard({ job, matchedSkillsLower, onSkillClick }: Compac
           />
           <span className="truncate">{job.company}</span>
         </span>
-        <span className="inline-flex max-w-36 items-center gap-1 truncate">
+        <span className="inline-flex max-w-44 items-center gap-1 truncate">
           <MapPinIcon size={13} aria-hidden="true" className="shrink-0 text-occupify-ink-subtle" />
           <span className="truncate">{job.locations || 'Việt Nam'}</span>
-        </span>
-        <span className="font-semibold text-occupify-success tabular-nums truncate">
-          {job.salary_raw || 'Thương lượng'}
         </span>
       </div>
 

@@ -24,6 +24,8 @@ export interface EChartsMarketGraphProps {
   viewMode: Exclude<GraphViewMode, 'table'>
   selectedNodeId: string | null
   highlightedNodeIds: Set<string>
+  inactiveCompanyIds?: Set<string>
+  activeJobCountByCompany?: Map<string, number>
   isCvFocusMode?: boolean
   hopDepths: Map<string, number> | null
   selectedSkillIds: Set<string>
@@ -203,6 +205,8 @@ export function EChartsMarketGraph({
   viewMode,
   selectedNodeId,
   highlightedNodeIds,
+  inactiveCompanyIds,
+  activeJobCountByCompany,
   isCvFocusMode = false,
   hopDepths,
   selectedSkillIds,
@@ -330,11 +334,13 @@ export function EChartsMarketGraph({
       const baseSize = computeSymbolSize(node)
       const domainMeta = DOMAIN_META[classifyNodeDomain(node)]
       const [px, py] = getNode2DPos(node, indexed)
+      const isInactiveCompany = node.type === 'company' && Boolean(inactiveCompanyIds?.has(node.id))
 
       let symbol = 'circle'
       let color = '#0A66C2'
       let borderColor = '#FFFFFF'
       let borderWidth = 1.6
+      let borderType: 'solid' | 'dashed' = 'solid'
 
       if (node.type === 'role') {
         symbol = 'diamond'
@@ -359,8 +365,14 @@ export function EChartsMarketGraph({
       }
 
       if (isHighlighted && !isSelected) {
-        borderColor = '#0A66C2'
-        borderWidth = 3
+        if (isInactiveCompany) {
+          borderColor = '#64748B'
+          borderWidth = 2.2
+          borderType = 'dashed'
+        } else {
+          borderColor = '#0A66C2'
+          borderWidth = 3
+        }
       }
       if (isSelected) {
         borderColor = '#0F172A'
@@ -373,7 +385,13 @@ export function EChartsMarketGraph({
         borderWidth = 1.8
       }
 
-      let opacity = isCvFocusMode ? 0.98 : node.type === 'company' ? 0.86 : 0.94
+      let opacity = isCvFocusMode
+        ? isInactiveCompany && !isSelected
+          ? 0.78
+          : 0.98
+        : node.type === 'company'
+          ? 0.86
+          : 0.94
       if (hasActiveExpansion) {
         if (hop === 0) opacity = 1.0
         else if (hop === 1) opacity = 0.96
@@ -381,7 +399,12 @@ export function EChartsMarketGraph({
         else if (hop === 3) opacity = 0.65
         else opacity = 0.12
       } else if (hasSearchHighlight) {
-        opacity = isHighlighted || node.type === 'role' ? 0.98 : 0.25
+        opacity =
+          isInactiveCompany && !isSelected
+            ? 0.78
+            : isHighlighted || node.type === 'role'
+              ? 0.98
+              : 0.25
       }
 
       const showLabel =
@@ -412,12 +435,15 @@ export function EChartsMarketGraph({
           color,
           borderColor,
           borderWidth,
+          borderType,
           opacity,
-          shadowBlur: isSelected || isHighlighted ? 14 : 0,
+          shadowBlur: isSelected ? 14 : isHighlighted ? (isInactiveCompany ? 6 : 14) : 0,
           shadowColor: isSelected
             ? 'rgba(15, 23, 42, 0.35)'
             : isHighlighted
-              ? 'rgba(10, 102, 194, 0.55)'
+              ? isInactiveCompany
+                ? 'rgba(100, 116, 139, 0.28)'
+                : 'rgba(10, 102, 194, 0.55)'
               : 'transparent',
         },
         label: {
@@ -431,15 +457,17 @@ export function EChartsMarketGraph({
                 ? 11.5
                 : 10.5,
           fontWeight:
-            node.type === 'role' || isSelected || isHighlighted
+            node.type === 'role' || isSelected || (isHighlighted && !isInactiveCompany)
               ? 700
-              : node.type === 'skill'
+              : node.type === 'skill' || isInactiveCompany
                 ? 600
                 : 500,
           fontFamily: 'Plus Jakarta Sans, Inter, sans-serif',
           color:
             isHighlighted && !isSelected
-              ? '#0A66C2'
+              ? isInactiveCompany
+                ? '#475569'
+                : '#0A66C2'
               : !inNeighborhood || opacity < 0.4
                 ? 'rgba(15,23,42,0.22)'
                 : node.type === 'company'
@@ -601,12 +629,19 @@ export function EChartsMarketGraph({
                 ? '<span style="color:#915907;font-weight:600">OOV 2026</span>'
                 : '<span style="color:#0A66C2;font-weight:600">Kỹ năng IT</span>'
             return `<div style="font-weight:700">${n.name}</div>
-              <div style="margin-top:2px;font-size:12px">${badge} · <strong>${n.job_count}</strong> tin · Entropy ${n.role_entropy.toFixed(2)}</div>${domainLine}`
+              <div style="margin-top:2px;font-size:12px">${badge} · <strong>${n.job_count}</strong> tin</div>${domainLine}`
           }
           const cMeta = COMPANY_CLUSTER_META[n.cluster]
+          const isInactive = Boolean(inactiveCompanyIds?.has(n.id))
+          const activeCount = activeJobCountByCompany?.get(n.id) ?? 0
+          const cvStatusLine = isInactive
+            ? '<div style="margin-top:3px;font-size:11.5px;color:#64748B;font-weight:600">Phù hợp CV · Hiện chưa có tin đang mở (bấm xem việc tương đồng)</div>'
+            : activeCount > 0
+              ? `<div style="margin-top:3px;font-size:11.5px;color:#15803D;font-weight:600">Đang có ${activeCount} tin tuyển khớp CV</div>`
+              : ''
           return `<div style="font-weight:700">${n.name}</div>
             <div style="margin-top:2px;font-size:12px;color:${cMeta?.color ?? '#0A66C2'};font-weight:600">${cMeta?.shortName ?? `Cụm ${n.cluster}`}</div>
-            <div style="font-size:12px;color:#475569">${n.job_count} tin IT</div>${domainLine}`
+            <div style="font-size:12px;color:#475569">${n.job_count} tin IT</div>${domainLine}${cvStatusLine}`
         }
         if (p.dataType === 'edge' && p.data?.rawEdge) {
           const e = p.data.rawEdge
@@ -782,6 +817,8 @@ export function EChartsMarketGraph({
     selectedSkillIds,
     colorByDomain,
     highlightedNodeIds,
+    inactiveCompanyIds,
+    activeJobCountByCompany,
     isCvFocusMode,
     show2DEdges,
     indexed,
@@ -889,6 +926,15 @@ export function EChartsMarketGraph({
             />
             Doanh nghiệp
           </span>
+          {inactiveCompanyIds && inactiveCompanyIds.size > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-xs border border-dashed border-slate-500 bg-slate-300/70"
+                aria-hidden="true"
+              />
+              Chưa có tin mới
+            </span>
+          )}
           {viewMode === 'force' && (
             <span className="inline-flex items-center gap-1.5 border-l border-occupify-border pl-2.5 text-occupify-ink-subtle">
               <span

@@ -25,9 +25,14 @@ export interface MarketGraphPaneProps {
   selectedNodeId: string | null
   onSelectNode: (nodeId: string | null) => void
   highlightedNodeIds: Set<string>
+  filterState?: GraphFilterState
+  onChangeFilterState?: (next: GraphFilterState) => void
   cvFocusNodeIds?: Set<string> | null
   cvMatchedSkillCount?: number
   cvMatchedCompanyCount?: number
+  cvActiveCompanyCount?: number
+  cvInactiveCompanyIds?: Set<string>
+  cvActiveJobCountByCompany?: Map<string, number>
   isCvFocusActive?: boolean
   onToggleCvFocus?: () => void
 }
@@ -40,19 +45,30 @@ export function MarketGraphPane({
   selectedNodeId,
   onSelectNode,
   highlightedNodeIds,
+  filterState: controlledFilterState,
+  onChangeFilterState,
   cvFocusNodeIds = null,
   cvMatchedSkillCount = 0,
   cvMatchedCompanyCount = 0,
+  cvActiveCompanyCount = 0,
+  cvInactiveCompanyIds,
+  cvActiveJobCountByCompany,
   isCvFocusActive = false,
   onToggleCvFocus,
 }: MarketGraphPaneProps) {
   const [searchText, setSearchText] = useState('')
   const [dropdownOpen, setDropdownOpen] = useState(false)
-  const [filterState, setFilterState] = useState<GraphFilterState>(DEFAULT_GRAPH_FILTER_STATE)
+  const [localFilterState, setLocalFilterState] = useState<GraphFilterState>(
+    DEFAULT_GRAPH_FILTER_STATE,
+  )
   const [sidebarOpen, setSidebarOpen] = useState(true)
+
+  const filterState = controlledFilterState ?? localFilterState
+  const setFilterState = onChangeFilterState ?? setLocalFilterState
 
   const hasCvMatches = Boolean(cvFocusNodeIds && cvFocusNodeIds.size > 0)
   const effectiveCvFocusIds = isCvFocusActive && hasCvMatches ? cvFocusNodeIds : null
+  const cvInactiveCompanyCount = cvInactiveCompanyIds?.size ?? 0
 
   const filtered = useMemo(() => {
     if (!graphData) {
@@ -237,7 +253,10 @@ export function MarketGraphPane({
                 <SparkleIcon size={12} weight="fill" aria-hidden="true" />
                 <span>
                   {isCvFocusActive ? 'Khớp CV: ' : 'Hồ sơ CV: '}
-                  {cvMatchedSkillCount} kỹ năng · {cvMatchedCompanyCount} công ty
+                  {cvMatchedSkillCount} kỹ năng ·{' '}
+                  {cvInactiveCompanyCount > 0
+                    ? `${cvActiveCompanyCount} đang tuyển · ${cvInactiveCompanyCount} chưa có tin mới`
+                    : `${cvMatchedCompanyCount} công ty`}
                 </span>
                 {onToggleCvFocus && (
                   <button
@@ -289,6 +308,8 @@ export function MarketGraphPane({
             viewMode="pca"
             selectedNodeId={selectedNodeId}
             highlightedNodeIds={highlightedNodeIds}
+            inactiveCompanyIds={cvInactiveCompanyIds}
+            activeJobCountByCompany={cvActiveJobCountByCompany}
             isCvFocusMode={Boolean(effectiveCvFocusIds)}
             hopDepths={filtered.hopDepths}
             selectedSkillIds={selectedSkillIdSet}
