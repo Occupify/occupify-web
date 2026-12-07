@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
+  BuildingsIcon,
   ChartScatterIcon,
   MagnifyingGlassIcon,
   SparkleIcon,
@@ -24,6 +25,11 @@ export interface MarketGraphPaneProps {
   selectedNodeId: string | null
   onSelectNode: (nodeId: string | null) => void
   highlightedNodeIds: Set<string>
+  cvFocusNodeIds?: Set<string> | null
+  cvMatchedSkillCount?: number
+  cvMatchedCompanyCount?: number
+  isCvFocusActive?: boolean
+  onToggleCvFocus?: () => void
 }
 
 export function MarketGraphPane({
@@ -34,11 +40,19 @@ export function MarketGraphPane({
   selectedNodeId,
   onSelectNode,
   highlightedNodeIds,
+  cvFocusNodeIds = null,
+  cvMatchedSkillCount = 0,
+  cvMatchedCompanyCount = 0,
+  isCvFocusActive = false,
+  onToggleCvFocus,
 }: MarketGraphPaneProps) {
   const [searchText, setSearchText] = useState('')
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [filterState, setFilterState] = useState<GraphFilterState>(DEFAULT_GRAPH_FILTER_STATE)
   const [sidebarOpen, setSidebarOpen] = useState(true)
+
+  const hasCvMatches = Boolean(cvFocusNodeIds && cvFocusNodeIds.size > 0)
+  const effectiveCvFocusIds = isCvFocusActive && hasCvMatches ? cvFocusNodeIds : null
 
   const filtered = useMemo(() => {
     if (!graphData) {
@@ -49,8 +63,14 @@ export function MarketGraphPane({
         domainCounts: { software: 0, devops_cloud: 0, ai: 0, management: 0 },
       }
     }
-    return applyGraphFilters(graphData.nodes, graphData.edges, filterState, selectedNodeId)
-  }, [graphData, filterState, selectedNodeId])
+    return applyGraphFilters(
+      graphData.nodes,
+      graphData.edges,
+      filterState,
+      selectedNodeId,
+      effectiveCvFocusIds,
+    )
+  }, [graphData, filterState, selectedNodeId, effectiveCvFocusIds])
 
   const selectedSkillIdSet = useMemo(() => new Set(filterState.skills), [filterState.skills])
 
@@ -209,13 +229,54 @@ export function MarketGraphPane({
           </div>
         </div>
 
-        {/* Subtle Highlight Pill when Left Search/CV matches skills on Graph */}
-        {highlightedNodeIds.size > 0 && !selectedNode && (
-          <div className="pointer-events-none absolute left-3 top-14 z-20">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-occupify-primary/25 bg-occupify-primary-soft/95 px-3 py-1 text-xs font-semibold text-occupify-primary shadow-xs backdrop-blur-xs tabular-nums">
-              <SparkleIcon size={12} weight="fill" aria-hidden="true" />
-              Đang tô sáng {highlightedNodeIds.size} kỹ năng khớp hồ sơ
-            </span>
+        {/* Floating Context Status Pill: CV Focus Mode / Selected Company / Search Highlight */}
+        {(hasCvMatches || selectedNode || highlightedNodeIds.size > 0) && (
+          <div className="pointer-events-none absolute left-3 top-14 z-20 flex flex-wrap items-center gap-2">
+            {hasCvMatches && (
+              <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-occupify-primary/25 bg-occupify-primary-soft/95 px-3 py-1 text-xs font-semibold text-occupify-primary shadow-xs backdrop-blur-xs tabular-nums">
+                <SparkleIcon size={12} weight="fill" aria-hidden="true" />
+                <span>
+                  {isCvFocusActive ? 'Khớp CV: ' : 'Hồ sơ CV: '}
+                  {cvMatchedSkillCount} kỹ năng · {cvMatchedCompanyCount} công ty
+                </span>
+                {onToggleCvFocus && (
+                  <button
+                    type="button"
+                    onClick={onToggleCvFocus}
+                    className="ml-0.5 rounded-full border border-occupify-primary/30 bg-occupify-elevated px-2 py-0.5 text-[11px] font-semibold text-occupify-primary hover:bg-occupify-primary hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isCvFocusActive ? 'Hiện toàn bộ' : 'Chỉ hiện khớp CV'}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {!hasCvMatches && highlightedNodeIds.size > 0 && !selectedNode && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-occupify-primary/25 bg-occupify-primary-soft/95 px-3 py-1 text-xs font-semibold text-occupify-primary shadow-xs backdrop-blur-xs tabular-nums">
+                <SparkleIcon size={12} weight="fill" aria-hidden="true" />
+                Đang tô sáng {highlightedNodeIds.size} kỹ năng khớp hồ sơ
+              </span>
+            )}
+
+            {selectedNode && selectedNode.type === 'company' && (
+              <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-occupify-border-strong bg-occupify-elevated/95 px-3 py-1 text-xs font-semibold text-occupify-ink shadow-xs backdrop-blur-xs">
+                <BuildingsIcon
+                  size={13}
+                  weight="fill"
+                  className="text-occupify-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="max-w-52 truncate">{selectedNode.name}</span>
+                <button
+                  type="button"
+                  onClick={() => onSelectNode(null)}
+                  aria-label="Bỏ chọn công ty"
+                  className="rounded-full p-0.5 text-occupify-ink-subtle hover:bg-occupify-surface-subtle hover:text-occupify-ink cursor-pointer"
+                >
+                  <XIcon size={12} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -228,6 +289,7 @@ export function MarketGraphPane({
             viewMode="pca"
             selectedNodeId={selectedNodeId}
             highlightedNodeIds={highlightedNodeIds}
+            isCvFocusMode={Boolean(effectiveCvFocusIds)}
             hopDepths={filtered.hopDepths}
             selectedSkillIds={selectedSkillIdSet}
             colorByDomain={filterState.domain !== null}

@@ -24,6 +24,7 @@ export interface EChartsMarketGraphProps {
   viewMode: Exclude<GraphViewMode, 'table'>
   selectedNodeId: string | null
   highlightedNodeIds: Set<string>
+  isCvFocusMode?: boolean
   hopDepths: Map<string, number> | null
   selectedSkillIds: Set<string>
   colorByDomain: boolean
@@ -202,6 +203,7 @@ export function EChartsMarketGraph({
   viewMode,
   selectedNodeId,
   highlightedNodeIds,
+  isCvFocusMode = false,
   hopDepths,
   selectedSkillIds,
   colorByDomain,
@@ -315,7 +317,9 @@ export function EChartsMarketGraph({
 
   const option = useMemo<echarts.EChartsOption>(() => {
     const forceInitScale = 520
-    const hasSearchHighlight = highlightedNodeIds.size > 0 && !hasActiveExpansion
+    // In CV Focus Mode, all unrelated nodes are already hidden, so we keep edges hidden
+    // by default (revealed on hover/click) instead of drawing a web of search-highlight lines.
+    const hasSearchHighlight = !isCvFocusMode && highlightedNodeIds.size > 0 && !hasActiveExpansion
     const effectiveColorByDomain = viewMode === 'pca' || colorByDomain
 
     const echartsNodes = renderNodes.map((node) => {
@@ -369,7 +373,7 @@ export function EChartsMarketGraph({
         borderWidth = 1.8
       }
 
-      let opacity = node.type === 'company' ? 0.86 : 0.94
+      let opacity = isCvFocusMode ? 0.98 : node.type === 'company' ? 0.86 : 0.94
       if (hasActiveExpansion) {
         if (hop === 0) opacity = 1.0
         else if (hop === 1) opacity = 0.96
@@ -383,6 +387,7 @@ export function EChartsMarketGraph({
       const showLabel =
         isSelected ||
         isHighlighted ||
+        isCvFocusMode ||
         node.type === 'role' ||
         (hasActiveExpansion && hop === 1) ||
         (hasActiveExpansion && hop === 2 && renderNodes.length <= 65) ||
@@ -777,6 +782,7 @@ export function EChartsMarketGraph({
     selectedSkillIds,
     colorByDomain,
     highlightedNodeIds,
+    isCvFocusMode,
     show2DEdges,
     indexed,
   ])
