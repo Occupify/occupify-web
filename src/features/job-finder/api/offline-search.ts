@@ -74,9 +74,29 @@ function inferLevel(title: string, rawLevel?: string | null): string {
   if (/senior/.test(combined)) return 'Senior'
   if (/middle/.test(combined)) return 'Middle'
   if (/junior/.test(combined)) return 'Junior'
-  if (/fresher/.test(combined)) return 'Fresher'
-  if (/intern|thực tập/.test(combined)) return 'Intern'
+  if (/fresher|mới tốt nghiệp|fresh graduate/.test(combined)) return 'Fresher'
+  if (/intern|thực tập|entry|sinh viên/.test(combined)) return 'Entry'
   return 'Middle'
+}
+
+function matchesOfflineLevel(
+  jobLevel: string,
+  title: string,
+  targetLevel?: string | null,
+): boolean {
+  const target = (targetLevel ?? '').trim().toLowerCase()
+  if (!target) return true
+  const lvl = jobLevel.trim().toLowerCase()
+  const ttl = title.toLowerCase()
+  if (target === 'entry' || target === 'intern') {
+    return lvl === 'entry' || lvl === 'intern' || /(entry|intern|thực tập)/.test(ttl)
+  }
+  if (target === 'senior') {
+    return (
+      lvl === 'senior' || lvl === 'lead' || /(senior|lead|principal|architect|expert)/.test(ttl)
+    )
+  }
+  return lvl.includes(target) || ttl.includes(target)
 }
 
 function inferExperience(title: string, exp?: string | null, desc?: string | null): string {
@@ -255,10 +275,7 @@ export async function offlineSearchJobs(req: JobSearchRequest): Promise<JobSearc
       ).toFixed(4),
     )
 
-    const levelMatches =
-      !req.level ||
-      job.job_level.toLowerCase().includes(req.level.toLowerCase()) ||
-      job.title.toLowerCase().includes(req.level.toLowerCase())
+    const levelMatches = matchesOfflineLevel(job.job_level, job.title, req.level)
 
     const locationMatches =
       targetLocations.length === 0 ||
@@ -275,18 +292,12 @@ export async function offlineSearchJobs(req: JobSearchRequest): Promise<JobSearc
     }
   })
 
-  let filtered = scored.filter((item) => item.levelMatches && item.locationMatches)
-  if (req.role) {
-    const roleFiltered = filtered.filter(
-      (item) => item.job.role_category === req.role?.toLowerCase(),
-    )
-    if (roleFiltered.length > 0) {
-      filtered = roleFiltered
-    }
-  }
-  if (filtered.length === 0) {
-    filtered = scored
-  }
+  const targetRole = (req.role ?? '').trim().toLowerCase()
+  const filtered = scored.filter((item) => {
+    if (!item.levelMatches || !item.locationMatches) return false
+    if (targetRole && item.job.role_category !== targetRole) return false
+    return true
+  })
 
   filtered.sort((a, b) => b.semanticScore - a.semanticScore)
   const topK = req.top_k ?? 10
