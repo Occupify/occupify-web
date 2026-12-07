@@ -19,31 +19,36 @@
       "id": "role:ai",
       "name": "ai",
       "type": "role",
-      "job_count": 480
+      "job_count": 480,
+      "domain": "ai"
     },
     {
       "id": "role:data",
       "name": "data",
       "type": "role",
-      "job_count": 598
+      "job_count": 598,
+      "domain": "ai"
     },
     {
       "id": "role:devops_cloud",
       "name": "devops_cloud",
       "type": "role",
-      "job_count": 573
+      "job_count": 573,
+      "domain": "devops_cloud"
     },
     {
       "id": "role:project",
       "name": "project",
       "type": "role",
-      "job_count": 283
+      "job_count": 283,
+      "domain": "management"
     },
     {
       "id": "role:software",
       "name": "software",
       "type": "role",
-      "job_count": 773
+      "job_count": 773,
+      "domain": "software"
     },
     {
       "id": "skill:python",
@@ -52,6 +57,7 @@
       "job_count": 355,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "software": 59,
         "ai": 139,
@@ -61,8 +67,8 @@
       },
       "role_entropy": 1.951,
       "cluster": 5,
-      "x": 0.5393,
-      "y": -0.2846
+      "x": 0.1097,
+      "y": -0.2213
     },
     {
       "id": "skill:sql",
@@ -71,14 +77,15 @@
       "job_count": 324,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 267,
         "ai": 57
       },
       "role_entropy": 0.671,
       "cluster": 5,
-      "x": -0.6045,
-      "y": -0.3155
+      "x": 0.3569,
+      "y": 0.0603
     },
     {
       "id": "skill:artificial intelligence",
@@ -87,13 +94,14 @@
       "job_count": 265,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 265
       },
       "role_entropy": -0.0,
       "cluster": 5,
-      "x": 0.0559,
-      "y": 0.1248
+      "x": 0.0947,
+      "y": 0.0094
     },
     {
       "id": "skill:java",
@@ -102,6 +110,7 @@
       "job_count": 233,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 121,
         "devops_cloud": 26,
@@ -111,8 +120,8 @@
       },
       "role_entropy": 1.792,
       "cluster": 1,
-      "x": 0.3006,
-      "y": 0.3776
+      "x": -0.1833,
+      "y": 0.1359
     },
     {
       "id": "skill:business analysis",
@@ -121,6 +130,7 @@
       "job_count": 205,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 121,
         "data": 55,
@@ -130,8 +140,8 @@
       },
       "role_entropy": 1.439,
       "cluster": 0,
-      "x": -0.5341,
-      "y": -0.0207
+      "x": 0.3031,
+      "y": 0.3099
     },
     {
       "id": "skill:software testing",
@@ -140,6 +150,7 @@
       "job_count": 167,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 22,
         "software": 85,
@@ -149,8 +160,8 @@
       },
       "role_entropy": 1.955,
       "cluster": 5,
-      "x": 0.0059,
-      "y": -0.4574
+      "x": 0.1026,
+      "y": 0.2151
     },
     {
       "id": "skill:agile",
@@ -159,6 +170,7 @@
       "job_count": 143,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "data": 33,
         "project": 86,
@@ -167,8 +179,8 @@
       },
       "role_entropy": 1.508,
       "cluster": 0,
-      "x": -0.6477,
-      "y": -0.052
+      "x": 0.3932,
+      "y": 0.3394
     },
     {
       "id": "skill:data analysis",
@@ -177,14 +189,15 @@
       "job_count": 141,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "ai": 25,
         "data": 116
       },
       "role_entropy": 0.674,
       "cluster": 5,
-      "x": -0.4251,
-      "y": 0.3352
+      "x": 0.4328,
+      "y": -0.0688
     },
     {
       "id": "skill:cybersecurity",
@@ -193,6 +206,7 @@
       "job_count": 140,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 102,
         "data": 23,
@@ -201,8 +215,8 @@
       },
       "role_entropy": 1.144,
       "cluster": 1,
-      "x": 0.3073,
-      "y": -0.3279
+      "x": -0.4865,
+      "y": -0.1954
     },
     {
       "id": "skill:aws",
@@ -211,6 +225,7 @@
       "job_count": 139,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 24,
         "devops_cloud": 96,
@@ -218,8 +233,8 @@
       },
       "role_entropy": 1.199,
       "cluster": 2,
-      "x": 0.5853,
-      "y": -0.0466
+      "x": -0.2563,
+      "y": -0.4252
     },
     {
       "id": "skill:system administration",
@@ -228,6 +243,7 @@
       "job_count": 138,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 22,
         "devops_cloud": 101,
@@ -237,8 +253,8 @@
       },
       "role_entropy": 1.238,
       "cluster": 1,
-      "x": 0.2545,
-      "y": -0.3406
+      "x": -0.4996,
+      "y": -0.2509
     },
     {
       "id": "skill:project management",
@@ -247,6 +263,7 @@
       "job_count": 137,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 78,
         "ai": 19,
@@ -256,8 +273,8 @@
       },
       "role_entropy": 1.8,
       "cluster": 0,
-      "x": -0.5533,
-      "y": -0.0764
+      "x": 0.2896,
+      "y": 0.3898
     },
     {
       "id": "skill:rest api",
@@ -266,6 +283,7 @@
       "job_count": 130,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "software",
       "role_distribution": {
         "ai": 24,
         "data": 39,
@@ -275,8 +293,8 @@
       },
       "role_entropy": 2.184,
       "cluster": 1,
-      "x": -0.3893,
-      "y": -0.3503
+      "x": -0.0833,
+      "y": 0.273
     },
     {
       "id": "skill:devops",
@@ -285,6 +303,7 @@
       "job_count": 130,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 99,
         "ai": 19,
@@ -292,8 +311,8 @@
       },
       "role_entropy": 1.022,
       "cluster": 2,
-      "x": 0.5696,
-      "y": -0.0126
+      "x": -0.2439,
+      "y": -0.4889
     },
     {
       "id": "skill:ci/cd",
@@ -302,6 +321,7 @@
       "job_count": 120,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 91,
         "ai": 21,
@@ -309,8 +329,8 @@
       },
       "role_entropy": 1.003,
       "cluster": 2,
-      "x": 0.6332,
-      "y": 0.0336
+      "x": -0.1778,
+      "y": -0.5294
     },
     {
       "id": "skill:cloud computing",
@@ -319,6 +339,7 @@
       "job_count": 114,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 80,
         "ai": 16,
@@ -326,8 +347,8 @@
       },
       "role_entropy": 1.177,
       "cluster": 2,
-      "x": 0.5364,
-      "y": -0.0817
+      "x": -0.3151,
+      "y": -0.4578
     },
     {
       "id": "skill:react",
@@ -336,6 +357,7 @@
       "job_count": 111,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 20,
         "software": 59,
@@ -345,8 +367,8 @@
       },
       "role_entropy": 1.784,
       "cluster": 4,
-      "x": -0.3202,
-      "y": -0.5167
+      "x": -0.2074,
+      "y": 0.5338
     },
     {
       "id": "skill:.net",
@@ -355,6 +377,7 @@
       "job_count": 106,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "software",
       "role_distribution": {
         "data": 46,
         "software": 32,
@@ -363,8 +386,8 @@
       },
       "role_entropy": 1.815,
       "cluster": 1,
-      "x": 0.1464,
-      "y": 0.4571
+      "x": -0.4327,
+      "y": 0.1629
     },
     {
       "id": "skill:linux",
@@ -373,6 +396,7 @@
       "job_count": 103,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 76,
         "data": 15,
@@ -380,8 +404,8 @@
       },
       "role_entropy": 1.09,
       "cluster": 1,
-      "x": 0.358,
-      "y": -0.3045
+      "x": -0.4255,
+      "y": -0.1627
     },
     {
       "id": "skill:spring boot",
@@ -390,6 +414,7 @@
       "job_count": 103,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "devops_cloud": 16,
         "data": 33,
@@ -399,8 +424,8 @@
       },
       "role_entropy": 1.812,
       "cluster": 1,
-      "x": 0.3169,
-      "y": 0.374
+      "x": -0.1843,
+      "y": 0.1514
     },
     {
       "id": "skill:product management",
@@ -409,6 +434,7 @@
       "job_count": 100,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 57,
         "data": 15,
@@ -418,8 +444,8 @@
       },
       "role_entropy": 1.652,
       "cluster": 0,
-      "x": -0.6253,
-      "y": 0.0259
+      "x": 0.3588,
+      "y": 0.4451
     },
     {
       "id": "skill:javascript",
@@ -428,6 +454,7 @@
       "job_count": 91,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "ai": 20,
         "software": 54,
@@ -437,8 +464,8 @@
       },
       "role_entropy": 1.613,
       "cluster": 4,
-      "x": -0.3979,
-      "y": -0.4598
+      "x": -0.139,
+      "y": 0.4609
     },
     {
       "id": "skill:c#",
@@ -447,6 +474,7 @@
       "job_count": 90,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "software",
       "role_distribution": {
         "data": 36,
         "project": 3,
@@ -456,8 +484,8 @@
       },
       "role_entropy": 1.958,
       "cluster": 1,
-      "x": 0.1475,
-      "y": 0.4545
+      "x": -0.4234,
+      "y": 0.1495
     },
     {
       "id": "skill:software architecture",
@@ -466,6 +494,7 @@
       "job_count": 86,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "software",
       "role_distribution": {
         "ai": 30,
         "software": 13,
@@ -475,8 +504,8 @@
       },
       "role_entropy": 1.888,
       "cluster": 1,
-      "x": 0.0675,
-      "y": 0.0496
+      "x": -0.0355,
+      "y": 0.0946
     },
     {
       "id": "skill:typescript",
@@ -485,6 +514,7 @@
       "job_count": 84,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 34,
         "data": 11,
@@ -494,8 +524,8 @@
       },
       "role_entropy": 1.948,
       "cluster": 4,
-      "x": -0.3093,
-      "y": -0.5485
+      "x": -0.213,
+      "y": 0.5899
     },
     {
       "id": "skill:oracle",
@@ -504,6 +534,7 @@
       "job_count": 84,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 22,
         "data": 50,
@@ -512,8 +543,8 @@
       },
       "role_entropy": 1.496,
       "cluster": 5,
-      "x": -0.6261,
-      "y": -0.3035
+      "x": -0.3549,
+      "y": 0.2678
     },
     {
       "id": "skill:it support",
@@ -522,6 +553,7 @@
       "job_count": 82,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 10,
         "software": 26,
@@ -531,8 +563,8 @@
       },
       "role_entropy": 1.592,
       "cluster": 1,
-      "x": 0.1792,
-      "y": -0.3003
+      "x": -0.5132,
+      "y": -0.3183
     },
     {
       "id": "skill:docker",
@@ -541,6 +573,7 @@
       "job_count": 80,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 1,
         "ai": 22,
@@ -549,8 +582,8 @@
       },
       "role_entropy": 1.417,
       "cluster": 2,
-      "x": 0.5734,
-      "y": 0.085
+      "x": -0.1521,
+      "y": -0.4085
     },
     {
       "id": "skill:microservices",
@@ -559,6 +592,7 @@
       "job_count": 79,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "ai": 21,
         "devops_cloud": 26,
@@ -568,8 +602,8 @@
       },
       "role_entropy": 2.069,
       "cluster": 2,
-      "x": 0.44,
-      "y": 0.1427
+      "x": -0.1806,
+      "y": -0.2107
     },
     {
       "id": "skill:machine learning",
@@ -578,13 +612,14 @@
       "job_count": 78,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 78
       },
       "role_entropy": -0.0,
       "cluster": 5,
-      "x": -0.0748,
-      "y": 0.3969
+      "x": 0.23,
+      "y": -0.1808
     },
     {
       "id": "skill:test automation",
@@ -593,6 +628,7 @@
       "job_count": 78,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 32,
         "ai": 13,
@@ -602,8 +638,8 @@
       },
       "role_entropy": 2.11,
       "cluster": 5,
-      "x": 0.0107,
-      "y": -0.4494
+      "x": 0.071,
+      "y": 0.1975
     },
     {
       "id": "skill:node.js",
@@ -612,6 +648,7 @@
       "job_count": 75,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 35,
         "data": 8,
@@ -621,8 +658,8 @@
       },
       "role_entropy": 1.878,
       "cluster": 4,
-      "x": -0.3453,
-      "y": -0.56
+      "x": -0.1737,
+      "y": 0.5811
     },
     {
       "id": "skill:c++",
@@ -631,6 +668,7 @@
       "job_count": 73,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "ai": 21,
         "software": 30,
@@ -639,8 +677,8 @@
       },
       "role_entropy": 1.739,
       "cluster": 1,
-      "x": 0.4762,
-      "y": -0.4292
+      "x": -0.3043,
+      "y": -0.0238
     },
     {
       "id": "skill:postgresql",
@@ -649,6 +687,7 @@
       "job_count": 68,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 20,
         "data": 24,
@@ -658,8 +697,8 @@
       },
       "role_entropy": 2.002,
       "cluster": 2,
-      "x": 0.5524,
-      "y": 0.1975
+      "x": -0.0476,
+      "y": -0.3105
     },
     {
       "id": "skill:llm",
@@ -668,13 +707,14 @@
       "job_count": 68,
       "source": "bge_m3_inductive",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 68
       },
       "role_entropy": -0.0,
       "cluster": 1,
-      "x": 0.1034,
-      "y": -0.0383
+      "x": -0.0537,
+      "y": 0.0274
     },
     {
       "id": "skill:networking",
@@ -683,6 +723,7 @@
       "job_count": 68,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 59,
         "ai": 4,
@@ -690,8 +731,8 @@
       },
       "role_entropy": 0.695,
       "cluster": 1,
-      "x": 0.2546,
-      "y": -0.2883
+      "x": -0.4524,
+      "y": -0.292
     },
     {
       "id": "skill:scrum",
@@ -700,6 +741,7 @@
       "job_count": 63,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 43,
         "ai": 7,
@@ -708,8 +750,8 @@
       },
       "role_entropy": 1.382,
       "cluster": 0,
-      "x": -0.65,
-      "y": -0.0277
+      "x": 0.4116,
+      "y": 0.3829
     },
     {
       "id": "skill:kubernetes",
@@ -718,6 +760,7 @@
       "job_count": 61,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "ai": 4,
         "devops_cloud": 51,
@@ -725,8 +768,8 @@
       },
       "role_entropy": 0.803,
       "cluster": 2,
-      "x": 0.5873,
-      "y": 0.0175
+      "x": -0.2029,
+      "y": -0.4597
     },
     {
       "id": "skill:golang",
@@ -735,6 +778,7 @@
       "job_count": 59,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "software": 22,
         "ai": 14,
@@ -743,8 +787,8 @@
       },
       "role_entropy": 1.916,
       "cluster": 2,
-      "x": 0.4489,
-      "y": 0.1986
+      "x": -0.1,
+      "y": -0.1709
     },
     {
       "id": "skill:power bi",
@@ -753,6 +797,7 @@
       "job_count": 57,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 46,
         "ai": 9,
@@ -760,8 +805,8 @@
       },
       "role_entropy": 0.84,
       "cluster": 5,
-      "x": -0.3832,
-      "y": 0.3361
+      "x": 0.3732,
+      "y": -0.0451
     },
     {
       "id": "skill:team management",
@@ -770,6 +815,7 @@
       "job_count": 57,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "management",
       "role_distribution": {
         "software": 8,
         "ai": 7,
@@ -779,8 +825,8 @@
       },
       "role_entropy": 2.206,
       "cluster": 0,
-      "x": -0.4833,
-      "y": -0.1094
+      "x": 0.3612,
+      "y": 0.2314
     },
     {
       "id": "skill:embedded systems",
@@ -789,6 +835,7 @@
       "job_count": 55,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 35,
         "devops_cloud": 17,
@@ -797,8 +844,8 @@
       },
       "role_entropy": 1.218,
       "cluster": 1,
-      "x": 0.4473,
-      "y": -0.4428
+      "x": -0.3015,
+      "y": -0.0287
     },
     {
       "id": "skill:mysql",
@@ -807,6 +854,7 @@
       "job_count": 54,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 22,
         "software": 25,
@@ -816,8 +864,8 @@
       },
       "role_entropy": 1.603,
       "cluster": 1,
-      "x": -0.5106,
-      "y": -0.3724
+      "x": -0.175,
+      "y": 0.3235
     },
     {
       "id": "skill:jira",
@@ -826,6 +874,7 @@
       "job_count": 53,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "ai": 5,
         "project": 25,
@@ -835,8 +884,8 @@
       },
       "role_entropy": 1.904,
       "cluster": 0,
-      "x": -0.6242,
-      "y": -0.0333
+      "x": 0.3676,
+      "y": 0.3821
     },
     {
       "id": "skill:azure",
@@ -845,6 +894,7 @@
       "job_count": 48,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 30,
         "data": 8,
@@ -852,8 +902,8 @@
       },
       "role_entropy": 1.326,
       "cluster": 2,
-      "x": 0.5716,
-      "y": -0.106
+      "x": -0.3526,
+      "y": -0.4283
     },
     {
       "id": "skill:ui/ux design",
@@ -862,6 +912,7 @@
       "job_count": 47,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "software",
       "role_distribution": {
         "project": 9,
         "software": 10,
@@ -871,8 +922,8 @@
       },
       "role_entropy": 2.3,
       "cluster": 1,
-      "x": -0.1722,
-      "y": -0.2948
+      "x": 0.4483,
+      "y": -0.4053
     },
     {
       "id": "skill:erp",
@@ -881,6 +932,7 @@
       "job_count": 47,
       "source": "jth_direct",
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 17,
         "software": 7,
@@ -890,8 +942,8 @@
       },
       "role_entropy": 2.115,
       "cluster": 1,
-      "x": -0.3466,
-      "y": 0.0218
+      "x": 0.2309,
+      "y": 0.2699
     },
     {
       "id": "skill:data management",
@@ -900,14 +952,15 @@
       "job_count": 46,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 39,
         "ai": 7
       },
       "role_entropy": 0.615,
       "cluster": 5,
-      "x": -0.2647,
-      "y": 0.3268
+      "x": 0.2135,
+      "y": 0.0236
     },
     {
       "id": "skill:sql server",
@@ -916,14 +969,15 @@
       "job_count": 45,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "software",
       "role_distribution": {
         "data": 40,
         "ai": 5
       },
       "role_entropy": 0.503,
       "cluster": 1,
-      "x": -0.6348,
-      "y": -0.2978
+      "x": -0.3922,
+      "y": 0.226
     },
     {
       "id": "skill:data engineering",
@@ -932,14 +986,15 @@
       "job_count": 43,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 31,
         "ai": 12
       },
       "role_entropy": 0.854,
       "cluster": 5,
-      "x": -0.2686,
-      "y": -0.1509
+      "x": 0.3084,
+      "y": -0.1938
     },
     {
       "id": "skill:stakeholder management",
@@ -948,6 +1003,7 @@
       "job_count": 42,
       "source": "bge_m3_inductive",
       "dominant_role": "data",
+      "domain": "management",
       "role_distribution": {
         "devops_cloud": 7,
         "project": 12,
@@ -957,8 +1013,8 @@
       },
       "role_entropy": 2.088,
       "cluster": 0,
-      "x": -0.4752,
-      "y": -0.0799
+      "x": 0.3021,
+      "y": 0.2321
     },
     {
       "id": "skill:html",
@@ -967,6 +1023,7 @@
       "job_count": 39,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 27,
         "data": 7,
@@ -974,8 +1031,8 @@
       },
       "role_entropy": 1.192,
       "cluster": 1,
-      "x": -0.4367,
-      "y": -0.4064
+      "x": -0.0974,
+      "y": 0.3939
     },
     {
       "id": "skill:data science",
@@ -984,14 +1041,15 @@
       "job_count": 38,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 36,
         "data": 2
       },
       "role_entropy": 0.297,
       "cluster": 5,
-      "x": -0.1558,
-      "y": 0.3571
+      "x": 0.2132,
+      "y": -0.1081
     },
     {
       "id": "skill:php",
@@ -1000,6 +1058,7 @@
       "job_count": 38,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 27,
         "devops_cloud": 3,
@@ -1008,8 +1067,8 @@
       },
       "role_entropy": 1.284,
       "cluster": 1,
-      "x": -0.4961,
-      "y": -0.3868
+      "x": 0.1505,
+      "y": -0.3758
     },
     {
       "id": "skill:kafka",
@@ -1018,6 +1077,7 @@
       "job_count": 36,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 15,
         "software": 11,
@@ -1027,8 +1087,8 @@
       },
       "role_entropy": 1.999,
       "cluster": 2,
-      "x": 0.4419,
-      "y": 0.162
+      "x": -0.1445,
+      "y": -0.1849
     },
     {
       "id": "skill:business intelligence",
@@ -1037,14 +1097,15 @@
       "job_count": 35,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 34,
         "ai": 1
       },
       "role_entropy": 0.187,
       "cluster": 5,
-      "x": -0.4261,
-      "y": 0.3462
+      "x": 0.3881,
+      "y": -0.102
     },
     {
       "id": "skill:risk management",
@@ -1053,6 +1114,7 @@
       "job_count": 35,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "software": 5,
         "data": 8,
@@ -1062,8 +1124,8 @@
       },
       "role_entropy": 2.292,
       "cluster": 5,
-      "x": -0.4327,
-      "y": 0.0104
+      "x": 0.2517,
+      "y": 0.1676
     },
     {
       "id": "skill:angular",
@@ -1072,6 +1134,7 @@
       "job_count": 32,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 24,
         "data": 5,
@@ -1080,8 +1143,8 @@
       },
       "role_entropy": 1.136,
       "cluster": 1,
-      "x": -0.33,
-      "y": -0.3687
+      "x": -0.1295,
+      "y": 0.2438
     },
     {
       "id": "skill:android",
@@ -1090,6 +1153,7 @@
       "job_count": 32,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 22,
         "devops_cloud": 9,
@@ -1097,8 +1161,8 @@
       },
       "role_entropy": 1.043,
       "cluster": 3,
-      "x": 0.4662,
-      "y": 0.4931
+      "x": 0.6497,
+      "y": 0.1392
     },
     {
       "id": "skill:leadership",
@@ -1107,6 +1171,7 @@
       "job_count": 31,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 9,
         "project": 3,
@@ -1116,8 +1181,8 @@
       },
       "role_entropy": 2.173,
       "cluster": 5,
-      "x": -0.4444,
-      "y": -0.0316
+      "x": 0.2176,
+      "y": 0.1285
     },
     {
       "id": "skill:cloud security",
@@ -1126,6 +1191,7 @@
       "job_count": 31,
       "source": "bge_m3_inductive",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "ai": 5,
         "devops_cloud": 18,
@@ -1133,8 +1199,8 @@
       },
       "role_entropy": 1.384,
       "cluster": 2,
-      "x": 0.4311,
-      "y": -0.0932
+      "x": -0.3128,
+      "y": -0.3518
     },
     {
       "id": "skill:terraform",
@@ -1143,6 +1209,7 @@
       "job_count": 28,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 23,
         "ai": 2,
@@ -1150,8 +1217,8 @@
       },
       "role_entropy": 0.85,
       "cluster": 2,
-      "x": 0.6064,
-      "y": -0.0162
+      "x": -0.2669,
+      "y": -0.5241
     },
     {
       "id": "skill:data modeling",
@@ -1160,14 +1227,15 @@
       "job_count": 27,
       "source": "bge_m3_inductive",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 23,
         "ai": 4
       },
       "role_entropy": 0.605,
       "cluster": 5,
-      "x": -0.1985,
-      "y": 0.3269
+      "x": 0.2378,
+      "y": -0.0677
     },
     {
       "id": "skill:mongodb",
@@ -1176,6 +1244,7 @@
       "job_count": 27,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "software",
       "role_distribution": {
         "data": 13,
         "ai": 1,
@@ -1184,8 +1253,8 @@
       },
       "role_entropy": 1.49,
       "cluster": 2,
-      "x": 0.5445,
-      "y": 0.1929
+      "x": -0.0744,
+      "y": -0.3109
     },
     {
       "id": "skill:generative ai",
@@ -1194,13 +1263,14 @@
       "job_count": 27,
       "source": "bge_m3_inductive",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 27
       },
       "role_entropy": -0.0,
       "cluster": 5,
-      "x": 0.0191,
-      "y": -0.0084
+      "x": 0.1117,
+      "y": 0.0456
     },
     {
       "id": "skill:computer vision",
@@ -1209,13 +1279,14 @@
       "job_count": 26,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 26
       },
       "role_entropy": -0.0,
       "cluster": 1,
-      "x": 0.1147,
-      "y": 0.0114
+      "x": -0.0559,
+      "y": -0.028
     },
     {
       "id": "skill:data warehousing",
@@ -1224,14 +1295,15 @@
       "job_count": 26,
       "source": "bge_m3_inductive",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "ai": 5,
         "data": 21
       },
       "role_entropy": 0.706,
       "cluster": 5,
-      "x": -0.2324,
-      "y": 0.3307
+      "x": 0.2243,
+      "y": -0.0216
     },
     {
       "id": "skill:git",
@@ -1240,6 +1312,7 @@
       "job_count": 25,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 4,
         "software": 11,
@@ -1248,8 +1321,8 @@
       },
       "role_entropy": 1.861,
       "cluster": 1,
-      "x": 0.289,
-      "y": 0.1788
+      "x": -0.1417,
+      "y": 0.0314
     },
     {
       "id": "skill:big data",
@@ -1258,14 +1331,15 @@
       "job_count": 25,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 20,
         "ai": 5
       },
       "role_entropy": 0.722,
       "cluster": 5,
-      "x": -0.2063,
-      "y": 0.4065
+      "x": 0.3016,
+      "y": -0.121
     },
     {
       "id": "skill:selenium",
@@ -1274,6 +1348,7 @@
       "job_count": 25,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 15,
         "devops_cloud": 5,
@@ -1283,8 +1358,8 @@
       },
       "role_entropy": 1.645,
       "cluster": 5,
-      "x": 0.0164,
-      "y": -0.4656
+      "x": 0.0701,
+      "y": 0.2407
     },
     {
       "id": "skill:figma",
@@ -1293,6 +1368,7 @@
       "job_count": 25,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "management",
       "role_distribution": {
         "data": 4,
         "software": 8,
@@ -1302,8 +1378,8 @@
       },
       "role_entropy": 2.084,
       "cluster": 1,
-      "x": -0.173,
-      "y": -0.2942
+      "x": 0.4496,
+      "y": -0.4053
     },
     {
       "id": "skill:devsecops",
@@ -1312,6 +1388,7 @@
       "job_count": 25,
       "source": "bge_m3_inductive",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 17,
         "data": 3,
@@ -1320,8 +1397,8 @@
       },
       "role_entropy": 1.354,
       "cluster": 2,
-      "x": 0.4841,
-      "y": 0.0451
+      "x": -0.2086,
+      "y": -0.3299
     },
     {
       "id": "skill:fastapi",
@@ -1330,6 +1407,7 @@
       "job_count": 24,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "software",
       "role_distribution": {
         "software": 4,
         "ai": 18,
@@ -1337,8 +1415,8 @@
       },
       "role_entropy": 1.041,
       "cluster": 1,
-      "x": 0.0358,
-      "y": 0.3378
+      "x": 0.0555,
+      "y": -0.1553
     },
     {
       "id": "skill:deep learning",
@@ -1347,13 +1425,14 @@
       "job_count": 24,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 24
       },
       "role_entropy": -0.0,
       "cluster": 5,
-      "x": -0.0351,
-      "y": 0.3485
+      "x": 0.1426,
+      "y": -0.146
     },
     {
       "id": "skill:nlp",
@@ -1362,13 +1441,14 @@
       "job_count": 24,
       "source": "jth_direct",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 24
       },
       "role_entropy": -0.0,
       "cluster": 5,
-      "x": -0.1092,
-      "y": 0.337
+      "x": 0.1438,
+      "y": -0.0682
     },
     {
       "id": "skill:kotlin",
@@ -1377,6 +1457,7 @@
       "job_count": 24,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "ai": 3,
         "software": 12,
@@ -1385,8 +1466,8 @@
       },
       "role_entropy": 1.75,
       "cluster": 3,
-      "x": 0.467,
-      "y": 0.4948
+      "x": 0.65,
+      "y": 0.1389
     },
     {
       "id": "skill:oop",
@@ -1395,6 +1476,7 @@
       "job_count": 23,
       "source": "bge_m3_inductive",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 13,
         "data": 7,
@@ -1403,8 +1485,8 @@
       },
       "role_entropy": 1.491,
       "cluster": 1,
-      "x": 0.0847,
-      "y": -0.0568
+      "x": 0.0063,
+      "y": 0.0386
     },
     {
       "id": "skill:next.js",
@@ -1413,6 +1495,7 @@
       "job_count": 23,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 7,
         "ai": 5,
@@ -1421,8 +1504,8 @@
       },
       "role_entropy": 1.914,
       "cluster": 4,
-      "x": -0.331,
-      "y": -0.5442
+      "x": -0.2401,
+      "y": 0.5595
     },
     {
       "id": "skill:vue.js",
@@ -1431,6 +1514,7 @@
       "job_count": 22,
       "source": "jth_direct",
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 14,
         "ai": 2,
@@ -1439,8 +1523,8 @@
       },
       "role_entropy": 1.491,
       "cluster": 4,
-      "x": -0.3974,
-      "y": -0.4815
+      "x": -0.1068,
+      "y": 0.4961
     },
     {
       "id": "skill:google cloud platform",
@@ -1449,14 +1533,15 @@
       "job_count": 21,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 18,
         "data": 3
       },
       "role_entropy": 0.592,
       "cluster": 2,
-      "x": 0.5502,
-      "y": 0.125
+      "x": -0.1288,
+      "y": -0.3552
     },
     {
       "id": "skill:penetration testing",
@@ -1465,6 +1550,7 @@
       "job_count": 21,
       "source": "bge_m3_inductive",
       "dominant_role": "devops_cloud",
+      "domain": "software",
       "role_distribution": {
         "ai": 2,
         "devops_cloud": 16,
@@ -1472,8 +1558,8 @@
       },
       "role_entropy": 1.023,
       "cluster": 1,
-      "x": 0.0441,
-      "y": -0.144
+      "x": 0.0766,
+      "y": 0.1311
     },
     {
       "id": "skill:etl",
@@ -1482,14 +1568,15 @@
       "job_count": 20,
       "source": "jth_direct",
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 16,
         "ai": 4
       },
       "role_entropy": 0.722,
       "cluster": 5,
-      "x": -0.2624,
-      "y": 0.3843
+      "x": 0.29,
+      "y": -0.0409
     },
     {
       "id": "skill:mlops",
@@ -1498,6 +1585,7 @@
       "job_count": 20,
       "source": "bge_m3_inductive",
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 16,
         "devops_cloud": 3,
@@ -1505,8 +1593,8 @@
       },
       "role_entropy": 0.884,
       "cluster": 1,
-      "x": 0.0772,
-      "y": -0.0317
+      "x": 0.0179,
+      "y": -0.0021
     },
     {
       "id": "skill:firewall",
@@ -1515,14 +1603,15 @@
       "job_count": 18,
       "source": "jth_direct",
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 15,
         "data": 3
       },
       "role_entropy": 0.65,
       "cluster": 1,
-      "x": 0.2944,
-      "y": -0.285
+      "x": -0.4371,
+      "y": -0.2452
     },
     {
       "id": "company:MB Bank",
@@ -1530,6 +1619,7 @@
       "type": "company",
       "job_count": 105,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 50,
         "project": 7,
@@ -1546,8 +1636,8 @@
         "microservices"
       ],
       "cluster": 0,
-      "x": -0.0432,
-      "y": 0.2916
+      "x": 0.1993,
+      "y": -0.1133
     },
     {
       "id": "company:Bosch Global Software Technologies",
@@ -1555,6 +1645,7 @@
       "type": "company",
       "job_count": 57,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "data": 7,
         "ai": 22,
@@ -1571,8 +1662,8 @@
         "software testing"
       ],
       "cluster": 1,
-      "x": -0.0017,
-      "y": -0.1047
+      "x": 0.1042,
+      "y": 0.058
     },
     {
       "id": "company:MobiFone",
@@ -1580,6 +1671,7 @@
       "type": "company",
       "job_count": 49,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 8,
         "project": 3,
@@ -1596,8 +1688,8 @@
         "networking"
       ],
       "cluster": 1,
-      "x": 0.1678,
-      "y": -0.0762
+      "x": 0.029,
+      "y": 0.0216
     },
     {
       "id": "company:Viettel Group",
@@ -1605,6 +1697,7 @@
       "type": "company",
       "job_count": 45,
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "data": 7,
         "ai": 11,
@@ -1621,8 +1714,8 @@
         "software architecture"
       ],
       "cluster": 1,
-      "x": -0.0217,
-      "y": -0.1229
+      "x": 0.1498,
+      "y": 0.0883
     },
     {
       "id": "company:VNPT",
@@ -1630,6 +1723,7 @@
       "type": "company",
       "job_count": 43,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 7,
         "software": 13,
@@ -1646,8 +1740,8 @@
         "quản trị hạ tầng ảo hóa"
       ],
       "cluster": 1,
-      "x": 0.1734,
-      "y": -0.0964
+      "x": 0.0594,
+      "y": 0.031
     },
     {
       "id": "company:PVcomBank",
@@ -1655,6 +1749,7 @@
       "type": "company",
       "job_count": 39,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "project": 6,
         "data": 22,
@@ -1671,8 +1766,8 @@
         "data warehousing"
       ],
       "cluster": 0,
-      "x": -0.2362,
-      "y": 0.1439
+      "x": 0.2284,
+      "y": -0.0035
     },
     {
       "id": "company:LG Vietnam",
@@ -1680,6 +1775,7 @@
       "type": "company",
       "job_count": 33,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 17,
         "devops_cloud": 10,
@@ -1689,8 +1785,8 @@
       },
       "top_skills": ["java", "aws", "linux", "embedded systems", "devops", "spring boot"],
       "cluster": 1,
-      "x": 0.1337,
-      "y": -0.0867
+      "x": 0.0313,
+      "y": 0.0621
     },
     {
       "id": "company:Huawei Vietnam",
@@ -1698,6 +1794,7 @@
       "type": "company",
       "job_count": 27,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 10,
         "devops_cloud": 11,
@@ -1713,8 +1810,8 @@
         "data analysis"
       ],
       "cluster": 1,
-      "x": 0.1665,
-      "y": -0.2091
+      "x": -0.0233,
+      "y": -0.0176
     },
     {
       "id": "company:FPT Software",
@@ -1722,6 +1819,7 @@
       "type": "company",
       "job_count": 26,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 6,
         "ai": 6,
@@ -1731,8 +1829,8 @@
       },
       "top_skills": ["python", "aws", "artificial intelligence", "java", "llm", "agile"],
       "cluster": 1,
-      "x": -0.0426,
-      "y": -0.0206
+      "x": 0.1473,
+      "y": 0.0406
     },
     {
       "id": "company:ITviec Recruitment Consulting",
@@ -1740,6 +1838,7 @@
       "type": "company",
       "job_count": 25,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "data": 6,
         "software": 3,
@@ -1749,8 +1848,8 @@
       },
       "top_skills": ["sql", "aws", "python", "devops", "linux", "artificial intelligence"],
       "cluster": 4,
-      "x": 0.3868,
-      "y": 0.0333
+      "x": -0.072,
+      "y": -0.1571
     },
     {
       "id": "company:FE Credit",
@@ -1758,6 +1857,7 @@
       "type": "company",
       "job_count": 22,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 8,
         "project": 3,
@@ -1774,8 +1874,8 @@
         "loan origination system"
       ],
       "cluster": 1,
-      "x": -0.1176,
-      "y": 0.0122
+      "x": 0.2002,
+      "y": 0.0383
     },
     {
       "id": "company:Vingroup / VinTech",
@@ -1783,6 +1883,7 @@
       "type": "company",
       "job_count": 21,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 7,
         "project": 2,
@@ -1799,8 +1900,8 @@
         "artificial intelligence"
       ],
       "cluster": 1,
-      "x": -0.0382,
-      "y": 0.0675
+      "x": 0.1877,
+      "y": 0.0154
     },
     {
       "id": "company:Vietnamworks' Client",
@@ -1808,6 +1909,7 @@
       "type": "company",
       "job_count": 20,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "ai": 6,
         "devops_cloud": 7,
@@ -1823,8 +1925,8 @@
         "software process development"
       ],
       "cluster": 1,
-      "x": -0.1237,
-      "y": -0.0734
+      "x": 0.1432,
+      "y": 0.1004
     },
     {
       "id": "company:VPBank",
@@ -1832,6 +1934,7 @@
       "type": "company",
       "job_count": 17,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 3,
         "data": 6,
@@ -1848,8 +1951,8 @@
         "sql"
       ],
       "cluster": 0,
-      "x": -0.2087,
-      "y": 0.1312
+      "x": 0.2102,
+      "y": 0.0196
     },
     {
       "id": "company:ANDPAD VietNam Co., Ltd",
@@ -1857,6 +1960,7 @@
       "type": "company",
       "job_count": 16,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 5,
         "devops_cloud": 6,
@@ -1872,8 +1976,8 @@
         "ui/ux design"
       ],
       "cluster": 3,
-      "x": 0.449,
-      "y": 0.4304
+      "x": 0.1955,
+      "y": 0.0711
     },
     {
       "id": "company:Techcombank",
@@ -1881,6 +1985,7 @@
       "type": "company",
       "job_count": 16,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 7,
         "project": 2,
@@ -1897,8 +2002,8 @@
         "solid principles"
       ],
       "cluster": 0,
-      "x": -0.2709,
-      "y": 0.0023
+      "x": 0.2084,
+      "y": 0.0596
     },
     {
       "id": "company:ABBANK",
@@ -1906,6 +2011,7 @@
       "type": "company",
       "job_count": 15,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "data": 4,
         "project": 6,
@@ -1914,8 +2020,8 @@
       },
       "top_skills": ["python", "sql", "business analysis", "data analysis", "java", "spring boot"],
       "cluster": 0,
-      "x": -0.4367,
-      "y": 0.0834
+      "x": 0.2049,
+      "y": 0.0522
     },
     {
       "id": "company:Galaxy Digital Holdings Co., Ltd (GH)",
@@ -1923,6 +2029,7 @@
       "type": "company",
       "job_count": 15,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 1,
         "ai": 3,
@@ -1939,8 +2046,8 @@
         "business analysis"
       ],
       "cluster": 1,
-      "x": -0.0188,
-      "y": -0.0523
+      "x": 0.1029,
+      "y": 0.062
     },
     {
       "id": "company:Shinhan Vietnam Finance Company Limited",
@@ -1948,6 +2055,7 @@
       "type": "company",
       "job_count": 15,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 6,
         "devops_cloud": 3,
@@ -1956,8 +2064,8 @@
       },
       "top_skills": ["project management", "sql", "java", "etl", "mongodb", "oracle"],
       "cluster": 0,
-      "x": -0.3941,
-      "y": 0.0577
+      "x": 0.2252,
+      "y": 0.1079
     },
     {
       "id": "company:One Mount Group",
@@ -1965,6 +2073,7 @@
       "type": "company",
       "job_count": 15,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "software": 4,
         "data": 2,
@@ -1974,8 +2083,8 @@
       },
       "top_skills": ["product management", "agile", "scrum", "python", "android", "ios"],
       "cluster": 0,
-      "x": -0.3303,
-      "y": -0.0372
+      "x": 0.1669,
+      "y": 0.085
     },
     {
       "id": "company:FPT IS",
@@ -1983,6 +2092,7 @@
       "type": "company",
       "job_count": 14,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 5,
         "devops_cloud": 3,
@@ -1991,8 +2101,8 @@
       },
       "top_skills": ["sql", "oop", "docker", "python", "figma", "rest api"],
       "cluster": 1,
-      "x": 0.1958,
-      "y": 0.1826
+      "x": 0.1018,
+      "y": -0.0331
     },
     {
       "id": "company:Chi Nhánh Trung Tâm Công Nghệ Thông Tin Tập Đoàn Bảo Việt",
@@ -2000,6 +2110,7 @@
       "type": "company",
       "job_count": 14,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 9,
         "project": 1,
@@ -2016,8 +2127,8 @@
         "tableau"
       ],
       "cluster": 0,
-      "x": -0.1669,
-      "y": 0.1048
+      "x": 0.1956,
+      "y": -0.0273
     },
     {
       "id": "company:MONEY FORWARD VIETNAM CO.,LTD",
@@ -2025,6 +2136,7 @@
       "type": "company",
       "job_count": 13,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "ai": 8,
@@ -2039,8 +2151,8 @@
         "playwright"
       ],
       "cluster": 1,
-      "x": 0.2934,
-      "y": 0.0051
+      "x": 0.0163,
+      "y": -0.0337
     },
     {
       "id": "company:ACB",
@@ -2048,6 +2160,7 @@
       "type": "company",
       "job_count": 12,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 2,
         "data": 7,
@@ -2063,8 +2176,8 @@
         "ux research"
       ],
       "cluster": 0,
-      "x": -0.3052,
-      "y": 0.2325
+      "x": 0.2546,
+      "y": -0.026
     },
     {
       "id": "company:Ngân hàng Lộc Phát Việt Nam LPBank",
@@ -2072,6 +2185,7 @@
       "type": "company",
       "job_count": 12,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 4,
         "project": 2,
@@ -2087,8 +2201,8 @@
         "tài chính"
       ],
       "cluster": 0,
-      "x": -0.3771,
-      "y": 0.1051
+      "x": 0.224,
+      "y": 0.0609
     },
     {
       "id": "company:ONE Tech Stop Vietnam Company Ltd",
@@ -2096,6 +2210,7 @@
       "type": "company",
       "job_count": 12,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "data": 3,
         "project": 6,
@@ -2104,8 +2219,8 @@
       },
       "top_skills": ["node.js", "react", "agile", "next.js", "sql", "typescript"],
       "cluster": 3,
-      "x": -0.2878,
-      "y": -0.4843
+      "x": -0.107,
+      "y": 0.2473
     },
     {
       "id": "company:Tổng Công Ty Bưu Điện Việt Nam - VIETNAMPOST",
@@ -2113,6 +2228,7 @@
       "type": "company",
       "job_count": 11,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 7,
         "ai": 2,
@@ -2128,8 +2244,8 @@
         "kiến trúc microservices"
       ],
       "cluster": 0,
-      "x": -0.2085,
-      "y": 0.2104
+      "x": 0.1859,
+      "y": -0.0383
     },
     {
       "id": "company:Hệ thống Giáo Dục Edufit",
@@ -2137,6 +2253,7 @@
       "type": "company",
       "job_count": 11,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "ai": 4,
         "data": 5,
@@ -2151,8 +2268,8 @@
         "business analysis"
       ],
       "cluster": 0,
-      "x": -0.2492,
-      "y": 0.1797
+      "x": 0.1714,
+      "y": -0.0142
     },
     {
       "id": "company:NAB Innovation Centre Vietnam",
@@ -2160,6 +2277,7 @@
       "type": "company",
       "job_count": 11,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 1,
         "ai": 2,
@@ -2175,8 +2293,8 @@
         "it support"
       ],
       "cluster": 1,
-      "x": 0.319,
-      "y": -0.1431
+      "x": -0.1914,
+      "y": -0.179
     },
     {
       "id": "company:CÔNG TY TNHH VIỆT GLOBAL",
@@ -2184,14 +2302,15 @@
       "type": "company",
       "job_count": 10,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 9,
         "data": 1
       },
       "top_skills": ["c++", "embedded systems", ".net", "java", "sql"],
       "cluster": 2,
-      "x": 0.4836,
-      "y": -0.436
+      "x": -0.3135,
+      "y": -0.0077
     },
     {
       "id": "company:Công ty Cổ phần MISA",
@@ -2199,6 +2318,7 @@
       "type": "company",
       "job_count": 10,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 6,
         "ai": 1,
@@ -2213,8 +2333,8 @@
         "data scientist"
       ],
       "cluster": 0,
-      "x": -0.5883,
-      "y": 0.0557
+      "x": 0.3181,
+      "y": 0.333
     },
     {
       "id": "company:GoTymeX",
@@ -2222,6 +2342,7 @@
       "type": "company",
       "job_count": 10,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "devops_cloud": 3,
         "software": 5,
@@ -2230,8 +2351,8 @@
       },
       "top_skills": ["java", "aws", "python", "android", "rest api", "ios"],
       "cluster": 3,
-      "x": 0.4174,
-      "y": 0.3983
+      "x": 0.0465,
+      "y": -0.0461
     },
     {
       "id": "company:MiTek Vietnam",
@@ -2239,6 +2360,7 @@
       "type": "company",
       "job_count": 10,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "ai": 1,
         "software": 3,
@@ -2247,8 +2369,8 @@
       },
       "top_skills": ["python", "software testing", "c#", "javascript", "test automation", ".net"],
       "cluster": 1,
-      "x": 0.1826,
-      "y": 0.0656
+      "x": 0.0759,
+      "y": 0.0531
     },
     {
       "id": "company:Hitachi Digital Services",
@@ -2256,6 +2378,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 3,
         "ai": 2,
@@ -2271,8 +2394,8 @@
         "agile"
       ],
       "cluster": 1,
-      "x": 0.2083,
-      "y": -0.0364
+      "x": 0.0066,
+      "y": -0.0423
     },
     {
       "id": "company:OL Vietnam",
@@ -2280,6 +2403,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 5,
         "software": 2,
@@ -2295,8 +2419,8 @@
         "software architecture"
       ],
       "cluster": 1,
-      "x": 0.159,
-      "y": 0.0939
+      "x": 0.1033,
+      "y": 0.0143
     },
     {
       "id": "company:Công Ty Cổ Phần Chứng Khoán SSI",
@@ -2304,6 +2428,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "ai": 1,
         "data": 6,
@@ -2311,8 +2436,8 @@
       },
       "top_skills": ["data analysis", "power bi", "sql", "tableau", "ab testing", "data science"],
       "cluster": 0,
-      "x": -0.2586,
-      "y": 0.2181
+      "x": 0.2433,
+      "y": -0.0507
     },
     {
       "id": "company:Onpoint",
@@ -2320,6 +2445,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "data": 4,
@@ -2329,8 +2455,8 @@
       },
       "top_skills": ["sql", "product management", "aws", "python", "business analysis", "golang"],
       "cluster": 0,
-      "x": -0.1234,
-      "y": 0.218
+      "x": 0.238,
+      "y": -0.0402
     },
     {
       "id": "company:TPBank",
@@ -2338,6 +2464,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "data": 3,
         "ai": 4,
@@ -2353,8 +2480,8 @@
         "linux"
       ],
       "cluster": 0,
-      "x": -0.2403,
-      "y": 0.0805
+      "x": 0.2099,
+      "y": 0.0662
     },
     {
       "id": "company:Crossian",
@@ -2362,6 +2489,7 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 3,
         "project": 2,
@@ -2370,8 +2498,8 @@
       },
       "top_skills": ["ci/cd", "aws", "devops", "data analysis", "cybersecurity", "erp"],
       "cluster": 0,
-      "x": -0.0862,
-      "y": 0.1415
+      "x": 0.28,
+      "y": -0.0683
     },
     {
       "id": "company:GEM Corporation",
@@ -2379,14 +2507,15 @@
       "type": "company",
       "job_count": 9,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 7,
         "devops_cloud": 2
       },
       "top_skills": ["java", "python", "vue.js", "blockchain", "javascript", "devops"],
       "cluster": 3,
-      "x": 0.3431,
-      "y": 0.2762
+      "x": -0.0601,
+      "y": -0.3107
     },
     {
       "id": "company:Vietcombank",
@@ -2394,6 +2523,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "ai": 1,
@@ -2408,8 +2538,8 @@
         "test automation"
       ],
       "cluster": 0,
-      "x": -0.236,
-      "y": 0.2543
+      "x": 0.2443,
+      "y": -0.087
     },
     {
       "id": "company:CÔNG TY TNHH NEXTEDGE",
@@ -2417,6 +2547,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "project": 2,
         "software": 4,
@@ -2425,8 +2556,8 @@
       },
       "top_skills": ["agile", "business analysis", "ui/ux design", "html", "mysql", "javascript"],
       "cluster": 3,
-      "x": -0.389,
-      "y": -0.3405
+      "x": 0.075,
+      "y": 0.1497
     },
     {
       "id": "company:8Seneca",
@@ -2434,6 +2565,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "software": 3,
         "ai": 1,
@@ -2441,8 +2573,8 @@
       },
       "top_skills": ["sql", "java", "javascript", "spring boot", "oracle", "software testing"],
       "cluster": 3,
-      "x": 0.1179,
-      "y": 0.3196
+      "x": 0.1994,
+      "y": -0.0541
     },
     {
       "id": "company:Công Ty Cổ Phần Chứng Khoán Agribank",
@@ -2450,6 +2582,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 5,
         "software": 1,
@@ -2465,8 +2598,8 @@
         "business analysis"
       ],
       "cluster": 0,
-      "x": -0.3519,
-      "y": 0.0593
+      "x": 0.2235,
+      "y": 0.0602
     },
     {
       "id": "company:SHB",
@@ -2474,6 +2607,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "software": 2,
         "ai": 2,
@@ -2490,8 +2624,8 @@
         "jira"
       ],
       "cluster": 0,
-      "x": -0.3817,
-      "y": -0.0084
+      "x": 0.214,
+      "y": 0.1333
     },
     {
       "id": "company:Công ty TNHH Hàng không Mặt trời Phú Quốc",
@@ -2499,6 +2633,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "project": 2,
         "ai": 1,
@@ -2515,8 +2650,8 @@
         "python"
       ],
       "cluster": 1,
-      "x": -0.1231,
-      "y": -0.1204
+      "x": 0.1463,
+      "y": 0.0979
     },
     {
       "id": "company:HDBank",
@@ -2524,6 +2659,7 @@
       "type": "company",
       "job_count": 8,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 3,
         "data": 2,
@@ -2538,8 +2674,8 @@
         "big data"
       ],
       "cluster": 0,
-      "x": -0.1037,
-      "y": 0.1773
+      "x": 0.2264,
+      "y": -0.0434
     },
     {
       "id": "company:OrgScale Recruitment",
@@ -2547,6 +2683,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "ai": 4,
@@ -2561,8 +2698,8 @@
         "ci/cd"
       ],
       "cluster": 0,
-      "x": -0.459,
-      "y": 0.1656
+      "x": 0.1548,
+      "y": 0.0009
     },
     {
       "id": "company:Hella Vietnam",
@@ -2570,6 +2707,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 5,
         "project": 2
@@ -2583,8 +2721,8 @@
         "can"
       ],
       "cluster": 1,
-      "x": 0.0214,
-      "y": -0.244
+      "x": 0.066,
+      "y": 0.0574
     },
     {
       "id": "company:IVC (ISB Vietnam)",
@@ -2592,6 +2730,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 4,
         "ai": 1,
@@ -2599,8 +2738,8 @@
       },
       "top_skills": ["python", "c++", "typescript", "react", "rust", "golang"],
       "cluster": 2,
-      "x": 0.5099,
-      "y": -0.327
+      "x": 0.0518,
+      "y": -0.1481
     },
     {
       "id": "company:VIB",
@@ -2608,6 +2747,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 1,
         "data": 5,
@@ -2622,8 +2762,8 @@
         "quản lý danh mục"
       ],
       "cluster": 0,
-      "x": -0.3173,
-      "y": 0.1478
+      "x": 0.1971,
+      "y": 0.0355
     },
     {
       "id": "company:United Overseas Bank (Vietnam) Limited (UOB)",
@@ -2631,6 +2771,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 7
       },
@@ -2643,8 +2784,8 @@
         "data integration"
       ],
       "cluster": 0,
-      "x": -0.2988,
-      "y": 0.1686
+      "x": 0.2063,
+      "y": 0.0442
     },
     {
       "id": "company:Motorola Solutions",
@@ -2652,6 +2793,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 5,
         "devops_cloud": 1,
@@ -2666,8 +2808,8 @@
         "machine learning"
       ],
       "cluster": 1,
-      "x": 0.2555,
-      "y": 0.0225
+      "x": 0.0732,
+      "y": -0.1091
     },
     {
       "id": "company:Motorist Pte Ltd",
@@ -2675,6 +2817,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "devops_cloud": 1,
         "project": 1,
@@ -2683,8 +2826,8 @@
       },
       "top_skills": ["android", "node.js", "php", "business analysis", "ios", "ui/ux design"],
       "cluster": 3,
-      "x": 0.4341,
-      "y": 0.4223
+      "x": 0.0495,
+      "y": 0.0419
     },
     {
       "id": "company:EPAM Vietnam",
@@ -2692,6 +2835,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 2,
         "software": 1,
@@ -2707,8 +2851,8 @@
         "microsoft azure sql database"
       ],
       "cluster": 4,
-      "x": 0.371,
-      "y": 0.0628
+      "x": 0.1369,
+      "y": -0.115
     },
     {
       "id": "company:Trường Đại học VinUni",
@@ -2716,6 +2860,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 1,
         "ai": 4,
@@ -2730,8 +2875,8 @@
         "aws"
       ],
       "cluster": 0,
-      "x": -0.3221,
-      "y": 0.2065
+      "x": 0.214,
+      "y": 0.043
     },
     {
       "id": "company:VMO - An ALTEN Company",
@@ -2739,6 +2884,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "devops_cloud": 3,
         "data": 2,
@@ -2753,8 +2899,8 @@
         "typescript"
       ],
       "cluster": 0,
-      "x": -0.1129,
-      "y": 0.0935
+      "x": 0.1892,
+      "y": -0.0016
     },
     {
       "id": "company:Ngân hàng TNHH MTV Việt Nam Hiện Đại (MBV)",
@@ -2762,6 +2908,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "devops_cloud",
+      "domain": "ai",
       "role_distribution": {
         "data": 1,
         "devops_cloud": 2,
@@ -2777,8 +2924,8 @@
         "data science"
       ],
       "cluster": 0,
-      "x": -0.1636,
-      "y": 0.0034
+      "x": 0.2116,
+      "y": 0.0493
     },
     {
       "id": "company:Tập Đoàn Vàng Bạc Đá Quý DOJI",
@@ -2786,6 +2933,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "data": 3,
         "devops_cloud": 4
@@ -2799,8 +2947,8 @@
         "risk governance"
       ],
       "cluster": 1,
-      "x": -0.1504,
-      "y": -0.0461
+      "x": 0.0056,
+      "y": -0.032
     },
     {
       "id": "company:DXC Technology",
@@ -2808,14 +2956,15 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 6,
         "data": 1
       },
       "top_skills": ["angular", "java", "python", "sql"],
       "cluster": 3,
-      "x": 0.2627,
-      "y": 0.3824
+      "x": -0.1344,
+      "y": 0.1703
     },
     {
       "id": "company:Tập đoàn Công nghệ G-Group",
@@ -2823,6 +2972,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 1,
         "ai": 2,
@@ -2837,8 +2987,8 @@
         "debugging"
       ],
       "cluster": 1,
-      "x": 0.1695,
-      "y": -0.1456
+      "x": 0.0163,
+      "y": 0.0474
     },
     {
       "id": "company:HD Securities Corporation",
@@ -2846,6 +2996,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "project": 2,
         "software": 1,
@@ -2854,8 +3005,8 @@
       },
       "top_skills": ["agile", "kafka", "ci/cd", "redis", "rest api", "spring boot"],
       "cluster": 4,
-      "x": 0.447,
-      "y": 0.0419
+      "x": -0.1406,
+      "y": -0.217
     },
     {
       "id": "company:CareerLink Asia",
@@ -2863,6 +3014,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "project": 1,
         "software": 3,
@@ -2871,8 +3023,8 @@
       },
       "top_skills": ["project management", "aws", "devops"],
       "cluster": 4,
-      "x": 0.4938,
-      "y": -0.128
+      "x": -0.2728,
+      "y": -0.4174
     },
     {
       "id": "company:VietinBank",
@@ -2880,6 +3032,7 @@
       "type": "company",
       "job_count": 7,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 4,
         "project": 2,
@@ -2894,8 +3047,8 @@
         "product analyst"
       ],
       "cluster": 0,
-      "x": -0.4125,
-      "y": 0.1211
+      "x": 0.2802,
+      "y": 0.0174
     },
     {
       "id": "company:Nakivo",
@@ -2903,6 +3056,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "devops_cloud": 2,
@@ -2910,8 +3064,8 @@
       },
       "top_skills": ["java", "software testing", "c#", "python", "selenium", "information systems"],
       "cluster": 1,
-      "x": 0.2203,
-      "y": -0.1614
+      "x": 0.0485,
+      "y": 0.0381
     },
     {
       "id": "company:DXC Luxoft Vietnam",
@@ -2919,6 +3073,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "devops_cloud": 2,
@@ -2926,8 +3081,8 @@
       },
       "top_skills": ["c++", "embedded systems", "c language", "python", "devops", "vue.js"],
       "cluster": 2,
-      "x": 0.4715,
-      "y": -0.3953
+      "x": -0.2789,
+      "y": -0.0542
     },
     {
       "id": "company:AI+DI",
@@ -2935,6 +3090,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "data": 2,
         "project": 1,
@@ -2949,8 +3105,8 @@
         "software testing"
       ],
       "cluster": 0,
-      "x": -0.3918,
-      "y": 0.2114
+      "x": 0.2049,
+      "y": -0.0828
     },
     {
       "id": "company:GON TECH",
@@ -2958,6 +3114,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 3,
         "project": 2,
@@ -2965,8 +3122,8 @@
       },
       "top_skills": ["erp", "sql", "python", "rest api", "business analysis", "crm"],
       "cluster": 0,
-      "x": -0.4757,
-      "y": 0.0818
+      "x": 0.2068,
+      "y": 0.032
     },
     {
       "id": "company:BIDV",
@@ -2974,6 +3131,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "devops_cloud": 1,
@@ -2982,8 +3140,8 @@
       },
       "top_skills": ["java", ".net", "python", "react", "c#", "next.js"],
       "cluster": 0,
-      "x": -0.2664,
-      "y": -0.0389
+      "x": 0.1822,
+      "y": 0.0799
     },
     {
       "id": "company:Saigon Technology",
@@ -2991,6 +3149,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 2,
         "project": 2,
@@ -2999,8 +3158,8 @@
       },
       "top_skills": ["agile", "business analysis", "uml", "aws", "cloud computing", "devops"],
       "cluster": 1,
-      "x": 0.2271,
-      "y": -0.0941
+      "x": 0.0232,
+      "y": 0.0024
     },
     {
       "id": "company:VGU - Vietnamese German University",
@@ -3008,6 +3167,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "ai": 1,
         "data": 2,
@@ -3023,8 +3183,8 @@
         "pytorch"
       ],
       "cluster": 1,
-      "x": -0.003,
-      "y": -0.2054
+      "x": 0.1535,
+      "y": 0.0796
     },
     {
       "id": "company:Netcompany",
@@ -3032,6 +3192,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "data": 2,
         "software": 3,
@@ -3046,8 +3207,8 @@
         "c#"
       ],
       "cluster": 1,
-      "x": 0.2103,
-      "y": 0.11
+      "x": 0.0313,
+      "y": 0.043
     },
     {
       "id": "company:Home Credit Vietnam",
@@ -3055,6 +3216,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 2,
         "project": 1,
@@ -3071,8 +3233,8 @@
         "product management"
       ],
       "cluster": 0,
-      "x": -0.2709,
-      "y": 0.1233
+      "x": 0.1698,
+      "y": -0.0124
     },
     {
       "id": "company:Công Ty Cổ Phần Chứng Khoán KIS Việt Nam",
@@ -3080,6 +3242,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 4,
         "project": 1,
@@ -3094,8 +3257,8 @@
         "it governance"
       ],
       "cluster": 1,
-      "x": 0.2242,
-      "y": -0.2243
+      "x": -0.2494,
+      "y": -0.182
     },
     {
       "id": "company:Hitachi Digital Services Vietnam",
@@ -3103,6 +3266,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "ai": 2,
@@ -3117,8 +3281,8 @@
         "generative ai"
       ],
       "cluster": 3,
-      "x": 0.2555,
-      "y": 0.2592
+      "x": 0.0894,
+      "y": 0.0005
     },
     {
       "id": "company:Công Ty Cổ Phần CyberLotus",
@@ -3126,14 +3290,15 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 4,
         "devops_cloud": 2
       },
       "top_skills": ["business analysis", "confluence", "figma", "jira", "devops", "docker"],
       "cluster": 0,
-      "x": -0.3853,
-      "y": -0.1123
+      "x": 0.2451,
+      "y": 0.1655
     },
     {
       "id": "company:DatVietVAC",
@@ -3141,6 +3306,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 3,
         "data": 2,
@@ -3155,8 +3321,8 @@
         "product roadmap"
       ],
       "cluster": 4,
-      "x": 0.422,
-      "y": 0.0616
+      "x": -0.1157,
+      "y": -0.2042
     },
     {
       "id": "company:Simpson Strong-Tie Vietnam",
@@ -3164,6 +3330,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 5,
         "software": 1
@@ -3177,8 +3344,8 @@
         "sql"
       ],
       "cluster": 0,
-      "x": 0.0855,
-      "y": 0.2244
+      "x": 0.1629,
+      "y": -0.0312
     },
     {
       "id": "company:YUM! Digital & Technology",
@@ -3186,6 +3353,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 2,
         "ai": 1,
@@ -3193,8 +3361,8 @@
       },
       "top_skills": ["devops", "react native", "leadership", "grafana", "kubernetes", "prometheus"],
       "cluster": 4,
-      "x": 0.5451,
-      "y": 0.0104
+      "x": -0.2382,
+      "y": -0.4205
     },
     {
       "id": "company:MiTek Việt Nam",
@@ -3202,6 +3370,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 3,
         "software": 2,
@@ -3216,8 +3385,8 @@
         "crm softwares"
       ],
       "cluster": 1,
-      "x": 0.3439,
-      "y": -0.1781
+      "x": -0.3123,
+      "y": -0.2821
     },
     {
       "id": "company:ZaloPay",
@@ -3225,6 +3394,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "data",
+      "domain": "ai",
       "role_distribution": {
         "data": 3,
         "devops_cloud": 1,
@@ -3233,8 +3403,8 @@
       },
       "top_skills": ["sql", "golang", "python", "kafka", "react", "ui/ux design"],
       "cluster": 0,
-      "x": -0.0106,
-      "y": 0.3188
+      "x": 0.1433,
+      "y": -0.1222
     },
     {
       "id": "company:CÔNG TY CỔ PHẦN CÔNG NGHỆ PAVANA",
@@ -3242,6 +3412,7 @@
       "type": "company",
       "job_count": 6,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "data": 1,
@@ -3257,8 +3428,8 @@
         "cli/terminal và thu thập log"
       ],
       "cluster": 1,
-      "x": 0.0802,
-      "y": -0.185
+      "x": 0.0647,
+      "y": 0.0324
     },
     {
       "id": "company:GALAXY HOLDINGS",
@@ -3266,6 +3437,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "project": 1,
         "devops_cloud": 3,
@@ -3280,8 +3452,8 @@
         "aws"
       ],
       "cluster": 4,
-      "x": 0.383,
-      "y": -0.1083
+      "x": -0.1199,
+      "y": -0.1927
     },
     {
       "id": "company:VIHAT Technology",
@@ -3289,6 +3461,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "project": 1,
@@ -3304,8 +3477,8 @@
         "software architecture"
       ],
       "cluster": 0,
-      "x": 0.1388,
-      "y": 0.1969
+      "x": 0.1969,
+      "y": 0.0081
     },
     {
       "id": "company:CÔNG TY CỔ PHẦN THIẾT BỊ CÔNG NGHIỆP GEIC",
@@ -3313,6 +3486,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "management",
       "role_distribution": {
         "software": 2,
         "project": 2,
@@ -3327,8 +3501,8 @@
         "ux wireframes"
       ],
       "cluster": 1,
-      "x": -0.1341,
-      "y": -0.1694
+      "x": 0.1801,
+      "y": 0.136
     },
     {
       "id": "company:KOTRA HCM",
@@ -3336,6 +3510,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "software": 2,
         "ai": 1,
@@ -3351,8 +3526,8 @@
         "llm api optimization"
       ],
       "cluster": 1,
-      "x": 0.0798,
-      "y": -0.0981
+      "x": 0.0206,
+      "y": 0.0514
     },
     {
       "id": "company:CT Group Việt Nam",
@@ -3360,14 +3535,15 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "ai": 2,
         "software": 3
       },
       "top_skills": ["artificial intelligence"],
       "cluster": 0,
-      "x": 0.0522,
-      "y": 0.1755
+      "x": 0.1262,
+      "y": -0.0552
     },
     {
       "id": "company:GFT Technologies Vietnam",
@@ -3375,6 +3551,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "ai": 1,
         "software": 2,
@@ -3383,8 +3560,8 @@
       },
       "top_skills": ["data analysis", "sql", "data science", "machine learning", "python", "java"],
       "cluster": 0,
-      "x": -0.1783,
-      "y": 0.1524
+      "x": 0.1711,
+      "y": 0.0299
     },
     {
       "id": "company:Công Ty TNHH Tư Vấn Nhân Sự Kokoro",
@@ -3392,13 +3569,14 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 5
       },
       "top_skills": ["software testing"],
       "cluster": 0,
-      "x": 0.0008,
-      "y": -0.4733
+      "x": 0.1067,
+      "y": 0.2114
     },
     {
       "id": "company:Beyondsoft Technology (Vietnam) Company Limited",
@@ -3406,6 +3584,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "ai": 3,
@@ -3413,8 +3592,8 @@
       },
       "top_skills": ["c#", "typescript", ".net", "azure", "llm", "python"],
       "cluster": 3,
-      "x": 0.1835,
-      "y": 0.3031
+      "x": -0.074,
+      "y": -0.1372
     },
     {
       "id": "company:SSI Securities Corporation",
@@ -3422,6 +3601,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "devops_cloud",
       "role_distribution": {
         "software": 2,
         "data": 1,
@@ -3436,8 +3616,8 @@
         "data engineering"
       ],
       "cluster": 1,
-      "x": 0.2914,
-      "y": -0.11
+      "x": 0.0136,
+      "y": -0.0663
     },
     {
       "id": "company:Rikkeisoft",
@@ -3445,6 +3625,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 2,
         "devops_cloud": 1,
@@ -3459,8 +3640,8 @@
         "c++"
       ],
       "cluster": 2,
-      "x": 0.2509,
-      "y": 0.0973
+      "x": -0.068,
+      "y": 0.0172
     },
     {
       "id": "company:Công ty TNHH ITECHWX",
@@ -3468,14 +3649,15 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "devops_cloud",
+      "domain": "devops_cloud",
       "role_distribution": {
         "devops_cloud": 3,
         "software": 2
       },
       "top_skills": ["it support", "system administration"],
       "cluster": 1,
-      "x": 0.2337,
-      "y": -0.3511
+      "x": -0.4818,
+      "y": -0.2395
     },
     {
       "id": "company:CÔNG TY TNHH DỊCH VỤ GIÁ TRỊ GIA TĂNG GOLDENGATE",
@@ -3483,6 +3665,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "devops_cloud": 1,
@@ -3490,8 +3673,8 @@
       },
       "top_skills": ["java", "git", "mongodb", "mysql", "spring boot", "docker"],
       "cluster": 3,
-      "x": 0.3582,
-      "y": 0.305
+      "x": -0.0973,
+      "y": -0.1347
     },
     {
       "id": "company:Vmo - An Alten Company",
@@ -3499,6 +3682,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 2,
         "ai": 1,
@@ -3514,8 +3698,8 @@
         "it outsourcing"
       ],
       "cluster": 1,
-      "x": 0.0144,
-      "y": -0.2531
+      "x": 0.084,
+      "y": 0.0889
     },
     {
       "id": "company:Công ty TNHH Một thành viên Ứng dụng Kỹ thuật và Sản xuất (TECAPRO)",
@@ -3523,6 +3707,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "project",
+      "domain": "management",
       "role_distribution": {
         "project": 2,
         "data": 2,
@@ -3537,8 +3722,8 @@
         "scrum"
       ],
       "cluster": 0,
-      "x": -0.5283,
-      "y": 0.0269
+      "x": 0.3134,
+      "y": 0.2226
     },
     {
       "id": "company:Thoughtworks Vietnam",
@@ -3546,14 +3731,15 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "software",
       "role_distribution": {
         "software": 3,
         "devops_cloud": 2
       },
       "top_skills": ["java", "kotlin", "node.js", "react", "software architecture", "typescript"],
       "cluster": 3,
-      "x": 0.3097,
-      "y": 0.2984
+      "x": -0.1709,
+      "y": 0.1882
     },
     {
       "id": "company:Zeya Labs AI",
@@ -3561,14 +3747,15 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "ai",
+      "domain": "ai",
       "role_distribution": {
         "ai": 4,
         "software": 1
       },
       "top_skills": ["artificial intelligence", "aws", "rest api", "llm", "python", "sql"],
       "cluster": 0,
-      "x": 0.1319,
-      "y": 0.1172
+      "x": 0.1377,
+      "y": -0.0284
     },
     {
       "id": "company:MoMo",
@@ -3576,6 +3763,7 @@
       "type": "company",
       "job_count": 5,
       "dominant_role": "software",
+      "domain": "ai",
       "role_distribution": {
         "software": 1,
         "devops_cloud": 1,
@@ -3585,8 +3773,8 @@
       },
       "top_skills": ["python", "java", "kafka", "microservices", "mysql", "spring boot"],
       "cluster": 0,
-      "x": -0.1356,
-      "y": 0.2038
+      "x": 0.2035,
+      "y": -0.0363
     }
   ],
   "edges": [
