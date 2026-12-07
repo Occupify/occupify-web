@@ -3,7 +3,6 @@ import {
   ArrowSquareOutIcon,
   BriefcaseIcon,
   BuildingsIcon,
-  CurrencyCircleDollarIcon,
   GraphIcon,
   MapPinIcon,
   SparkleIcon,
@@ -110,16 +109,7 @@ export function JobDetailDrawer({
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
           {/* Quick Meta Grid */}
-          <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-occupify-border bg-occupify-surface p-3.5 sm:grid-cols-3">
-            <div>
-              <span className="block text-xs font-semibold uppercase text-occupify-ink-subtle">
-                Mức lương
-              </span>
-              <span className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-occupify-success tabular-nums">
-                <CurrencyCircleDollarIcon size={16} weight="fill" aria-hidden="true" />
-                {job.salary_raw || 'Thương lượng'}
-              </span>
-            </div>
+          <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-occupify-border bg-occupify-surface p-3.5 sm:grid-cols-2">
             <div>
               <span className="block text-xs font-semibold uppercase text-occupify-ink-subtle">
                 Kinh nghiệm
