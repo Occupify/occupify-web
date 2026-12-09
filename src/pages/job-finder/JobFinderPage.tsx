@@ -4,6 +4,7 @@ import { BriefcaseIcon, GraphIcon } from '@phosphor-icons/react'
 import {
   DEFAULT_GRAPH_FILTER_STATE,
   extractSkillsFromText,
+  filterRankedJobs,
   findBestNodeIdByName,
   findCompanyNodeIdByName,
   indexMarketGraph,
@@ -121,16 +122,22 @@ export function JobFinderPage() {
   const debouncedSkills = useDebouncedValue(effectiveSkills, 220)
 
   const searchRequest = useMemo<JobSearchRequest>(() => {
+    const hasUploadedCv = Boolean(uploadedCv)
     const hasBackendCv = Boolean(uploadedCv?.cvId)
     const descriptionText = hasBackendCv
       ? debouncedQuery.trim()
       : [debouncedQuery.trim(), uploadedCv?.summaryText ?? ''].filter(Boolean).join(' ').trim()
 
     return {
-      user_id: uploadedCv ? 'cv_upload' : 'guest',
-      role: filters.role || (!hasBackendCv ? (uploadedCv?.role ?? null) : null),
-      level: filters.level || null,
-      locations: filters.location ? [filters.location] : [],
+      user_id: hasUploadedCv ? 'cv_upload' : 'guest',
+      // When a CV is uploaded, keep the ranked Top-20 pool stable and apply dropdown filters client-side.
+      role: hasUploadedCv
+        ? !hasBackendCv
+          ? (uploadedCv?.role ?? null)
+          : null
+        : filters.role || null,
+      level: hasUploadedCv ? null : filters.level || null,
+      locations: hasUploadedCv ? [] : filters.location ? [filters.location] : [],
       skills: debouncedSkills,
       description: descriptionText,
       experience_years: uploadedCv?.experienceYears ?? null,
@@ -183,23 +190,18 @@ export function JobFinderPage() {
   const rawBaseJobs = searchQuery.data?.response.jobs
   const baseJobs = useMemo(() => {
     const list = rawBaseJobs ?? []
-    if (hasLiveBackendCv && filters.role) {
-      const targetRole = filters.role.trim().toLowerCase()
-      return list.filter((j) => (j.role_category ?? '').trim().toLowerCase() === targetRole)
+    if (uploadedCv) {
+      return filterRankedJobs(list, filters)
     }
     return list
-  }, [rawBaseJobs, hasLiveBackendCv, filters.role])
+  }, [rawBaseJobs, uploadedCv, filters])
 
   const cvAllStatusRawJobs = cvAllStatusQuery.data?.response.jobs
   const cvAllStatusJobs = useMemo(() => {
     if (!hasLiveBackendCv) return []
     const list = cvAllStatusRawJobs ?? []
-    if (filters.role) {
-      const targetRole = filters.role.trim().toLowerCase()
-      return list.filter((j) => (j.role_category ?? '').trim().toLowerCase() === targetRole)
-    }
-    return list
-  }, [hasLiveBackendCv, cvAllStatusRawJobs, filters.role])
+    return filterRankedJobs(list, filters)
+  }, [hasLiveBackendCv, cvAllStatusRawJobs, filters])
 
   // Smart Sync (Left -> Right): Match CV/search skills AND ranked companies (both active RECRUITING
   // and expired-only matches from status=ALL so companies without open roles still surface on the graph).

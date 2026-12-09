@@ -36,6 +36,7 @@ export {
 } from './hooks/index.ts'
 
 export {
+  filterRankedJobs,
   findBestNodeIdByName,
   findCompanyNodeIdByName,
   indexMarketGraph,
