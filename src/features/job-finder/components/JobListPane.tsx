@@ -131,7 +131,7 @@ export function JobListPane({
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder="Tìm việc làm, kỹ năng (VD: Python, AI...)"
-              className="pro-input-search py-2 pl-9 pr-7 text-sm"
+              className="pro-input-search py-2! pl-9! pr-7! text-sm!"
               autoComplete="off"
             />
             {query && (
